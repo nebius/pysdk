@@ -214,7 +214,7 @@ class DevlabSpec__VolumeMount__S3Config(_Message):
         ...
     @property
     def mysterybox_secret(self) -> DevlabSpec__MysteryBoxSecretRef:
-        """Reference to a MysteryBox secret containing S3 credentials."""
+        """Reference to a SecretStash secret containing S3 credentials."""
         ...
     @mysterybox_secret.setter
     def mysterybox_secret(self, value: DevlabSpec__MysteryBoxSecretRef | None) -> None:
@@ -394,7 +394,7 @@ class DevlabSpec__FileInjection(_Message):
         ...
     @property
     def content(self) -> _builtins.bytes:
-        """File content. On create, must contain between 1 byte and 64 KiB\n(one mystery box secret payload).\nReturned only by Get with view SECRET."""
+        """File content. On create, must contain between 1 byte and 64 KiB\n(one SecretStash secret payload).\nReturned only by Get with view SECRET."""
         ...
     @content.setter
     def content(self, value: _builtins.bytes | None) -> None:
@@ -439,10 +439,10 @@ class DevlabSpec__Template(_Message):
         ...
 
 class DevlabSpec__MysteryBoxSecretRef(_Message):
-    """Reference to a MysteryBox secret."""
+    """Reference to a SecretStash secret."""
     @property
     def secret_id(self) -> _builtins.str:
-        """MysteryBox secret ID."""
+        """SecretStash secret ID."""
         ...
     @secret_id.setter
     def secret_id(self, value: _builtins.str | None) -> None:
@@ -450,7 +450,7 @@ class DevlabSpec__MysteryBoxSecretRef(_Message):
         ...
     @property
     def version_id(self) -> _builtins.str:
-        """MysteryBox secret version ID."""
+        """SecretStash secret version ID."""
         ...
     @version_id.setter
     def version_id(self, value: _builtins.str | None) -> None:
@@ -633,7 +633,7 @@ class DevlabSpec(_Message):
         ...
     @property
     def auth_token_mysterybox_secret(self) -> DevlabSpec__MysteryBoxSecretRef:
-        """The MysteryBox secret that contains the authentication token under the ``AUTH_TOKEN`` payload key.\nThis field enables an authentication proxy for the Devlab's HTTP ports.\nThe proxy rejects requests without an ``Authorization: Bearer <token>`` header that contains the matching token.\nIf absent, Serverless does not add this bearer-token check."""
+        """The SecretStash secret that contains the authentication token under the ``AUTH_TOKEN`` payload key.\nThis field enables an authentication proxy for the Devlab's HTTP ports.\nThe proxy rejects requests without an ``Authorization: Bearer <token>`` header that contains the matching token.\nTo disable the bearer-token check, omit the secret reference.\nRead methods return the reference in this field."""
         ...
     @auth_token_mysterybox_secret.setter
     def auth_token_mysterybox_secret(self, value: DevlabSpec__MysteryBoxSecretRef | None) -> None:
@@ -654,6 +654,14 @@ class DevlabSpec(_Message):
     @cpu.setter
     def cpu(self, value: _Iterable[_builtins.str] | None) -> None:
         """Set or clear the generated ``cpu`` field."""
+        ...
+    @property
+    def auth_token_secretstash_secret(self) -> DevlabSpec__MysteryBoxSecretRef:
+        """Preferred field for the SecretStash secret that contains ``AUTH_TOKEN``.\nThis secret enables bearer-token authentication for the Devlab's HTTP ports.\nIf you set both secret reference fields, use the same reference in both.\nRead methods return the reference in ``auth_token_mysterybox_secret``."""
+        ...
+    @auth_token_secretstash_secret.setter
+    def auth_token_secretstash_secret(self, value: DevlabSpec__MysteryBoxSecretRef | None) -> None:
+        """Set or clear the generated ``auth_token_secretstash_secret`` field."""
         ...
     def __init__(
         self,
@@ -681,6 +689,7 @@ class DevlabSpec(_Message):
         auth_token_mysterybox_secret: DevlabSpec__MysteryBoxSecretRef | None | _UnsetType = ...,
         gpu: _Iterable[_builtins.str] | None | _UnsetType = ...,
         cpu: _Iterable[_builtins.str] | None | _UnsetType = ...,
+        auth_token_secretstash_secret: DevlabSpec__MysteryBoxSecretRef | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -948,6 +957,14 @@ class ListDevlabsRequest(_Message):
     def page_token(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``page_token`` field."""
         ...
+    @property
+    def filter(self) -> _builtins.str:
+        """Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = \"training\".\nThe name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.\nResults can contain multiple resources with the same name.\nKeep the filter unchanged across pages."""
+        ...
+    @filter.setter
+    def filter(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``filter`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -955,6 +972,7 @@ class ListDevlabsRequest(_Message):
         parent_id: _builtins.str | None | _UnsetType = ...,
         page_size: _builtins.int | None | _UnsetType = ...,
         page_token: _builtins.str | None | _UnsetType = ...,
+        filter: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -1235,10 +1253,10 @@ class EndpointSpec__VolumeMount__S3Config__S3Credentials(_Message):
         ...
 
 class EndpointSpec__VolumeMount__S3Config__MysteryBoxSecretRef(_Message):
-    """Reference to a MysteryBox secret."""
+    """Reference to a SecretStash secret."""
     @property
     def secret_id(self) -> _builtins.str:
-        """MysteryBox secret ID.\nIf you omit it, the service sets it from version\\_id."""
+        """SecretStash secret ID.\nIf you omit it, the service sets it from version\\_id."""
         ...
     @secret_id.setter
     def secret_id(self, value: _builtins.str | None) -> None:
@@ -1246,7 +1264,7 @@ class EndpointSpec__VolumeMount__S3Config__MysteryBoxSecretRef(_Message):
         ...
     @property
     def version_id(self) -> _builtins.str:
-        """MysteryBox secret version ID.\nIf you omit it, the service sets the primary version of the secret at create time."""
+        """SecretStash secret version ID.\nIf you omit it, the service sets the primary version of the secret at create time."""
         ...
     @version_id.setter
     def version_id(self, value: _builtins.str | None) -> None:
@@ -1282,12 +1300,12 @@ class EndpointSpec__VolumeMount__S3Config(_Message):
             ...
 
     class __OneOfClass_auth_mysterybox_secret__(__OneOfClass_auth__):
-        """Reference to a MysteryBox secret containing S3 credentials."""
+        """Reference to a SecretStash secret containing S3 credentials."""
 
         field: _Literal["mysterybox_secret"] = ...
         @property
         def value(self) -> EndpointSpec__VolumeMount__S3Config__MysteryBoxSecretRef:
-            """Reference to a MysteryBox secret containing S3 credentials."""
+            """Reference to a SecretStash secret containing S3 credentials."""
             ...
 
     @property
@@ -1320,7 +1338,7 @@ class EndpointSpec__VolumeMount__S3Config(_Message):
         ...
     @property
     def mysterybox_secret(self) -> EndpointSpec__VolumeMount__S3Config__MysteryBoxSecretRef | None:
-        """Reference to a MysteryBox secret containing S3 credentials."""
+        """Reference to a SecretStash secret containing S3 credentials."""
         ...
     @mysterybox_secret.setter
     def mysterybox_secret(self, value: EndpointSpec__VolumeMount__S3Config__MysteryBoxSecretRef | None) -> None:
@@ -1483,7 +1501,7 @@ class EndpointSpec__FileInjection(_Message):
         ...
     @property
     def content(self) -> _builtins.bytes:
-        """File content. On create, must contain between 1 byte and 64 KiB\n(one mystery box secret payload).\nReturned only by Get with view SECRET."""
+        """File content. On create, must contain between 1 byte and 64 KiB\n(one SecretStash secret payload).\nReturned only by Get with view SECRET."""
         ...
     @content.setter
     def content(self, value: _builtins.bytes | None) -> None:
@@ -1500,10 +1518,10 @@ class EndpointSpec__FileInjection(_Message):
         ...
 
 class EndpointSpec__MysteryBoxSecretRef(_Message):
-    """Reference to a MysteryBox secret."""
+    """Reference to a SecretStash secret."""
     @property
     def secret_id(self) -> _builtins.str:
-        """MysteryBox secret ID.\nIf you omit it, the service sets it from version\\_id."""
+        """SecretStash secret ID.\nIf you omit it, the service sets it from version\\_id."""
         ...
     @secret_id.setter
     def secret_id(self, value: _builtins.str | None) -> None:
@@ -1511,7 +1529,7 @@ class EndpointSpec__MysteryBoxSecretRef(_Message):
         ...
     @property
     def version_id(self) -> _builtins.str:
-        """MysteryBox secret version ID.\nIf you omit it, the service sets the primary version of the secret at create time."""
+        """SecretStash secret version ID.\nIf you omit it, the service sets the primary version of the secret at create time."""
         ...
     @version_id.setter
     def version_id(self, value: _builtins.str | None) -> None:
@@ -1675,7 +1693,7 @@ class EndpointSpec(_Message):
         ...
     @property
     def auth_token(self) -> _builtins.str:
-        """Authentication token needed to access the endpoint.\n\nAuthentication can only be enabled if the endpoint exposes one and only one HTTP port.\n\nMutually exclusive with ``auth_token_mysterybox_secret``.\nIf not provided, authentication will be disabled."""
+        """Authentication token needed to access the endpoint.\n\nAuthentication can only be enabled if the endpoint exposes one and only one HTTP port.\n\nMutually exclusive with a secret reference.\nTo disable authentication, omit the token and the secret reference."""
         ...
     @auth_token.setter
     def auth_token(self, value: _builtins.str | None) -> None:
@@ -1683,7 +1701,7 @@ class EndpointSpec(_Message):
         ...
     @property
     def auth_token_mysterybox_secret(self) -> EndpointSpec__MysteryBoxSecretRef:
-        """Secret storing the authentication token.\nMutually exclusive with ``auth_token``.\nMust reference a secret payload containing ``AUTH_TOKEN``."""
+        """SecretStash secret with the authentication token.\nMutually exclusive with ``auth_token``.\nMust reference a secret payload containing ``AUTH_TOKEN``.\nRead methods return the reference in this field."""
         ...
     @auth_token_mysterybox_secret.setter
     def auth_token_mysterybox_secret(self, value: EndpointSpec__MysteryBoxSecretRef | None) -> None:
@@ -1713,6 +1731,14 @@ class EndpointSpec(_Message):
     def cpu(self, value: _Iterable[_builtins.str] | None) -> None:
         """Set or clear the generated ``cpu`` field."""
         ...
+    @property
+    def auth_token_secretstash_secret(self) -> EndpointSpec__MysteryBoxSecretRef:
+        """Preferred field for the SecretStash secret that contains ``AUTH_TOKEN``.\nMutually exclusive with ``auth_token``.\nIf you set both secret reference fields, use the same reference in both.\nRead methods return the reference in ``auth_token_mysterybox_secret``."""
+        ...
+    @auth_token_secretstash_secret.setter
+    def auth_token_secretstash_secret(self, value: EndpointSpec__MysteryBoxSecretRef | None) -> None:
+        """Set or clear the generated ``auth_token_secretstash_secret`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -1739,6 +1765,7 @@ class EndpointSpec(_Message):
         injected_files: _Iterable[EndpointSpec__FileInjection] | None | _UnsetType = ...,
         gpu: _Iterable[_builtins.str] | None | _UnsetType = ...,
         cpu: _Iterable[_builtins.str] | None | _UnsetType = ...,
+        auth_token_secretstash_secret: EndpointSpec__MysteryBoxSecretRef | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -2012,6 +2039,14 @@ class ListEndpointsRequest(_Message):
     def page_token(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``page_token`` field."""
         ...
+    @property
+    def filter(self) -> _builtins.str:
+        """Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = \"training\".\nThe name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.\nResults can contain multiple resources with the same name.\nKeep the filter unchanged across pages."""
+        ...
+    @filter.setter
+    def filter(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``filter`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -2019,6 +2054,7 @@ class ListEndpointsRequest(_Message):
         parent_id: _builtins.str | None | _UnsetType = ...,
         page_size: _builtins.int | None | _UnsetType = ...,
         page_token: _builtins.str | None | _UnsetType = ...,
+        filter: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -2427,10 +2463,10 @@ class JobSpec__VolumeMount__S3Config__S3Credentials(_Message):
         ...
 
 class JobSpec__VolumeMount__S3Config__MysteryBoxSecretRef(_Message):
-    """Reference to a MysteryBox secret."""
+    """Reference to a SecretStash secret."""
     @property
     def secret_id(self) -> _builtins.str:
-        """MysteryBox secret ID."""
+        """SecretStash secret ID."""
         ...
     @secret_id.setter
     def secret_id(self, value: _builtins.str | None) -> None:
@@ -2438,7 +2474,7 @@ class JobSpec__VolumeMount__S3Config__MysteryBoxSecretRef(_Message):
         ...
     @property
     def version_id(self) -> _builtins.str:
-        """MysteryBox secret version ID."""
+        """SecretStash secret version ID."""
         ...
     @version_id.setter
     def version_id(self, value: _builtins.str | None) -> None:
@@ -2474,12 +2510,12 @@ class JobSpec__VolumeMount__S3Config(_Message):
             ...
 
     class __OneOfClass_auth_mysterybox_secret__(__OneOfClass_auth__):
-        """Reference to a MysteryBox secret containing S3 credentials."""
+        """Reference to a SecretStash secret containing S3 credentials."""
 
         field: _Literal["mysterybox_secret"] = ...
         @property
         def value(self) -> JobSpec__VolumeMount__S3Config__MysteryBoxSecretRef:
-            """Reference to a MysteryBox secret containing S3 credentials."""
+            """Reference to a SecretStash secret containing S3 credentials."""
             ...
 
     @property
@@ -2512,7 +2548,7 @@ class JobSpec__VolumeMount__S3Config(_Message):
         ...
     @property
     def mysterybox_secret(self) -> JobSpec__VolumeMount__S3Config__MysteryBoxSecretRef | None:
-        """Reference to a MysteryBox secret containing S3 credentials."""
+        """Reference to a SecretStash secret containing S3 credentials."""
         ...
     @mysterybox_secret.setter
     def mysterybox_secret(self, value: JobSpec__VolumeMount__S3Config__MysteryBoxSecretRef | None) -> None:
@@ -2675,7 +2711,7 @@ class JobSpec__FileInjection(_Message):
         ...
     @property
     def content(self) -> _builtins.bytes:
-        """File content. On create, must contain between 1 byte and 64 KiB\n(one mystery box secret payload).\nReturned only by Get with view SECRET."""
+        """File content. On create, must contain between 1 byte and 64 KiB\n(one SecretStash secret payload).\nReturned only by Get with view SECRET."""
         ...
     @content.setter
     def content(self, value: _builtins.bytes | None) -> None:
@@ -2692,10 +2728,10 @@ class JobSpec__FileInjection(_Message):
         ...
 
 class JobSpec__MysteryBoxSecretRef(_Message):
-    """Reference to a MysteryBox secret."""
+    """Reference to a SecretStash secret."""
     @property
     def secret_id(self) -> _builtins.str:
-        """MysteryBox secret ID."""
+        """SecretStash secret ID."""
         ...
     @secret_id.setter
     def secret_id(self, value: _builtins.str | None) -> None:
@@ -2703,7 +2739,7 @@ class JobSpec__MysteryBoxSecretRef(_Message):
         ...
     @property
     def version_id(self) -> _builtins.str:
-        """MysteryBox secret version ID."""
+        """SecretStash secret version ID."""
         ...
     @version_id.setter
     def version_id(self, value: _builtins.str | None) -> None:
@@ -3230,6 +3266,14 @@ class ListJobsRequest(_Message):
     def page_token(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``page_token`` field."""
         ...
+    @property
+    def filter(self) -> _builtins.str:
+        """Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = \"training\".\nThe name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.\nResults can contain multiple resources with the same name.\nKeep the filter unchanged across pages."""
+        ...
+    @filter.setter
+    def filter(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``filter`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -3237,6 +3281,7 @@ class ListJobsRequest(_Message):
         parent_id: _builtins.str | None | _UnsetType = ...,
         page_size: _builtins.int | None | _UnsetType = ...,
         page_token: _builtins.str | None | _UnsetType = ...,
+        filter: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -3444,7 +3489,7 @@ class DevlabServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation
     def get_by_name(
         self, request: _type_nebius_common_v1_GetByNameRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[_type_nebius_common_v1_GetByNameRequest, Devlab]:
-        """Returns the specified Devlab by name.\n\nThe request object is returned without starting the RPC."""
+        """Returns the specified Devlab by name.\n\nDeprecated: Use List with filter = 'metadata.name = \"name\"'.\n\nSupported until 02/01/27. Use List with filter = 'metadata.name = \"name\"'. In the CLI, use list --filter. Matching is exact and case-sensitive; duplicate names can return multiple resources.\n\nThe request object is returned without starting the RPC."""
         ...
     def list(
         self, request: ListDevlabsRequest, **kwargs: _Unpack[_RequestKwargs]
@@ -3482,7 +3527,7 @@ class EndpointServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operati
     def get_by_name(
         self, request: GetEndpointByNameRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[GetEndpointByNameRequest, Endpoint]:
-        """Returns the specified endpoint by name.\n\nThe request object is returned without starting the RPC."""
+        """Returns the specified endpoint by name.\n\nDeprecated: Use List with filter = 'metadata.name = \"name\"'.\n\nSupported until 02/01/27. Use List with filter = 'metadata.name = \"name\"'. In the CLI, use list --filter. Matching is exact and case-sensitive; duplicate names can return multiple resources.\n\nThe request object is returned without starting the RPC."""
         ...
     def list(
         self, request: ListEndpointsRequest, **kwargs: _Unpack[_RequestKwargs]
@@ -3531,7 +3576,7 @@ class JobServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation, _
     def get_by_name(
         self, request: GetJobByNameRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[GetJobByNameRequest, Job]:
-        """Returns the specified job by name.\n\nThe request object is returned without starting the RPC."""
+        """Returns the specified job by name.\n\nDeprecated: Use List with filter = 'metadata.name = \"name\"'.\n\nSupported until 02/01/27. Use List with filter = 'metadata.name = \"name\"'. In the CLI, use list --filter. Matching is exact and case-sensitive; duplicate names can return multiple resources.\n\nThe request object is returned without starting the RPC."""
         ...
     def list(
         self, request: ListJobsRequest, **kwargs: _Unpack[_RequestKwargs]

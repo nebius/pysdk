@@ -25,7 +25,9 @@ from .....base.protos.pb_enum import Enum as _Enum
 from .....base.protos.registry import Registry as _Registry
 from .....base.protos.unset import UnsetType as _UnsetType
 from ....google.protobuf import Empty as _type_google_protobuf_Empty
+from ...common.v1 import GetByNameRequest as _type_nebius_common_v1_GetByNameRequest
 from ...common.v1 import Operation as _type_nebius_common_v1_Operation
+from ...common.v1 import ResourceMetadata as _type_nebius_common_v1_ResourceMetadata
 
 REGISTRY: _Registry
 EXTENSIONS: _ExtensionRegistry
@@ -434,6 +436,418 @@ class GetExportInfoRequest(_Message):
         """Create a message from a source message and field values."""
         ...
 
+class Stream(_Message):
+    """Stream specifies logging stream parameters. metadata.parent\\_id defines the parent container to stream logs from."""
+    @property
+    def metadata(self) -> _type_nebius_common_v1_ResourceMetadata: ...
+    @metadata.setter
+    def metadata(self, value: _type_nebius_common_v1_ResourceMetadata | None) -> None:
+        """Set or clear the generated ``metadata`` field."""
+        ...
+    @property
+    def spec(self) -> StreamSpec: ...
+    @spec.setter
+    def spec(self, value: StreamSpec | None) -> None:
+        """Set or clear the generated ``spec`` field."""
+        ...
+    @property
+    def status(self) -> StreamStatus: ...
+    @status.setter
+    def status(self, value: StreamStatus | None) -> None:
+        """Set or clear the generated ``status`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        metadata: _type_nebius_common_v1_ResourceMetadata | None | _UnsetType = ...,
+        spec: StreamSpec | None | _UnsetType = ...,
+        status: StreamStatus | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class StreamSpec(_Message):
+    @property
+    def filter(self) -> StreamFilter:
+        """filter controls which logs are part of the stream."""
+        ...
+    @filter.setter
+    def filter(self, value: StreamFilter | None) -> None:
+        """Set or clear the generated ``filter`` field."""
+        ...
+    @property
+    def sink(self) -> StreamSink:
+        """sink is a destination to write logs to."""
+        ...
+    @sink.setter
+    def sink(self, value: StreamSink | None) -> None:
+        """Set or clear the generated ``sink`` field."""
+        ...
+    @property
+    def format(self) -> StreamFormat:
+        """format defines how log entries are written to the sink."""
+        ...
+    @format.setter
+    def format(self, value: StreamFormat | None) -> None:
+        """Set or clear the generated ``format`` field."""
+        ...
+    @property
+    def disabled(self) -> _builtins.bool:
+        """If set, logging stream would not be active and its effect on routing logs would not be applied."""
+        ...
+    @disabled.setter
+    def disabled(self, value: _builtins.bool | None) -> None:
+        """Set or clear the generated ``disabled`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        filter: StreamFilter | None | _UnsetType = ...,
+        sink: StreamSink | None | _UnsetType = ...,
+        format: StreamFormat | None | _UnsetType = ...,
+        disabled: _builtins.bool | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class StreamStatus__State(_Enum):
+    """State is the current state of the stream."""
+
+    UNKNOWN = ...
+    ACTIVE = ...
+    DISABLED = ...
+    ERROR = ...
+
+class StreamStatus(_Message):
+    State: _TypeAlias = StreamStatus__State
+    @property
+    def state(self) -> StreamStatus__State: ...
+    @state.setter
+    def state(self, value: StreamStatus__State | None) -> None:
+        """Set or clear the generated ``state`` field."""
+        ...
+    @property
+    def last_error_message(self) -> _builtins.str:
+        """last error message when state = ERROR"""
+        ...
+    @last_error_message.setter
+    def last_error_message(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``last_error_message`` field."""
+        ...
+    @property
+    def error_since(self) -> _datetime | None:
+        """time the stream entered state = ERROR; unset in other states"""
+        ...
+    @error_since.setter
+    def error_since(self, value: _datetime | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``error_since`` field."""
+        ...
+    @property
+    def object_storage_bucket_id(self) -> _builtins.str:
+        """ID of the destination Object Storage bucket. The service resolves it from ``spec.sink.object_storage`` on create."""
+        ...
+    @object_storage_bucket_id.setter
+    def object_storage_bucket_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``object_storage_bucket_id`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        state: StreamStatus__State | None | _UnsetType = ...,
+        last_error_message: _builtins.str | None | _UnsetType = ...,
+        error_since: _datetime | _SerializableMessage | None | _UnsetType = ...,
+        object_storage_bucket_id: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class StreamFilter(_Message):
+    @property
+    def match_expression(self) -> _builtins.str:
+        """LogQL match expression selecting log entries to export.\nExample: ``{app=\"myapp\"} |= \"error\"`` selects logs from app \"myapp\" containing the word \"error\"."""
+        ...
+    @match_expression.setter
+    def match_expression(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``match_expression`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        match_expression: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class StreamSink(_Message):
+    class __OneOfClass_target__(_OneOf):
+        """Defines the destination where the stream's logs will be exported."""
+
+        name: _Literal["target"] = ...
+
+    class __OneOfClass_target_object_storage__(__OneOfClass_target__):
+        """Destination object storage where exported logs are written."""
+
+        field: _Literal["object_storage"] = ...
+        @property
+        def value(self) -> NebiusObjectStorageDestination:
+            """Destination object storage where exported logs are written."""
+            ...
+
+    @property
+    def target(self) -> __OneOfClass_target_object_storage__ | None:
+        """Defines the destination where the stream's logs will be exported."""
+        ...
+    @property
+    def object_storage(self) -> NebiusObjectStorageDestination | None:
+        """Destination object storage where exported logs are written."""
+        ...
+    @object_storage.setter
+    def object_storage(self, value: NebiusObjectStorageDestination | None) -> None:
+        """Set or clear the generated ``object_storage`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        object_storage: NebiusObjectStorageDestination | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class StreamFormat__LogAttributes(_Message):
+    """configuration for structured log output format."""
+    @property
+    def attributes(self) -> _MutableSequence[_builtins.str]:
+        """list of attributes to write to log stream, empty means all attributes."""
+        ...
+    @attributes.setter
+    def attributes(self, value: _Iterable[_builtins.str] | None) -> None:
+        """Set or clear the generated ``attributes`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        attributes: _Iterable[_builtins.str] | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class StreamFormat__MessageJSON(_Message):
+    """configuration for \"message-as-json\" log output format."""
+    def __init__(self, initial_message: _SerializableMessage | None = None) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class StreamFormat(_Message):
+    LogAttributes: _TypeAlias = StreamFormat__LogAttributes
+    MessageJSON: _TypeAlias = StreamFormat__MessageJSON
+    class __OneOfClass_stream_mode__(_OneOf):
+        """Selects the output format for the log stream."""
+
+        name: _Literal["stream_mode"] = ...
+
+    class __OneOfClass_stream_mode_log_attributes_mode__(__OneOfClass_stream_mode__):
+        """Enables structured log mode output format (timestamp, level, **region**, message, attributes map)."""
+
+        field: _Literal["log_attributes_mode"] = ...
+        @property
+        def value(self) -> StreamFormat__LogAttributes:
+            """Enables structured log mode output format (timestamp, level, **region**, message, attributes map)."""
+            ...
+
+    class __OneOfClass_stream_mode_message_json_mode__(__OneOfClass_stream_mode__):
+        """Enables \"message-as-json\" output format."""
+
+        field: _Literal["message_json_mode"] = ...
+        @property
+        def value(self) -> StreamFormat__MessageJSON:
+            """Enables \"message-as-json\" output format."""
+            ...
+
+    @property
+    def stream_mode(
+        self,
+    ) -> __OneOfClass_stream_mode_log_attributes_mode__ | __OneOfClass_stream_mode_message_json_mode__ | None:
+        """Selects the output format for the log stream."""
+        ...
+    @property
+    def log_attributes_mode(self) -> StreamFormat__LogAttributes | None:
+        """Enables structured log mode output format (timestamp, level, **region**, message, attributes map)."""
+        ...
+    @log_attributes_mode.setter
+    def log_attributes_mode(self, value: StreamFormat__LogAttributes | None) -> None:
+        """Set or clear the generated ``log_attributes_mode`` field."""
+        ...
+    @property
+    def message_json_mode(self) -> StreamFormat__MessageJSON | None:
+        """Enables \"message-as-json\" output format."""
+        ...
+    @message_json_mode.setter
+    def message_json_mode(self, value: StreamFormat__MessageJSON | None) -> None:
+        """Set or clear the generated ``message_json_mode`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        log_attributes_mode: StreamFormat__LogAttributes | None | _UnsetType = ...,
+        message_json_mode: StreamFormat__MessageJSON | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class GetStreamRequest(_Message):
+    @property
+    def id(self) -> _builtins.str:
+        """ID of the log stream to return."""
+        ...
+    @id.setter
+    def id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``id`` field."""
+        ...
+    def __init__(
+        self, initial_message: _SerializableMessage | None = None, *, id: _builtins.str | None | _UnsetType = ...
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListStreamsRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str:
+        """ID of the parent container to list log streams from."""
+        ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int:
+        """Maximum number of items to return in the response."""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str:
+        """Token from the previous response to get the next page of results."""
+        ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListStreamsResponse(_Message):
+    @property
+    def items(self) -> _MutableSequence[Stream]:
+        """List of log streams."""
+        ...
+    @items.setter
+    def items(self, value: _Iterable[Stream] | None) -> None:
+        """Set or clear the generated ``items`` field."""
+        ...
+    @property
+    def next_page_token(self) -> _builtins.str:
+        """Token to get the next page of results. It is empty on the last page."""
+        ...
+    @next_page_token.setter
+    def next_page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``next_page_token`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        items: _Iterable[Stream] | None | _UnsetType = ...,
+        next_page_token: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class CreateStreamRequest(_Message):
+    @property
+    def metadata(self) -> _type_nebius_common_v1_ResourceMetadata:
+        """Metadata of the log stream to create."""
+        ...
+    @metadata.setter
+    def metadata(self, value: _type_nebius_common_v1_ResourceMetadata | None) -> None:
+        """Set or clear the generated ``metadata`` field."""
+        ...
+    @property
+    def spec(self) -> StreamSpec:
+        """Specification of the log stream to create."""
+        ...
+    @spec.setter
+    def spec(self, value: StreamSpec | None) -> None:
+        """Set or clear the generated ``spec`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        metadata: _type_nebius_common_v1_ResourceMetadata | None | _UnsetType = ...,
+        spec: StreamSpec | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class UpdateStreamRequest(_Message):
+    @property
+    def metadata(self) -> _type_nebius_common_v1_ResourceMetadata:
+        """Metadata of the log stream to update."""
+        ...
+    @metadata.setter
+    def metadata(self, value: _type_nebius_common_v1_ResourceMetadata | None) -> None:
+        """Set or clear the generated ``metadata`` field."""
+        ...
+    @property
+    def spec(self) -> StreamSpec:
+        """Specification of the log stream to update."""
+        ...
+    @spec.setter
+    def spec(self, value: StreamSpec | None) -> None:
+        """Set or clear the generated ``spec`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        metadata: _type_nebius_common_v1_ResourceMetadata | None | _UnsetType = ...,
+        spec: StreamSpec | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class DeleteStreamRequest(_Message):
+    @property
+    def id(self) -> _builtins.str:
+        """ID of the log stream to delete."""
+        ...
+    @id.setter
+    def id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``id`` field."""
+        ...
+    def __init__(
+        self, initial_message: _SerializableMessage | None = None, *, id: _builtins.str | None | _UnsetType = ...
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
 class LogExportServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation, _Any]):
     """Export logs to a specified destination.\n\nThis class provides client methods for the ``nebius.logging.v1.LogExportService`` service."""
     def export_logs(
@@ -457,19 +871,63 @@ class LogExportServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operat
         """Cancel an in-progress export operation by its ID. Has no effect on exports that have already finished or failed.\n\nThe request object is returned without starting the RPC."""
         ...
 
+class StreamServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation, _Any]):
+    """StreamService manages log streams. A log stream continuously exports logs that match a filter to a sink.\n\nThis class provides client methods for the ``nebius.logging.v1.StreamService`` service."""
+    def get(self, request: GetStreamRequest, **kwargs: _Unpack[_RequestKwargs]) -> _Request[GetStreamRequest, Stream]:
+        """Returns the specified log stream.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def get_by_name(
+        self, request: _type_nebius_common_v1_GetByNameRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[_type_nebius_common_v1_GetByNameRequest, Stream]:
+        """Returns the log stream with the specified name in the specified parent container.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def list(
+        self, request: ListStreamsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListStreamsRequest, ListStreamsResponse]:
+        """Lists the log streams in the specified parent container.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def create(
+        self, request: CreateStreamRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[CreateStreamRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
+        """Creates a log stream.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def update(
+        self, request: UpdateStreamRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[UpdateStreamRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
+        """Updates the specified log stream.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def delete(
+        self, request: DeleteStreamRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[DeleteStreamRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
+        """Deletes the specified log stream.\n\nThe request object is returned without starting the RPC."""
+        ...
+
 __all__ = [
     "CancelExportLogsRequest",
+    "CreateStreamRequest",
+    "DeleteStreamRequest",
     "ExportFilter",
     "ExportLogsRequest",
     "ExportParams",
     "ExportStatus",
     "GetExportInfoRequest",
+    "GetStreamRequest",
     "ListExportsRequest",
     "ListExportsResponse",
+    "ListStreamsRequest",
+    "ListStreamsResponse",
     "LogExportServiceClient",
     "LogsExport",
     "LogsExportFormat",
     "NebiusObjectStorageBucketByName",
     "NebiusObjectStorageDestination",
     "OrderBy",
+    "Stream",
+    "StreamFilter",
+    "StreamFormat",
+    "StreamServiceClient",
+    "StreamSink",
+    "StreamSpec",
+    "StreamStatus",
+    "UpdateStreamRequest",
 ]

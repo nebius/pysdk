@@ -61,7 +61,7 @@ _register_file(
 )
 _register_file(
     "nebius/logging/v1/log_export.proto",
-    b'\n"nebius/logging/v1/log_export.proto\x12\x11nebius.logging.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a nebius/common/v1/operation.proto"j\n\x0cExportStatus\x129\n\toperation\x18\x01 \x01(\x0b2\x1b.nebius.common.v1.OperationR\toperation\x12\x1f\n\x0bresult_path\x18\x02 \x03(\tR\nresultPath"\xa5\x01\n\x0cExportFilter\x126\n\x04from\x18\x01 \x01(\x0b2\x1a.google.protobuf.TimestampB\x06\xbaH\x03\xc8\x01\x01R\x04from\x122\n\x02to\x18\x02 \x01(\x0b2\x1a.google.protobuf.TimestampB\x06\xbaH\x03\xc8\x01\x01R\x02to\x12)\n\x10match_expression\x18\x03 \x01(\tR\x0fmatchExpression"\xb7\x01\n\nLogsExport\x12?\n\x06filter\x18\x01 \x01(\x0b2\x1f.nebius.logging.v1.ExportFilterB\x06\xbaH\x03\xc8\x01\x01R\x06filter\x12#\n\rexport_labels\x18\x02 \x03(\tR\x0cexportLabels\x12C\n\x06format\x18\x03 \x01(\x0e2#.nebius.logging.v1.LogsExportFormatB\x06\xbaH\x03\xc8\x01\x01R\x06format"Z\n\x1fNebiusObjectStorageBucketByName\x12\x1a\n\x04name\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\x12\x1b\n\tparent_id\x18\x02 \x01(\tR\x08parentId"\xc4\x01\n\x1eNebiusObjectStorageDestination\x12$\n\x02id\x18\x01 \x01(\tB\x12\xe2J\x0f\n\rstoragebucketH\x00R\x02id\x12M\n\x07by_name\x18\x02 \x01(\x0b22.nebius.logging.v1.NebiusObjectStorageBucketByNameH\x00R\x06byName\x12#\n\robject_prefix\x18\x03 \x01(\tR\x0cobjectPrefixB\x08\n\x06bucket"\xcf\x01\n\x0cExportParams\x121\n\x03log\x18\x02 \x01(\x0b2\x1d.nebius.logging.v1.LogsExportH\x00R\x03log\x12g\n\x15nebius_object_storage\x18\x04 \x01(\x0b21.nebius.logging.v1.NebiusObjectStorageDestinationH\x01R\x13nebiusObjectStorageB\r\n\x0bexport_modeB\x14\n\x12export_destination*H\n\x07OrderBy\x12\x18\n\x14ORDER_BY_UNSPECIFIED\x10\x00\x12\x10\n\x0cORDER_BY_ASC\x10\x01\x12\x11\n\rORDER_BY_DESC\x10\x02*M\n\x10LogsExportFormat\x12\x1d\n\x19EXPORT_FORMAT_UNSUPPORTED\x10\x00\x12\r\n\tJSON_GZIP\x10\x01\x12\x0b\n\x07PARQUET\x10\x02B]\n\x18ai.nebius.pub.logging.v1B\x0eLogExportProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/logging/v1b\x06proto3',
+    b'\n"nebius/logging/v1/log_export.proto\x12\x11nebius.logging.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a nebius/common/v1/operation.proto"j\n\x0cExportStatus\x129\n\toperation\x18\x01 \x01(\x0b2\x1b.nebius.common.v1.OperationR\toperation\x12\x1f\n\x0bresult_path\x18\x02 \x03(\tR\nresultPath"\xa5\x01\n\x0cExportFilter\x126\n\x04from\x18\x01 \x01(\x0b2\x1a.google.protobuf.TimestampB\x06\xbaH\x03\xc8\x01\x01R\x04from\x122\n\x02to\x18\x02 \x01(\x0b2\x1a.google.protobuf.TimestampB\x06\xbaH\x03\xc8\x01\x01R\x02to\x12)\n\x10match_expression\x18\x03 \x01(\tR\x0fmatchExpression"\xb7\x01\n\nLogsExport\x12?\n\x06filter\x18\x01 \x01(\x0b2\x1f.nebius.logging.v1.ExportFilterB\x06\xbaH\x03\xc8\x01\x01R\x06filter\x12#\n\rexport_labels\x18\x02 \x03(\tR\x0cexportLabels\x12C\n\x06format\x18\x03 \x01(\x0e2#.nebius.logging.v1.LogsExportFormatB\x06\xbaH\x03\xc8\x01\x01R\x06format"Z\n\x1fNebiusObjectStorageBucketByName\x12\x1a\n\x04name\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\x12\x1b\n\tparent_id\x18\x02 \x01(\tR\x08parentId"\xce\x01\n\x1eNebiusObjectStorageDestination\x12(\n\x02id\x18\x01 \x01(\tB\x16\xbaJ\x01\x02\xe2J\x0f\n\rstoragebucketH\x00R\x02id\x12S\n\x07by_name\x18\x02 \x01(\x0b22.nebius.logging.v1.NebiusObjectStorageBucketByNameB\x04\xbaJ\x01\x02H\x00R\x06byName\x12#\n\robject_prefix\x18\x03 \x01(\tR\x0cobjectPrefixB\x08\n\x06bucket"\xcf\x01\n\x0cExportParams\x121\n\x03log\x18\x02 \x01(\x0b2\x1d.nebius.logging.v1.LogsExportH\x00R\x03log\x12g\n\x15nebius_object_storage\x18\x04 \x01(\x0b21.nebius.logging.v1.NebiusObjectStorageDestinationH\x01R\x13nebiusObjectStorageB\r\n\x0bexport_modeB\x14\n\x12export_destination*H\n\x07OrderBy\x12\x18\n\x14ORDER_BY_UNSPECIFIED\x10\x00\x12\x10\n\x0cORDER_BY_ASC\x10\x01\x12\x11\n\rORDER_BY_DESC\x10\x02*M\n\x10LogsExportFormat\x12\x1d\n\x19EXPORT_FORMAT_UNSUPPORTED\x10\x00\x12\r\n\tJSON_GZIP\x10\x01\x12\x0b\n\x07PARQUET\x10\x02B]\n\x18ai.nebius.pub.logging.v1B\x0eLogExportProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/logging/v1b\x06proto3',
 )
 _register_file(
     "google/protobuf/empty.proto",
@@ -70,6 +70,18 @@ _register_file(
 _register_file(
     "nebius/logging/v1/log_export_service.proto",
     b'\n*nebius/logging/v1/log_export_service.proto\x12\x11nebius.logging.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x18nebius/annotations.proto\x1a nebius/common/v1/operation.proto\x1a"nebius/logging/v1/log_export.proto"y\n\x11ExportLogsRequest\x12?\n\x06params\x18\x01 \x01(\x0b2\x1f.nebius.logging.v1.ExportParamsB\x06\xbaH\x03\xc8\x01\x01R\x06params\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId"a\n\x17CancelExportLogsRequest\x12F\n\x13export_operation_id\x18\x01 \x01(\tB\x16\xbaH\x03\xc8\x01\x01\xe2J\r\n\x0boplogexportR\x11exportOperationId"\xac\x01\n\x12ListExportsRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1d\n\npage_token\x18\x02 \x01(\tR\tpageToken\x12\x1b\n\tpage_size\x18\x03 \x01(\x03R\x08pageSize\x125\n\x08order_by\x18\x04 \x01(\x0e2\x1a.nebius.logging.v1.OrderByR\x07orderBy"x\n\x13ListExportsResponse\x129\n\x07exports\x18\x01 \x03(\x0b2\x1f.nebius.logging.v1.ExportStatusR\x07exports\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"^\n\x14GetExportInfoRequest\x12F\n\x13export_operation_id\x18\x01 \x01(\tB\x16\xbaH\x03\xc8\x01\x01\xe2J\r\n\x0boplogexportR\x11exportOperationId2\x82\x03\n\x10LogExportService\x12O\n\nExportLogs\x12$.nebius.logging.v1.ExportLogsRequest\x1a\x1b.nebius.common.v1.Operation\x12Y\n\rGetExportInfo\x12\'.nebius.logging.v1.GetExportInfoRequest\x1a\x1f.nebius.logging.v1.ExportStatus\x12\\\n\x0bListExports\x12%.nebius.logging.v1.ListExportsRequest\x1a&.nebius.logging.v1.ListExportsResponse\x12V\n\x10CancelExportLogs\x12*.nebius.logging.v1.CancelExportLogsRequest\x1a\x16.google.protobuf.Empty\x1a\x0c\xbaJ\tcpl.teploBd\n\x18ai.nebius.pub.logging.v1B\x15LogExportServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/logging/v1b\x06proto3',
+)
+_register_file(
+    "nebius/common/v1/metadata.proto",
+    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xa4\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"X\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04nameBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
+)
+_register_file(
+    "nebius/logging/v1/stream.proto",
+    b'\n\x1enebius/logging/v1/stream.proto\x12\x11nebius.logging.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a"nebius/logging/v1/log_export.proto"\xc4\x01\n\x06Stream\x12F\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x06\xbaH\x03\xc8\x01\x01R\x08metadata\x129\n\x04spec\x18\x02 \x01(\x0b2\x1d.nebius.logging.v1.StreamSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x127\n\x06status\x18\x03 \x01(\x0b2\x1f.nebius.logging.v1.StreamStatusR\x06status"\xe5\x01\n\nStreamSpec\x12?\n\x06filter\x18\x01 \x01(\x0b2\x1f.nebius.logging.v1.StreamFilterB\x06\xbaH\x03\xc8\x01\x01R\x06filter\x129\n\x04sink\x18\x02 \x01(\x0b2\x1d.nebius.logging.v1.StreamSinkB\x06\xbaH\x03\xc8\x01\x01R\x04sink\x12?\n\x06format\x18\x03 \x01(\x0b2\x1f.nebius.logging.v1.StreamFormatB\x06\xbaH\x03\xc8\x01\x01R\x06format\x12\x1a\n\x08disabled\x18\x05 \x01(\x08R\x08disabled"\xbe\x02\n\x0cStreamStatus\x12;\n\x05state\x18\x01 \x01(\x0e2%.nebius.logging.v1.StreamStatus.StateR\x05state\x12,\n\x12last_error_message\x18\x02 \x01(\tR\x10lastErrorMessage\x12;\n\x0berror_since\x18\x04 \x01(\x0b2\x1a.google.protobuf.TimestampR\nerrorSince\x12K\n\x18object_storage_bucket_id\x18\x05 \x01(\tB\x12\xe2J\x0f\n\rstoragebucketR\x15objectStorageBucketId"9\n\x05State\x12\x0b\n\x07UNKNOWN\x10\x00\x12\n\n\x06ACTIVE\x10\x01\x12\x0c\n\x08DISABLED\x10\x02\x12\t\n\x05ERROR\x10\x03"A\n\x0cStreamFilter\x121\n\x10match_expression\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0fmatchExpression"y\n\nStreamSink\x12Z\n\x0eobject_storage\x18\x01 \x01(\x0b21.nebius.logging.v1.NebiusObjectStorageDestinationH\x00R\robjectStorageB\x0f\n\x06target\x12\x05\xbaH\x02\x08\x01"\xa6\x02\n\x0cStreamFormat\x12_\n\x13log_attributes_mode\x18\x01 \x01(\x0b2-.nebius.logging.v1.StreamFormat.LogAttributesH\x00R\x11logAttributesMode\x12_\n\x11message_json_mode\x18\x02 \x01(\x0b2+.nebius.logging.v1.StreamFormat.MessageJSONB\x04\xbaJ\x01\x06H\x00R\x0fmessageJsonMode\x1a/\n\rLogAttributes\x12\x1e\n\nattributes\x18\x01 \x03(\tR\nattributes\x1a\r\n\x0bMessageJSONB\x14\n\x0bstream_mode\x12\x05\xbaH\x02\x08\x01BZ\n\x18ai.nebius.pub.logging.v1B\x0bStreamProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/logging/v1b\x06proto3',
+)
+_register_file(
+    "nebius/logging/v1/stream_service.proto",
+    b'\n&nebius/logging/v1/stream_service.proto\x12\x11nebius.logging.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a\x1enebius/logging/v1/stream.proto"<\n\x10GetStreamRequest\x12(\n\x02id\x18\x01 \x01(\tB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\n\rloggingstreamR\x02id"u\n\x12ListStreamsRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"n\n\x13ListStreamsResponse\x12/\n\x05items\x18\x01 \x03(\x0b2\x19.nebius.logging.v1.StreamR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\x98\x01\n\x13CreateStreamRequest\x12F\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x06\xbaH\x03\xc8\x01\x01R\x08metadata\x129\n\x04spec\x18\x02 \x01(\x0b2\x1d.nebius.logging.v1.StreamSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"\x98\x01\n\x13UpdateStreamRequest\x12F\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x06\xbaH\x03\xc8\x01\x01R\x08metadata\x129\n\x04spec\x18\x02 \x01(\x0b2\x1d.nebius.logging.v1.StreamSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"?\n\x13DeleteStreamRequest\x12(\n\x02id\x18\x01 \x01(\tB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\n\rloggingstreamR\x02id2\xf4\x03\n\rStreamService\x12E\n\x03Get\x12#.nebius.logging.v1.GetStreamRequest\x1a\x19.nebius.logging.v1.Stream\x12J\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x19.nebius.logging.v1.Stream\x12U\n\x04List\x12%.nebius.logging.v1.ListStreamsRequest\x1a&.nebius.logging.v1.ListStreamsResponse\x12M\n\x06Create\x12&.nebius.logging.v1.CreateStreamRequest\x1a\x1b.nebius.common.v1.Operation\x12M\n\x06Update\x12&.nebius.logging.v1.UpdateStreamRequest\x1a\x1b.nebius.common.v1.Operation\x12M\n\x06Delete\x12&.nebius.logging.v1.DeleteStreamRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x0c\xbaJ\tcpl.teploBa\n\x18ai.nebius.pub.logging.v1B\x12StreamServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/logging/v1b\x06proto3',
 )
 
 OrderBy = _enum_class(
@@ -168,6 +180,7 @@ NebiusObjectStorageDestination = _message_class(
     message_deprecation_details="",
     field_deprecation_details={},
     enum_value_deprecations={},
+    immutable_fields=["by_name", "id"],
 )
 NebiusObjectStorageDestination.__module__ = __name__
 
@@ -266,6 +279,234 @@ GetExportInfoRequest = _message_class(
 )
 GetExportInfoRequest.__module__ = __name__
 
+Stream = _message_class(
+    "nebius.logging.v1.Stream",
+    "Stream",
+    {"metadata": "metadata", "spec": "spec", "status": "status"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+Stream.__module__ = __name__
+
+Stream.__doc__ = (
+    "Stream specifies logging stream parameters. metadata.parent\\_id defines the parent container to stream logs from."
+)
+
+StreamSpec = _message_class(
+    "nebius.logging.v1.StreamSpec",
+    "StreamSpec",
+    {"disabled": "disabled", "filter": "filter", "format": "format", "sink": "sink"},
+    {},
+    {
+        "disabled": "If set, logging stream would not be active and its effect on routing logs would not be applied.",
+        "filter": "filter controls which logs are part of the stream.",
+        "format": "format defines how log entries are written to the sink.",
+        "sink": "sink is a destination to write logs to.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+StreamSpec.__module__ = __name__
+
+StreamStatus = _message_class(
+    "nebius.logging.v1.StreamStatus",
+    "StreamStatus",
+    {
+        "error_since": "error_since",
+        "last_error_message": "last_error_message",
+        "object_storage_bucket_id": "object_storage_bucket_id",
+        "state": "state",
+    },
+    {},
+    {
+        "error_since": "time the stream entered state = ERROR; unset in other states",
+        "last_error_message": "last error message when state = ERROR",
+        "object_storage_bucket_id": "ID of the destination Object Storage bucket. The service resolves it from ``spec.sink.object_storage`` on create.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+StreamStatus.__module__ = __name__
+
+StreamStatus__State = _enum_class(
+    "nebius.logging.v1.StreamStatus.State",
+    "StreamStatus__State",
+    {"UNKNOWN": 0, "ACTIVE": 1, "DISABLED": 2, "ERROR": 3},
+)
+StreamStatus__State.__module__ = __name__
+
+StreamStatus__State.__doc__ = "State is the current state of the stream."
+
+setattr(StreamStatus, "State", StreamStatus__State)
+StreamFilter = _message_class(
+    "nebius.logging.v1.StreamFilter",
+    "StreamFilter",
+    {"match_expression": "match_expression"},
+    {},
+    {
+        "match_expression": 'LogQL match expression selecting log entries to export.\nExample: ``{app="myapp"} |= "error"`` selects logs from app "myapp" containing the word "error".'
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+StreamFilter.__module__ = __name__
+
+StreamSink = _message_class(
+    "nebius.logging.v1.StreamSink",
+    "StreamSink",
+    {"object_storage": "object_storage"},
+    {"target": "target"},
+    {"object_storage": "Destination object storage where exported logs are written."},
+    {"target": "Defines the destination where the stream's logs will be exported."},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+StreamSink.__module__ = __name__
+
+StreamFormat = _message_class(
+    "nebius.logging.v1.StreamFormat",
+    "StreamFormat",
+    {"log_attributes_mode": "log_attributes_mode", "message_json_mode": "message_json_mode"},
+    {"stream_mode": "stream_mode"},
+    {
+        "log_attributes_mode": "Enables structured log mode output format (timestamp, level, **region**, message, attributes map).",
+        "message_json_mode": 'Enables "message-as-json" output format.',
+    },
+    {"stream_mode": "Selects the output format for the log stream."},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+StreamFormat.__module__ = __name__
+
+StreamFormat__LogAttributes = _message_class(
+    "nebius.logging.v1.StreamFormat.LogAttributes",
+    "StreamFormat__LogAttributes",
+    {"attributes": "attributes"},
+    {},
+    {"attributes": "list of attributes to write to log stream, empty means all attributes."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+StreamFormat__LogAttributes.__module__ = __name__
+
+StreamFormat__LogAttributes.__doc__ = "configuration for structured log output format."
+
+setattr(StreamFormat, "LogAttributes", StreamFormat__LogAttributes)
+StreamFormat__MessageJSON = _message_class(
+    "nebius.logging.v1.StreamFormat.MessageJSON",
+    "StreamFormat__MessageJSON",
+    {},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+StreamFormat__MessageJSON.__module__ = __name__
+
+StreamFormat__MessageJSON.__doc__ = 'configuration for "message-as-json" log output format.'
+
+setattr(StreamFormat, "MessageJSON", StreamFormat__MessageJSON)
+GetStreamRequest = _message_class(
+    "nebius.logging.v1.GetStreamRequest",
+    "GetStreamRequest",
+    {"id": "id"},
+    {},
+    {"id": "ID of the log stream to return."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+GetStreamRequest.__module__ = __name__
+
+ListStreamsRequest = _message_class(
+    "nebius.logging.v1.ListStreamsRequest",
+    "ListStreamsRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {},
+    {
+        "page_size": "Maximum number of items to return in the response.",
+        "page_token": "Token from the previous response to get the next page of results.",
+        "parent_id": "ID of the parent container to list log streams from.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListStreamsRequest.__module__ = __name__
+
+ListStreamsResponse = _message_class(
+    "nebius.logging.v1.ListStreamsResponse",
+    "ListStreamsResponse",
+    {"items": "items", "next_page_token": "next_page_token"},
+    {},
+    {
+        "items": "List of log streams.",
+        "next_page_token": "Token to get the next page of results. It is empty on the last page.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListStreamsResponse.__module__ = __name__
+
+CreateStreamRequest = _message_class(
+    "nebius.logging.v1.CreateStreamRequest",
+    "CreateStreamRequest",
+    {"metadata": "metadata", "spec": "spec"},
+    {},
+    {"metadata": "Metadata of the log stream to create.", "spec": "Specification of the log stream to create."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+CreateStreamRequest.__module__ = __name__
+
+UpdateStreamRequest = _message_class(
+    "nebius.logging.v1.UpdateStreamRequest",
+    "UpdateStreamRequest",
+    {"metadata": "metadata", "spec": "spec"},
+    {},
+    {"metadata": "Metadata of the log stream to update.", "spec": "Specification of the log stream to update."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+UpdateStreamRequest.__module__ = __name__
+
+DeleteStreamRequest = _message_class(
+    "nebius.logging.v1.DeleteStreamRequest",
+    "DeleteStreamRequest",
+    {"id": "id"},
+    {},
+    {"id": "ID of the log stream to delete."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+DeleteStreamRequest.__module__ = __name__
+
 from .....aio.client import Client as _Client, ClientWithOperations as _ClientWithOperations
 from .....aio.constant_channel import Constant as _Constant
 from .....aio.operation import Operation as _Operation
@@ -363,19 +604,168 @@ class LogExportServiceClient(_ClientWithOperations):
 
 _register_client("nebius.logging.v1.LogExportService", LogExportServiceClient)
 
+from .....aio.client import Client as _Client, ClientWithOperations as _ClientWithOperations
+from .....aio.constant_channel import Constant as _Constant
+from .....aio.operation import Operation as _Operation
+from .....aio.request import Request as _Request
+from .....aio.request_kwargs import RequestKwargs as _RequestKwargs, StreamRequestKwargs as _StreamRequestKwargs
+from .....aio.route import Route as _Route
+from .....aio.stream import StreamRequest as _StreamRequest
+from .....base.fieldmask_protobuf import ensure_reset_mask_in_metadata as _ensure_reset_mask_in_metadata
+
+from typing_extensions import Unpack as _Unpack
+
+
+class StreamServiceClient(_ClientWithOperations):
+    "StreamService manages log streams. A log stream continuously exports logs that match a filter to a sink.\n\nThis class provides client methods for the ``nebius.logging.v1.StreamService`` service."
+
+    __service_name__ = "nebius.logging.v1.StreamService"
+    """Fully qualified protobuf service name for RPC routes."""
+    __api_service_name__ = "cpl.teplo"
+    """API gateway name for service routes."""
+    __registry__ = _REGISTRY
+    """Descriptor registry for request metadata."""
+    __PB2_DESCRIPTOR__ = _REGISTRY.service_descriptor("nebius.logging.v1.StreamService")
+    """Alias for code that expects a protobuf service descriptor."""
+
+    @classmethod
+    def get_descriptor(cls):
+        """Return the protobuf service descriptor from the registry."""
+        return _REGISTRY.service_descriptor("nebius.logging.v1.StreamService")
+
+    __operation_type__ = _REGISTRY.message_class("nebius.common.v1.Operation")
+    """Message type representing a long-running operation."""
+    __operation_source_method__ = "Create"
+    """RPC method that supplies the operation route."""
+
+    def operation_service(self):
+        """Return the client that manages long-running operations."""
+        if self.__operation_service__ is None:
+            service_type = _REGISTRY.client_class("nebius.common.v1.OperationService")
+            self.__operation_service__ = service_type(
+                _Constant(
+                    _Route(
+                        service="nebius.logging.v1.StreamService",
+                        method="Create",
+                        api_service_name="cpl.teplo",
+                        registry=_REGISTRY,
+                    ),
+                    self._channel,
+                )
+            )
+        return self.__operation_service__
+
+    def get(self, request: GetStreamRequest, **kwargs: _Unpack[_RequestKwargs]) -> _Request[GetStreamRequest, Stream]:
+        "Returns the specified log stream.\n\nThe request object is returned without starting the RPC."
+        return super().request("Get", request, _REGISTRY.message_class("nebius.logging.v1.Stream"), **kwargs)
+
+    def get_by_name(
+        self, request: _REGISTRY.message_class("nebius.common.v1.GetByNameRequest"), **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[_REGISTRY.message_class("nebius.common.v1.GetByNameRequest"), Stream]:
+        "Returns the log stream with the specified name in the specified parent container.\n\nThe request object is returned without starting the RPC."
+        return super().request("GetByName", request, _REGISTRY.message_class("nebius.logging.v1.Stream"), **kwargs)
+
+    def list(
+        self, request: ListStreamsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListStreamsRequest, ListStreamsResponse]:
+        "Lists the log streams in the specified parent container.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "List", request, _REGISTRY.message_class("nebius.logging.v1.ListStreamsResponse"), **kwargs
+        )
+
+    def create(
+        self, request: CreateStreamRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[CreateStreamRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
+        "Creates a log stream.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "Create",
+            request,
+            _REGISTRY.message_class("nebius.common.v1.Operation"),
+            result_wrapper=lambda _method, _channel, value: _Operation(
+                _Route(
+                    service="nebius.logging.v1.StreamService",
+                    method="Create",
+                    api_service_name="cpl.teplo",
+                    registry=_REGISTRY,
+                ),
+                _channel,
+                value,
+            ),
+            **kwargs,
+        )
+
+    def update(
+        self, request: UpdateStreamRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[UpdateStreamRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
+        "Updates the specified log stream.\n\nThe request object is returned without starting the RPC."
+        kwargs["metadata"] = _ensure_reset_mask_in_metadata(request, kwargs.get("metadata"))
+        return super().request(
+            "Update",
+            request,
+            _REGISTRY.message_class("nebius.common.v1.Operation"),
+            result_wrapper=lambda _method, _channel, value: _Operation(
+                _Route(
+                    service="nebius.logging.v1.StreamService",
+                    method="Update",
+                    api_service_name="cpl.teplo",
+                    registry=_REGISTRY,
+                ),
+                _channel,
+                value,
+            ),
+            **kwargs,
+        )
+
+    def delete(
+        self, request: DeleteStreamRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[DeleteStreamRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
+        "Deletes the specified log stream.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "Delete",
+            request,
+            _REGISTRY.message_class("nebius.common.v1.Operation"),
+            result_wrapper=lambda _method, _channel, value: _Operation(
+                _Route(
+                    service="nebius.logging.v1.StreamService",
+                    method="Delete",
+                    api_service_name="cpl.teplo",
+                    registry=_REGISTRY,
+                ),
+                _channel,
+                value,
+            ),
+            **kwargs,
+        )
+
+
+_register_client("nebius.logging.v1.StreamService", StreamServiceClient)
+
 __all__ = [
     "CancelExportLogsRequest",
+    "CreateStreamRequest",
+    "DeleteStreamRequest",
     "ExportFilter",
     "ExportLogsRequest",
     "ExportParams",
     "ExportStatus",
     "GetExportInfoRequest",
+    "GetStreamRequest",
     "ListExportsRequest",
     "ListExportsResponse",
+    "ListStreamsRequest",
+    "ListStreamsResponse",
     "LogExportServiceClient",
     "LogsExport",
     "LogsExportFormat",
     "NebiusObjectStorageBucketByName",
     "NebiusObjectStorageDestination",
     "OrderBy",
+    "Stream",
+    "StreamFilter",
+    "StreamFormat",
+    "StreamServiceClient",
+    "StreamSink",
+    "StreamSpec",
+    "StreamStatus",
+    "UpdateStreamRequest",
 ]
