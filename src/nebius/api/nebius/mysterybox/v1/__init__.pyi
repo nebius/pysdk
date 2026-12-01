@@ -244,6 +244,14 @@ class SecretSpec(_Message):
         """Set or clear the generated ``description`` field."""
         ...
     @property
+    def kms_key_id(self) -> _builtins.str | None:
+        """The KMS key to be used for encrypting the secret's payload. If not specified, the default KMS key will be used. This parameter must be\nspecified only during create operations."""
+        ...
+    @kms_key_id.setter
+    def kms_key_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``kms_key_id`` field."""
+        ...
+    @property
     def primary_version_id(self) -> _builtins.str | None:
         """Specifies the primary version of the secret to update its payload. This parameter should only be provided during update operations."""
         ...
@@ -264,6 +272,7 @@ class SecretSpec(_Message):
         initial_message: _SerializableMessage | None = None,
         *,
         description: _builtins.str | None | _UnsetType = ...,
+        kms_key_id: _builtins.str | None | _UnsetType = ...,
         primary_version_id: _builtins.str | None | _UnsetType = ...,
         secret_version: SecretVersionSpec | None | _UnsetType = ...,
     ) -> None:

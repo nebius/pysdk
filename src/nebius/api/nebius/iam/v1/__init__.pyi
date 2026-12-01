@@ -1497,6 +1497,14 @@ class FederationSpec(_Message):
     def saml_settings(self, value: SamlSettings | None) -> None:
         """Set or clear the generated ``saml_settings`` field."""
         ...
+    @property
+    def default_group_ids(self) -> _MutableSequence[_builtins.str]:
+        """IDs of groups that new users of this federation join automatically.\nWhen ``user_account_auto_creation`` is enabled, IAM adds users to these groups as it creates their accounts at first sign-in.\nOnly existing tenant-level groups in the same tenant as the federation are allowed.\nThis setting does not apply to existing users or manually created accounts.\nUpdating this list does not modify existing (previously automatically created according to the previous policy) group memberships."""
+        ...
+    @default_group_ids.setter
+    def default_group_ids(self, value: _Iterable[_builtins.str] | None) -> None:
+        """Set or clear the generated ``default_group_ids`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -1504,6 +1512,7 @@ class FederationSpec(_Message):
         user_account_auto_creation: _builtins.bool | None | _UnsetType = ...,
         active: _builtins.bool | None | _UnsetType = ...,
         saml_settings: SamlSettings | None | _UnsetType = ...,
+        default_group_ids: _Iterable[_builtins.str] | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...

@@ -118,6 +118,8 @@
     "src/nebius/api/nebius/quotas/v1/__init__.pyi",
     "src/nebius/api/nebius/registry/v1/__init__.py",
     "src/nebius/api/nebius/registry/v1/__init__.pyi",
+    "src/nebius/api/nebius/secretstash/v1/__init__.py",
+    "src/nebius/api/nebius/secretstash/v1/__init__.pyi",
     "src/nebius/api/nebius/storage/v1/__init__.py",
     "src/nebius/api/nebius/storage/v1/__init__.pyi",
     "src/nebius/api/nebius/storage/v1alpha1/__init__.py",

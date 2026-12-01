@@ -61,7 +61,7 @@ _register_file(
 )
 _register_file(
     "nebius/mysterybox/v1/secret.proto",
-    b'\n!nebius/mysterybox/v1/secret.proto\x12\x14nebius.mysterybox.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a)nebius/mysterybox/v1/secret_version.proto"\xce\x01\n\x06Secret\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x124\n\x04spec\x18\x02 \x01(\x0b2 .nebius.mysterybox.v1.SecretSpecR\x04spec\x12@\n\x06status\x18\x03 \x01(\x0b2".nebius.mysterybox.v1.SecretStatusB\x04\xbaJ\x01\x05R\x06status"\xe2\x01\n\nSecretSpec\x12 \n\x0bdescription\x18\x01 \x01(\tR\x0bdescription\x12D\n\x12primary_version_id\x18\x03 \x01(\tB\x11\xbaJ\x01\x07\xe2J\n\n\x08mbsecverH\x00R\x10primaryVersionId\x88\x01\x01\x12U\n\x0esecret_version\x18\x04 \x01(\x0b2\'.nebius.mysterybox.v1.SecretVersionSpecB\x05\xbaJ\x02\x04\x02R\rsecretVersionB\x15\n\x13_primary_version_id"\xc9\x02\n\x0cSecretStatus\x12>\n\x05state\x18\x01 \x01(\x0e2(.nebius.mysterybox.v1.SecretStatus.StateR\x05state\x129\n\ndeleted_at\x18\x02 \x01(\x0b2\x1a.google.protobuf.TimestampR\tdeletedAt\x125\n\x08purge_at\x18\x03 \x01(\x0b2\x1a.google.protobuf.TimestampR\x07purgeAt\x12?\n\x14effective_kms_key_id\x18\x04 \x01(\tB\x0e\xe2J\x0b\n\tkmssymkeyR\x11effectiveKmsKeyId"F\n\x05State\x12\x15\n\x11STATE_UNSPECIFIED\x10\x00\x12\n\n\x06ACTIVE\x10\x01\x12\x1a\n\x16SCHEDULED_FOR_DELETION\x10\x02B`\n\x1bai.nebius.pub.mysterybox.v1B\x0bSecretProtoP\x01Z2github.com/nebius/gosdk/proto/nebius/mysterybox/v1b\x06proto3',
+    b'\n!nebius/mysterybox/v1/secret.proto\x12\x14nebius.mysterybox.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a)nebius/mysterybox/v1/secret_version.proto"\xce\x01\n\x06Secret\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x124\n\x04spec\x18\x02 \x01(\x0b2 .nebius.mysterybox.v1.SecretSpecR\x04spec\x12@\n\x06status\x18\x03 \x01(\x0b2".nebius.mysterybox.v1.SecretStatusB\x04\xbaJ\x01\x05R\x06status"\xa8\x02\n\nSecretSpec\x12 \n\x0bdescription\x18\x01 \x01(\tR\x0bdescription\x125\n\nkms_key_id\x18\x02 \x01(\tB\x12\xbaJ\x01\x02\xe2J\x0b\n\tkmssymkeyH\x00R\x08kmsKeyId\x88\x01\x01\x12D\n\x12primary_version_id\x18\x03 \x01(\tB\x11\xbaJ\x01\x07\xe2J\n\n\x08mbsecverH\x01R\x10primaryVersionId\x88\x01\x01\x12U\n\x0esecret_version\x18\x04 \x01(\x0b2\'.nebius.mysterybox.v1.SecretVersionSpecB\x05\xbaJ\x02\x04\x02R\rsecretVersionB\r\n\x0b_kms_key_idB\x15\n\x13_primary_version_id"\xc9\x02\n\x0cSecretStatus\x12>\n\x05state\x18\x01 \x01(\x0e2(.nebius.mysterybox.v1.SecretStatus.StateR\x05state\x129\n\ndeleted_at\x18\x02 \x01(\x0b2\x1a.google.protobuf.TimestampR\tdeletedAt\x125\n\x08purge_at\x18\x03 \x01(\x0b2\x1a.google.protobuf.TimestampR\x07purgeAt\x12?\n\x14effective_kms_key_id\x18\x04 \x01(\tB\x0e\xe2J\x0b\n\tkmssymkeyR\x11effectiveKmsKeyId"F\n\x05State\x12\x15\n\x11STATE_UNSPECIFIED\x10\x00\x12\n\n\x06ACTIVE\x10\x01\x12\x1a\n\x16SCHEDULED_FOR_DELETION\x10\x02B`\n\x1bai.nebius.pub.mysterybox.v1B\x0bSecretProtoP\x01Z2github.com/nebius/gosdk/proto/nebius/mysterybox/v1b\x06proto3',
 )
 _register_file(
     "google/protobuf/any.proto",
@@ -181,10 +181,16 @@ Secret.__module__ = __name__
 SecretSpec = _message_class(
     "nebius.mysterybox.v1.SecretSpec",
     "SecretSpec",
-    {"description": "description", "primary_version_id": "primary_version_id", "secret_version": "secret_version"},
+    {
+        "description": "description",
+        "kms_key_id": "kms_key_id",
+        "primary_version_id": "primary_version_id",
+        "secret_version": "secret_version",
+    },
     {},
     {
         "description": "Description of the secret.",
+        "kms_key_id": "The KMS key to be used for encrypting the secret's payload. If not specified, the default KMS key will be used. This parameter must be\nspecified only during create operations.",
         "primary_version_id": "Specifies the primary version of the secret to update its payload. This parameter should only be provided during update operations.",
         "secret_version": "Secret's version specification, defines the secret version, including its payload. This parameter must be specified only during create\noperations.",
     },
@@ -192,7 +198,7 @@ SecretSpec = _message_class(
     message_deprecation_details="",
     field_deprecation_details={},
     enum_value_deprecations={},
-    immutable_fields=["secret_version"],
+    immutable_fields=["kms_key_id", "secret_version"],
 )
 SecretSpec.__module__ = __name__
 
