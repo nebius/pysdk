@@ -5,12 +5,11 @@ It does not replace an existing key. The key lets the server prevent duplicate
 effects when a client retries an operation.
 """
 
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from logging import getLogger
 from typing import TypeVar
 from uuid import uuid4
 
-from grpc.aio._call import UnaryUnaryCall
 from grpc.aio._interceptor import ClientCallDetails, UnaryUnaryClientInterceptor
 from grpc.aio._metadata import Metadata as GRPCMetadata
 
@@ -65,10 +64,10 @@ class IdempotencyKeyInterceptor(UnaryUnaryClientInterceptor):  # type: ignore[un
 
     async def intercept_unary_unary(
         self,
-        continuation: Callable[[ClientCallDetails, Req], UnaryUnaryCall | Res],  # type: ignore[type-arg,unused-ignore]
+        continuation: Callable[[ClientCallDetails, Req], Awaitable[Res]],
         client_call_details: ClientCallDetails,
         request: Req,
-    ) -> UnaryUnaryCall | Res:  # type: ignore[type-arg,unused-ignore]
+    ) -> Res:
         """Add an idempotency key to a unary-unary gRPC call.
 
         :param continuation: The next interceptor in the chain or the actual call.
@@ -76,7 +75,9 @@ class IdempotencyKeyInterceptor(UnaryUnaryClientInterceptor):  # type: ignore[un
         :param request: The request payload.
         :returns: The result of the gRPC call.
         """
-        if client_call_details.metadata is None:
-            client_call_details.metadata = GRPCMetadata()
-        ensure_key_in_metadata(client_call_details.metadata)
-        return await continuation(client_call_details, request)  # type: ignore
+        metadata = client_call_details.metadata
+        if metadata is None:
+            metadata = GRPCMetadata()
+            client_call_details = client_call_details._replace(metadata=metadata)
+        ensure_key_in_metadata(metadata)
+        return await continuation(client_call_details, request)
