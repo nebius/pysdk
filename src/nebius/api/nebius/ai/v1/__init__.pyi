@@ -2711,7 +2711,7 @@ class JobSpec__FileInjection(_Message):
         ...
     @property
     def content(self) -> _builtins.bytes:
-        """File content. On create, must contain between 1 byte and 64 KiB\n(one SecretStash secret payload).\nReturned only by Get with view SECRET."""
+        """File content. Fixed mode allows up to 64 KiB per file.\nIn Auto mode, the service sets the limits, up to 3 MiB in total.\nReturned only by Get with view SECRET."""
         ...
     @content.setter
     def content(self, value: _builtins.bytes | None) -> None:

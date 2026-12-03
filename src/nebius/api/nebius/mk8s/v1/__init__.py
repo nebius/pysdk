@@ -73,7 +73,7 @@ _register_file(
 )
 _register_file(
     "nebius/mk8s/v1/cluster_service.proto",
-    b'\n$nebius/mk8s/v1/cluster_service.proto\x12\x0enebius.mk8s.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a\x1cnebius/mk8s/v1/cluster.proto"\x8b\x04\n\x14CreateClusterRequest\x12\xc1\x03\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x80\x03\xbaH\xf0\x02\xba\x01\x81\x02\n\rmetadata_name\x12|\'name\' must be 1 to 63 characters long and use only letters, digits, \'-\', or \'_\', starting and ending with a letter or digit\x1arsize(this.name) >= 1 && size(this.name) <= 63 && this.name.matches(\'^(([A-Za-z0-9][-A-Za-z0-9_]*)?[A-Za-z0-9])?$\')\xba\x01e\n\x12metadata_parent_id\x123\'parent_id\' must be no more than 63 characters long\x1a\x1asize(this.parent_id) <= 63\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12/\n\x04spec\x18\x02 \x01(\x0b2\x1b.nebius.mk8s.v1.ClusterSpecR\x04spec"\x9c\x01\n\x11GetClusterRequest\x12&\n\x02id\x18\x01 \x01(\tB\x16\xbaH\x03\xc8\x01\x01\xe2J\r\n\x0bmk8sclusterR\x02id\x12_\n\x10resource_version\x18\x02 \x01(\tB4\xd2J/\x12-This field is ignored. Omit it from requests.\x18\x01R\x0fresourceVersion"\x82\x01\n\x13ListClustersRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"m\n\x14ListClustersResponse\x12-\n\x05items\x18\x01 \x03(\x0b2\x17.nebius.mk8s.v1.ClusterR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\x9b\x01\n\x14UpdateClusterRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12/\n\x04spec\x18\x02 \x01(\x0b2\x1b.nebius.mk8s.v1.ClusterSpecR\x04spec">\n\x14DeleteClusterRequest\x12&\n\x02id\x18\x01 \x01(\tB\x16\xbaH\x03\xc8\x01\x01\xe2J\r\n\x0bmk8sclusterR\x02id"(\n&ListClusterControlPlaneVersionsRequest"k\n\'ListClusterControlPlaneVersionsResponse\x12@\n\x05items\x18\x01 \x03(\x0b2*.nebius.mk8s.v1.ClusterControlPlaneVersionR\x05items"\xb2\x01\n\x1aClusterControlPlaneVersion\x12\x18\n\x07version\x18\x01 \x01(\tR\x07version\x12\x1e\n\nrestricted\x18\x02 \x01(\x08R\nrestricted\x12:\n\x0bend_of_life\x18\x03 \x01(\x0b2\x1a.google.protobuf.TimestampR\tendOfLife\x12\x1e\n\ndeprecated\x18\x04 \x01(\x08R\ndeprecated2\xee\x04\n\x0eClusterService\x12A\n\x03Get\x12!.nebius.mk8s.v1.GetClusterRequest\x1a\x17.nebius.mk8s.v1.Cluster\x12H\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x17.nebius.mk8s.v1.Cluster\x12Q\n\x04List\x12#.nebius.mk8s.v1.ListClustersRequest\x1a$.nebius.mk8s.v1.ListClustersResponse\x12K\n\x06Create\x12$.nebius.mk8s.v1.CreateClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n\x06Update\x12$.nebius.mk8s.v1.UpdateClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n\x06Delete\x12$.nebius.mk8s.v1.DeleteClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12\x8b\x01\n\x18ListControlPlaneVersions\x126.nebius.mk8s.v1.ListClusterControlPlaneVersionsRequest\x1a7.nebius.mk8s.v1.ListClusterControlPlaneVersionsResponse\x1a\x07\xbaJ\x04mk8sB\\\n\x15ai.nebius.pub.mk8s.v1B\x13ClusterServiceProtoP\x01Z,github.com/nebius/gosdk/proto/nebius/mk8s/v1b\x06proto3',
+    b'\n$nebius/mk8s/v1/cluster_service.proto\x12\x0enebius.mk8s.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a\x1cnebius/mk8s/v1/cluster.proto"\x8b\x04\n\x14CreateClusterRequest\x12\xc1\x03\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x80\x03\xbaH\xf0\x02\xba\x01\x81\x02\n\rmetadata_name\x12|\'name\' must be 1 to 63 characters long and use only letters, digits, \'-\', or \'_\', starting and ending with a letter or digit\x1arsize(this.name) >= 1 && size(this.name) <= 63 && this.name.matches(\'^(([A-Za-z0-9][-A-Za-z0-9_]*)?[A-Za-z0-9])?$\')\xba\x01e\n\x12metadata_parent_id\x123\'parent_id\' must be no more than 63 characters long\x1a\x1asize(this.parent_id) <= 63\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12/\n\x04spec\x18\x02 \x01(\x0b2\x1b.nebius.mk8s.v1.ClusterSpecR\x04spec"\x9c\x01\n\x11GetClusterRequest\x12&\n\x02id\x18\x01 \x01(\tB\x16\xbaH\x03\xc8\x01\x01\xe2J\r\n\x0bmk8sclusterR\x02id\x12_\n\x10resource_version\x18\x02 \x01(\tB4\xd2J/\x12-This field is ignored. Omit it from requests.\x18\x01R\x0fresourceVersion"\x82\x01\n\x13ListClustersRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"m\n\x14ListClustersResponse\x12-\n\x05items\x18\x01 \x03(\x0b2\x17.nebius.mk8s.v1.ClusterR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\x9b\x01\n\x14UpdateClusterRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12/\n\x04spec\x18\x02 \x01(\x0b2\x1b.nebius.mk8s.v1.ClusterSpecR\x04spec">\n\x14DeleteClusterRequest\x12&\n\x02id\x18\x01 \x01(\tB\x16\xbaH\x03\xc8\x01\x01\xe2J\r\n\x0bmk8sclusterR\x02id"(\n&ListClusterControlPlaneVersionsRequest"k\n\'ListClusterControlPlaneVersionsResponse\x12@\n\x05items\x18\x01 \x03(\x0b2*.nebius.mk8s.v1.ClusterControlPlaneVersionR\x05items"\xb2\x01\n\x1aClusterControlPlaneVersion\x12\x18\n\x07version\x18\x01 \x01(\tR\x07version\x12\x1e\n\nrestricted\x18\x02 \x01(\x08R\nrestricted\x12:\n\x0bend_of_life\x18\x03 \x01(\x0b2\x1a.google.protobuf.TimestampR\tendOfLife\x12\x1e\n\ndeprecated\x18\x04 \x01(\x08R\ndeprecated"H\n\x1eGetClusterUpgradeChecksRequest\x12&\n\x02id\x18\x01 \x01(\tB\x16\xbaH\x03\xc8\x01\x01\xe2J\r\n\x0bmk8sclusterR\x02id"\xe2\x01\n\x14ClusterUpgradeChecks\x12\'\n\x0fcurrent_version\x18\x01 \x01(\tR\x0ecurrentVersion\x12%\n\x0etarget_version\x18\x02 \x01(\tR\rtargetVersion\x12=\n\x0cevaluated_at\x18\x03 \x01(\x0b2\x1a.google.protobuf.TimestampR\x0bevaluatedAt\x12;\n\x06checks\x18\x04 \x03(\x0b2#.nebius.mk8s.v1.ClusterUpgradeCheckR\x06checks"\x8e\x04\n\x13ClusterUpgradeCheck\x12<\n\x04type\x18\x01 \x01(\x0e2(.nebius.mk8s.v1.ClusterUpgradeCheck.TypeR\x04type\x12B\n\x06result\x18\x02 \x01(\x0e2*.nebius.mk8s.v1.ClusterUpgradeCheck.ResultR\x06result\x12\x18\n\x07message\x18\x03 \x01(\tR\x07message\x12T\n\x11removed_api_usage\x18\x04 \x01(\x0b2&.nebius.mk8s.v1.RemovedAPIUsageDetailsH\x00R\x0fremovedApiUsage\x12T\n\x11node_version_skew\x18\x05 \x01(\x0b2&.nebius.mk8s.v1.NodeVersionSkewDetailsH\x00R\x0fnodeVersionSkew"J\n\x04Type\x12\x14\n\x10TYPE_UNSPECIFIED\x10\x00\x12\x15\n\x11REMOVED_API_USAGE\x10\x01\x12\x15\n\x11NODE_VERSION_SKEW\x10\x02"X\n\x06Result\x12\x16\n\x12RESULT_UNSPECIFIED\x10\x00\x12\x12\n\x0eISSUE_DETECTED\x10\x01\x12\x15\n\x11NO_ISSUE_DETECTED\x10\x02\x12\x0b\n\x07UNKNOWN\x10\x03B\t\n\x07details"\xcb\x01\n\x16RemovedAPIUsageDetails\x12=\n\x0cperiod_start\x18\x01 \x01(\x0b2\x1a.google.protobuf.TimestampR\x0bperiodStart\x129\n\nperiod_end\x18\x02 \x01(\x0b2\x1a.google.protobuf.TimestampR\tperiodEnd\x127\n\x06usages\x18\x03 \x03(\x0b2\x1f.nebius.mk8s.v1.RemovedAPIUsageR\x06usages"\xe4\x01\n\x0fRemovedAPIUsage\x12\x14\n\x05group\x18\x01 \x01(\tR\x05group\x12\x18\n\x07version\x18\x02 \x01(\tR\x07version\x12\x1a\n\x08resource\x18\x03 \x01(\tR\x08resource\x12 \n\x0bsubresource\x18\x04 \x01(\tR\x0bsubresource\x12\x1d\n\nremoved_in\x18\x05 \x01(\tR\tremovedIn\x12D\n\x10last_observed_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampR\x0elastObservedAt"_\n\x16NodeVersionSkewDetails\x12E\n\x0bnode_groups\x18\x01 \x03(\x0b2$.nebius.mk8s.v1.NodeGroupVersionSkewR\nnodeGroups"\x9c\x01\n\x14NodeGroupVersionSkew\x126\n\rnode_group_id\x18\x01 \x01(\tB\x12\xe2J\x0f\n\rmk8snodegroupR\x0bnodeGroupId\x12\x18\n\x07version\x18\x02 \x01(\tR\x07version\x122\n\x15min_supported_version\x18\x03 \x01(\tR\x13minSupportedVersion2\xd8\x05\n\x0eClusterService\x12A\n\x03Get\x12!.nebius.mk8s.v1.GetClusterRequest\x1a\x17.nebius.mk8s.v1.Cluster\x12H\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x17.nebius.mk8s.v1.Cluster\x12Q\n\x04List\x12#.nebius.mk8s.v1.ListClustersRequest\x1a$.nebius.mk8s.v1.ListClustersResponse\x12K\n\x06Create\x12$.nebius.mk8s.v1.CreateClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n\x06Update\x12$.nebius.mk8s.v1.UpdateClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n\x06Delete\x12$.nebius.mk8s.v1.DeleteClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12\x8b\x01\n\x18ListControlPlaneVersions\x126.nebius.mk8s.v1.ListClusterControlPlaneVersionsRequest\x1a7.nebius.mk8s.v1.ListClusterControlPlaneVersionsResponse\x12h\n\x10GetUpgradeChecks\x12..nebius.mk8s.v1.GetClusterUpgradeChecksRequest\x1a$.nebius.mk8s.v1.ClusterUpgradeChecks\x1a\x07\xbaJ\x04mk8sB\\\n\x15ai.nebius.pub.mk8s.v1B\x13ClusterServiceProtoP\x01Z,github.com/nebius/gosdk/proto/nebius/mk8s/v1b\x06proto3',
 )
 _register_file(
     "nebius/mk8s/v1/instance_template.proto",
@@ -556,6 +556,165 @@ ClusterControlPlaneVersion = _message_class(
     enum_value_deprecations={},
 )
 ClusterControlPlaneVersion.__module__ = __name__
+
+GetClusterUpgradeChecksRequest = _message_class(
+    "nebius.mk8s.v1.GetClusterUpgradeChecksRequest",
+    "GetClusterUpgradeChecksRequest",
+    {"id": "id"},
+    {},
+    {"id": "ID of the cluster to check."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+GetClusterUpgradeChecksRequest.__module__ = __name__
+
+ClusterUpgradeChecks = _message_class(
+    "nebius.mk8s.v1.ClusterUpgradeChecks",
+    "ClusterUpgradeChecks",
+    {
+        "checks": "checks",
+        "current_version": "current_version",
+        "evaluated_at": "evaluated_at",
+        "target_version": "target_version",
+    },
+    {},
+    {
+        "checks": "Results of the checks for ``target_version``.",
+        "current_version": 'Current Kubernetes version of the cluster control plane, in the MAJOR.MINOR format. Example: "1.32".',
+        "evaluated_at": "Time when the service computed the results.",
+        "target_version": 'Kubernetes version that the checks apply to, in the MAJOR.MINOR format. Example: "1.33".\nIt is the next minor version after ``current_version``.\nIt is empty when no newer version is available. Then the list of checks is also empty.',
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ClusterUpgradeChecks.__module__ = __name__
+
+ClusterUpgradeCheck = _message_class(
+    "nebius.mk8s.v1.ClusterUpgradeCheck",
+    "ClusterUpgradeCheck",
+    {
+        "message": "message",
+        "node_version_skew": "node_version_skew",
+        "removed_api_usage": "removed_api_usage",
+        "result": "result",
+        "type": "type",
+    },
+    {"details": "details"},
+    {
+        "message": "Explanation of the result for a person. It also describes the limits of the check.",
+        "node_version_skew": "Findings of the node version skew check.",
+        "removed_api_usage": "Findings of the removed API usage check.",
+        "result": "Result of the check.",
+        "type": "Type of the check.",
+    },
+    {
+        "details": "Findings of the check. The field is set only when the result is ``ISSUE_DETECTED``.\nIts type matches the type of the check."
+    },
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ClusterUpgradeCheck.__module__ = __name__
+
+ClusterUpgradeCheck__Type = _enum_class(
+    "nebius.mk8s.v1.ClusterUpgradeCheck.Type",
+    "ClusterUpgradeCheck__Type",
+    {"TYPE_UNSPECIFIED": 0, "REMOVED_API_USAGE": 1, "NODE_VERSION_SKEW": 2},
+)
+ClusterUpgradeCheck__Type.__module__ = __name__
+
+ClusterUpgradeCheck__Type.__doc__ = "Type of the check."
+
+setattr(ClusterUpgradeCheck, "Type", ClusterUpgradeCheck__Type)
+ClusterUpgradeCheck__Result = _enum_class(
+    "nebius.mk8s.v1.ClusterUpgradeCheck.Result",
+    "ClusterUpgradeCheck__Result",
+    {"RESULT_UNSPECIFIED": 0, "ISSUE_DETECTED": 1, "NO_ISSUE_DETECTED": 2, "UNKNOWN": 3},
+)
+ClusterUpgradeCheck__Result.__module__ = __name__
+
+ClusterUpgradeCheck__Result.__doc__ = (
+    "Result of the check. A result describes what the service observed. It does not say whether the upgrade is safe."
+)
+
+setattr(ClusterUpgradeCheck, "Result", ClusterUpgradeCheck__Result)
+RemovedAPIUsageDetails = _message_class(
+    "nebius.mk8s.v1.RemovedAPIUsageDetails",
+    "RemovedAPIUsageDetails",
+    {"period_end": "period_end", "period_start": "period_start", "usages": "usages"},
+    {},
+    {
+        "period_end": "End of the observed period.",
+        "period_start": "Start of the observed period.\nThe period covers 30 days and ends at the end of the last full UTC day, so it does not include the current day.",
+        "usages": "Removed APIs that clients called in the observed period.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+RemovedAPIUsageDetails.__module__ = __name__
+
+RemovedAPIUsage = _message_class(
+    "nebius.mk8s.v1.RemovedAPIUsage",
+    "RemovedAPIUsage",
+    {
+        "group": "group",
+        "last_observed_at": "last_observed_at",
+        "removed_in": "removed_in",
+        "resource": "resource",
+        "subresource": "subresource",
+        "version": "version",
+    },
+    {},
+    {
+        "group": 'API group. It is empty for the core group. Example: "flowcontrol.apiserver.k8s.io".',
+        "last_observed_at": "Approximate time of the last observed call. The exact time of a call is not known.",
+        "removed_in": 'Kubernetes version that removes the API, in the MAJOR.MINOR format. Example: "1.32".',
+        "resource": 'Plural name of the resource. Example: "flowschemas".',
+        "subresource": 'Name of the subresource. It is empty for calls to the resource itself. Example: "status".',
+        "version": 'API version. Example: "v1beta3".',
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+RemovedAPIUsage.__module__ = __name__
+
+NodeVersionSkewDetails = _message_class(
+    "nebius.mk8s.v1.NodeVersionSkewDetails",
+    "NodeVersionSkewDetails",
+    {"node_groups": "node_groups"},
+    {},
+    {"node_groups": "Node groups whose version is out of the version skew policy for the target version."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+NodeVersionSkewDetails.__module__ = __name__
+
+NodeGroupVersionSkew = _message_class(
+    "nebius.mk8s.v1.NodeGroupVersionSkew",
+    "NodeGroupVersionSkew",
+    {"min_supported_version": "min_supported_version", "node_group_id": "node_group_id", "version": "version"},
+    {},
+    {
+        "min_supported_version": 'Earliest node group version that the target control-plane version supports, in the MAJOR.MINOR format.\nExample: "1.30".',
+        "node_group_id": "ID of the node group.",
+        "version": 'Current Kubernetes version of the node group, in the MAJOR.MINOR format. Example: "1.29".',
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+NodeGroupVersionSkew.__module__ = __name__
 
 DiskSpec = _message_class(
     "nebius.mk8s.v1.DiskSpec",
@@ -1526,6 +1685,14 @@ class ClusterServiceClient(_ClientWithOperations):
             **kwargs,
         )
 
+    def get_upgrade_checks(
+        self, request: GetClusterUpgradeChecksRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[GetClusterUpgradeChecksRequest, ClusterUpgradeChecks]:
+        "Returns the upgrade checks of a cluster for the next Kubernetes minor version.\nThe checks show what can break after the upgrade. They do not prevent an upgrade.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "GetUpgradeChecks", request, _REGISTRY.message_class("nebius.mk8s.v1.ClusterUpgradeChecks"), **kwargs
+        )
+
 
 _register_client("nebius.mk8s.v1.ClusterService", ClusterServiceClient)
 
@@ -1722,6 +1889,8 @@ __all__ = [
     "ClusterServiceClient",
     "ClusterSpec",
     "ClusterStatus",
+    "ClusterUpgradeCheck",
+    "ClusterUpgradeChecks",
     "ConditionStatus",
     "ContainerRuntime",
     "ControlPlaneEndpointsSpec",
@@ -1738,6 +1907,7 @@ __all__ = [
     "ExistingFilesystem",
     "FollowsSpotPriceSpec",
     "GetClusterRequest",
+    "GetClusterUpgradeChecksRequest",
     "GetNodeGroupCompatibilityMatrixRequest",
     "GetNodeGroupRequest",
     "GpuClusterSpec",
@@ -1766,9 +1936,11 @@ __all__ = [
     "NodeGroupServiceClient",
     "NodeGroupSpec",
     "NodeGroupStatus",
+    "NodeGroupVersionSkew",
     "NodeMetadataTemplate",
     "NodeTaint",
     "NodeTemplate",
+    "NodeVersionSkewDetails",
     "OIDCIssuer",
     "OIDCProvider",
     "OnDemandSpec",
@@ -1782,6 +1954,8 @@ __all__ = [
     "ProgressData",
     "PublicEndpointSpec",
     "PublicIPAddress",
+    "RemovedAPIUsage",
+    "RemovedAPIUsageDetails",
     "ReservationPolicy",
     "ResourcesSpec",
     "SecurityGroup",
