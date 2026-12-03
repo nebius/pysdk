@@ -1,12 +1,77 @@
 # type: ignore
+import subprocess
+from unittest.mock import AsyncMock, Mock
+
 import pytest
 from nebius.aio import request
+from nebius.aio.token.federation_bearer import auth as federation_auth
 
 
 @pytest.fixture(autouse=True)
 def short_auth_timeout(monkeypatch):
     """Limit this module's tests without changing other modules."""
     monkeypatch.setattr(request, "DEFAULT_AUTH_TIMEOUT", 5.0)
+
+
+@pytest.mark.asyncio()
+@pytest.mark.parametrize(
+    "endpoint",
+    [
+        "http://127.0.0.1:9|invalid",
+        "https://example.test/invalid|path",
+        "https:///oauth2",
+        "https:/example.test",
+        "file://example.test",
+        "file:/tmp/idp",
+        "https://example.test:abc",
+        "https://example.test:65536",
+        "https://%",
+        "https://idp%00.example.test",
+        "https://idp%25.example.test",
+        "https://192.168.1.256",
+        "https://idp].example.test",
+        "https://[example.test]",
+        "https://[127.0.0.1]",
+        "https://[::1]example.test",
+        "https://idp[::1]",
+        "https://example.test/%zz",
+        "https://example.test/#%zz",
+        "https://example.test/\n",
+    ],
+)
+async def test_federation_rejects_invalid_urls(monkeypatch, endpoint) -> None:
+    get_code = AsyncMock()
+    run = Mock()
+    monkeypatch.setattr(federation_auth, "get_code", get_code)
+    monkeypatch.setattr(federation_auth.sys, "platform", "linux")
+    monkeypatch.setattr(federation_auth, "is_wsl", lambda: True)
+    monkeypatch.setattr(subprocess, "run", run)
+
+    with pytest.raises(ValueError, match="HTTP or HTTPS URL"):
+        await federation_auth.authorize("client", endpoint, "", no_browser_open=True)
+    get_code.assert_not_called()
+
+    with pytest.raises(ValueError, match="HTTP or HTTPS URL"):
+        await federation_auth.open_browser(endpoint)
+    run.assert_not_called()
+
+
+@pytest.mark.asyncio()
+async def test_wsl_browser_passes_url_as_one_argument(monkeypatch) -> None:
+    run = Mock()
+    monkeypatch.setattr(federation_auth.sys, "platform", "linux")
+    monkeypatch.setattr(federation_auth, "is_wsl", lambda: True)
+    monkeypatch.setattr(subprocess, "run", run)
+
+    url = "https://example.test/oauth2/authorize?client_id=a%26b&state=c"
+    await federation_auth.open_browser(url)
+
+    run.assert_called_once_with(["rundll32.exe", "url.dll,FileProtocolHandler", url], check=True)
+
+
+@pytest.mark.parametrize("endpoint", ["example.test:8443/path?return=https://example.com", "[::1]:8443", "http:8443"])
+def test_federation_host_without_scheme_uses_https(endpoint) -> None:
+    assert federation_auth.https_url(endpoint) == f"https://{endpoint}"
 
 
 @pytest.mark.asyncio()
@@ -298,8 +363,6 @@ async def test_federation_auth_flow(monkeypatch, tmp_path) -> None:
 
     async def unexpected_browser_open(url: str) -> None:
         pytest.fail("The no-browser option must prevent automatic browser launch.")
-
-    from nebius.aio.token.federation_bearer import auth as federation_auth
 
     monkeypatch.setattr(federation_auth, "open_browser", unexpected_browser_open)
     code_value = "authcode"

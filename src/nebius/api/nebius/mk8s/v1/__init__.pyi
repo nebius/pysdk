@@ -827,6 +827,322 @@ class ClusterControlPlaneVersion(_Message):
         """Create a message from a source message and field values."""
         ...
 
+class GetClusterUpgradeChecksRequest(_Message):
+    @property
+    def id(self) -> _builtins.str:
+        """ID of the cluster to check."""
+        ...
+    @id.setter
+    def id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``id`` field."""
+        ...
+    def __init__(
+        self, initial_message: _SerializableMessage | None = None, *, id: _builtins.str | None | _UnsetType = ...
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ClusterUpgradeChecks(_Message):
+    @property
+    def current_version(self) -> _builtins.str:
+        """Current Kubernetes version of the cluster control plane, in the MAJOR.MINOR format. Example: \"1.32\"."""
+        ...
+    @current_version.setter
+    def current_version(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``current_version`` field."""
+        ...
+    @property
+    def target_version(self) -> _builtins.str:
+        """Kubernetes version that the checks apply to, in the MAJOR.MINOR format. Example: \"1.33\".\nIt is the next minor version after ``current_version``.\nIt is empty when no newer version is available. Then the list of checks is also empty."""
+        ...
+    @target_version.setter
+    def target_version(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``target_version`` field."""
+        ...
+    @property
+    def evaluated_at(self) -> _datetime | None:
+        """Time when the service computed the results."""
+        ...
+    @evaluated_at.setter
+    def evaluated_at(self, value: _datetime | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``evaluated_at`` field."""
+        ...
+    @property
+    def checks(self) -> _MutableSequence[ClusterUpgradeCheck]:
+        """Results of the checks for ``target_version``."""
+        ...
+    @checks.setter
+    def checks(self, value: _Iterable[ClusterUpgradeCheck] | None) -> None:
+        """Set or clear the generated ``checks`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        current_version: _builtins.str | None | _UnsetType = ...,
+        target_version: _builtins.str | None | _UnsetType = ...,
+        evaluated_at: _datetime | _SerializableMessage | None | _UnsetType = ...,
+        checks: _Iterable[ClusterUpgradeCheck] | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ClusterUpgradeCheck__Type(_Enum):
+    """Type of the check."""
+
+    TYPE_UNSPECIFIED = ...
+    REMOVED_API_USAGE = ...
+    """Clients called Kubernetes APIs that the target version removes.\nCustom resources and their APIs are not checked."""
+    NODE_VERSION_SKEW = ...
+    """Node groups are too far from the target control-plane version.\nThe API rejects the version change of such a cluster."""
+
+class ClusterUpgradeCheck__Result(_Enum):
+    """Result of the check. A result describes what the service observed. It does not say whether the upgrade is safe."""
+
+    RESULT_UNSPECIFIED = ...
+    ISSUE_DETECTED = ...
+    """The check found a problem. The details name it."""
+    NO_ISSUE_DETECTED = ...
+    """The check found no problem. This is not a promise that the upgrade is safe."""
+    UNKNOWN = ...
+    """The check cannot get a result. For example, the observed period is shorter than the check needs.\nThe message explains the reason."""
+
+class ClusterUpgradeCheck(_Message):
+    Type: _TypeAlias = ClusterUpgradeCheck__Type
+    Result: _TypeAlias = ClusterUpgradeCheck__Result
+    class __OneOfClass_details__(_OneOf):
+        """Findings of the check. The field is set only when the result is ``ISSUE_DETECTED``.\nIts type matches the type of the check."""
+
+        name: _Literal["details"] = ...
+
+    class __OneOfClass_details_removed_api_usage__(__OneOfClass_details__):
+        """Findings of the removed API usage check."""
+
+        field: _Literal["removed_api_usage"] = ...
+        @property
+        def value(self) -> RemovedAPIUsageDetails:
+            """Findings of the removed API usage check."""
+            ...
+
+    class __OneOfClass_details_node_version_skew__(__OneOfClass_details__):
+        """Findings of the node version skew check."""
+
+        field: _Literal["node_version_skew"] = ...
+        @property
+        def value(self) -> NodeVersionSkewDetails:
+            """Findings of the node version skew check."""
+            ...
+
+    @property
+    def details(self) -> __OneOfClass_details_removed_api_usage__ | __OneOfClass_details_node_version_skew__ | None:
+        """Findings of the check. The field is set only when the result is ``ISSUE_DETECTED``.\nIts type matches the type of the check."""
+        ...
+    @property
+    def type(self) -> ClusterUpgradeCheck__Type:
+        """Type of the check."""
+        ...
+    @type.setter
+    def type(self, value: ClusterUpgradeCheck__Type | None) -> None:
+        """Set or clear the generated ``type`` field."""
+        ...
+    @property
+    def result(self) -> ClusterUpgradeCheck__Result:
+        """Result of the check."""
+        ...
+    @result.setter
+    def result(self, value: ClusterUpgradeCheck__Result | None) -> None:
+        """Set or clear the generated ``result`` field."""
+        ...
+    @property
+    def message(self) -> _builtins.str:
+        """Explanation of the result for a person. It also describes the limits of the check."""
+        ...
+    @message.setter
+    def message(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``message`` field."""
+        ...
+    @property
+    def removed_api_usage(self) -> RemovedAPIUsageDetails | None:
+        """Findings of the removed API usage check."""
+        ...
+    @removed_api_usage.setter
+    def removed_api_usage(self, value: RemovedAPIUsageDetails | None) -> None:
+        """Set or clear the generated ``removed_api_usage`` field."""
+        ...
+    @property
+    def node_version_skew(self) -> NodeVersionSkewDetails | None:
+        """Findings of the node version skew check."""
+        ...
+    @node_version_skew.setter
+    def node_version_skew(self, value: NodeVersionSkewDetails | None) -> None:
+        """Set or clear the generated ``node_version_skew`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        type: ClusterUpgradeCheck__Type | None | _UnsetType = ...,
+        result: ClusterUpgradeCheck__Result | None | _UnsetType = ...,
+        message: _builtins.str | None | _UnsetType = ...,
+        removed_api_usage: RemovedAPIUsageDetails | None | _UnsetType = ...,
+        node_version_skew: NodeVersionSkewDetails | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class RemovedAPIUsageDetails(_Message):
+    @property
+    def period_start(self) -> _datetime | None:
+        """Start of the observed period.\nThe period covers 30 days and ends at the end of the last full UTC day, so it does not include the current day."""
+        ...
+    @period_start.setter
+    def period_start(self, value: _datetime | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``period_start`` field."""
+        ...
+    @property
+    def period_end(self) -> _datetime | None:
+        """End of the observed period."""
+        ...
+    @period_end.setter
+    def period_end(self, value: _datetime | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``period_end`` field."""
+        ...
+    @property
+    def usages(self) -> _MutableSequence[RemovedAPIUsage]:
+        """Removed APIs that clients called in the observed period."""
+        ...
+    @usages.setter
+    def usages(self, value: _Iterable[RemovedAPIUsage] | None) -> None:
+        """Set or clear the generated ``usages`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        period_start: _datetime | _SerializableMessage | None | _UnsetType = ...,
+        period_end: _datetime | _SerializableMessage | None | _UnsetType = ...,
+        usages: _Iterable[RemovedAPIUsage] | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class RemovedAPIUsage(_Message):
+    @property
+    def group(self) -> _builtins.str:
+        """API group. It is empty for the core group. Example: \"flowcontrol.apiserver.k8s.io\"."""
+        ...
+    @group.setter
+    def group(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``group`` field."""
+        ...
+    @property
+    def version(self) -> _builtins.str:
+        """API version. Example: \"v1beta3\"."""
+        ...
+    @version.setter
+    def version(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``version`` field."""
+        ...
+    @property
+    def resource(self) -> _builtins.str:
+        """Plural name of the resource. Example: \"flowschemas\"."""
+        ...
+    @resource.setter
+    def resource(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``resource`` field."""
+        ...
+    @property
+    def subresource(self) -> _builtins.str:
+        """Name of the subresource. It is empty for calls to the resource itself. Example: \"status\"."""
+        ...
+    @subresource.setter
+    def subresource(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``subresource`` field."""
+        ...
+    @property
+    def removed_in(self) -> _builtins.str:
+        """Kubernetes version that removes the API, in the MAJOR.MINOR format. Example: \"1.32\"."""
+        ...
+    @removed_in.setter
+    def removed_in(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``removed_in`` field."""
+        ...
+    @property
+    def last_observed_at(self) -> _datetime | None:
+        """Approximate time of the last observed call. The exact time of a call is not known."""
+        ...
+    @last_observed_at.setter
+    def last_observed_at(self, value: _datetime | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``last_observed_at`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        group: _builtins.str | None | _UnsetType = ...,
+        version: _builtins.str | None | _UnsetType = ...,
+        resource: _builtins.str | None | _UnsetType = ...,
+        subresource: _builtins.str | None | _UnsetType = ...,
+        removed_in: _builtins.str | None | _UnsetType = ...,
+        last_observed_at: _datetime | _SerializableMessage | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class NodeVersionSkewDetails(_Message):
+    @property
+    def node_groups(self) -> _MutableSequence[NodeGroupVersionSkew]:
+        """Node groups whose version is out of the version skew policy for the target version."""
+        ...
+    @node_groups.setter
+    def node_groups(self, value: _Iterable[NodeGroupVersionSkew] | None) -> None:
+        """Set or clear the generated ``node_groups`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        node_groups: _Iterable[NodeGroupVersionSkew] | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class NodeGroupVersionSkew(_Message):
+    @property
+    def node_group_id(self) -> _builtins.str:
+        """ID of the node group."""
+        ...
+    @node_group_id.setter
+    def node_group_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``node_group_id`` field."""
+        ...
+    @property
+    def version(self) -> _builtins.str:
+        """Current Kubernetes version of the node group, in the MAJOR.MINOR format. Example: \"1.29\"."""
+        ...
+    @version.setter
+    def version(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``version`` field."""
+        ...
+    @property
+    def min_supported_version(self) -> _builtins.str:
+        """Earliest node group version that the target control-plane version supports, in the MAJOR.MINOR format.\nExample: \"1.30\"."""
+        ...
+    @min_supported_version.setter
+    def min_supported_version(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``min_supported_version`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        node_group_id: _builtins.str | None | _UnsetType = ...,
+        version: _builtins.str | None | _UnsetType = ...,
+        min_supported_version: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
 class DiskSpec__DiskType(_Enum):
     UNSPECIFIED = ...
     NETWORK_SSD = ...
@@ -2528,6 +2844,11 @@ class ClusterServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operatio
     ) -> _Request[ListClusterControlPlaneVersionsRequest, ListClusterControlPlaneVersionsResponse]:
         """ListControlPlaneVersions returns all k8s release versions available in Nebius API.\n\nThe request object is returned without starting the RPC."""
         ...
+    def get_upgrade_checks(
+        self, request: GetClusterUpgradeChecksRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[GetClusterUpgradeChecksRequest, ClusterUpgradeChecks]:
+        """Returns the upgrade checks of a cluster for the next Kubernetes minor version.\nThe checks show what can break after the upgrade. They do not prevent an upgrade.\n\nThe request object is returned without starting the RPC."""
+        ...
 
 class NodeGroupServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation, _Any]):
     """This class provides client methods for the ``nebius.mk8s.v1.NodeGroupService`` service."""
@@ -2589,6 +2910,8 @@ __all__ = [
     "ClusterServiceClient",
     "ClusterSpec",
     "ClusterStatus",
+    "ClusterUpgradeCheck",
+    "ClusterUpgradeChecks",
     "ConditionStatus",
     "ContainerRuntime",
     "ControlPlaneEndpointsSpec",
@@ -2605,6 +2928,7 @@ __all__ = [
     "ExistingFilesystem",
     "FollowsSpotPriceSpec",
     "GetClusterRequest",
+    "GetClusterUpgradeChecksRequest",
     "GetNodeGroupCompatibilityMatrixRequest",
     "GetNodeGroupRequest",
     "GpuClusterSpec",
@@ -2633,9 +2957,11 @@ __all__ = [
     "NodeGroupServiceClient",
     "NodeGroupSpec",
     "NodeGroupStatus",
+    "NodeGroupVersionSkew",
     "NodeMetadataTemplate",
     "NodeTaint",
     "NodeTemplate",
+    "NodeVersionSkewDetails",
     "OIDCIssuer",
     "OIDCProvider",
     "OnDemandSpec",
@@ -2649,6 +2975,8 @@ __all__ = [
     "ProgressData",
     "PublicEndpointSpec",
     "PublicIPAddress",
+    "RemovedAPIUsage",
+    "RemovedAPIUsageDetails",
     "ReservationPolicy",
     "ResourcesSpec",
     "SecurityGroup",

@@ -6,6 +6,8 @@ authentication, callback server management, and token exchange.
 """
 
 import asyncio
+import ipaddress
+import re
 import ssl
 import sys
 import urllib.parse
@@ -43,31 +45,74 @@ class GetTokenResult:
 
 
 def https_url(raw_url: str) -> str:
-    """Ensure the URL uses HTTPS scheme.
+    """Use HTTPS when the endpoint has no scheme.
 
     :param raw_url: The input URL string.
     :type raw_url: str
-    :return: The URL with HTTPS scheme.
+    :return: The URL with an explicit scheme.
     :rtype: str
     """
-    if not raw_url.startswith(("http://", "https://")):
-        return f"https://{raw_url}"
-    return raw_url
+    prefix = re.match(r"^[^:/?#]+:([^/?#]*)", raw_url)
+    if prefix and not raw_url.startswith("[") and not re.fullmatch(r"[0-9]+", prefix[1]):
+        return raw_url
+    return f"https://{raw_url}"
+
+
+def _parse_http_url(raw_url: str) -> urllib.parse.SplitResult:
+    if re.search(r'[\x00-\x20\x7f"<>\\^`{|}]', raw_url):
+        raise ValueError("HTTP or HTTPS URL contains invalid characters")
+    try:
+        parsed = urllib.parse.urlsplit(raw_url)
+    except ValueError:
+        raise ValueError("invalid HTTP or HTTPS URL") from None
+    host = parsed.hostname
+    if parsed.scheme not in ("http", "https") or not host:
+        raise ValueError("expected an absolute HTTP or HTTPS URL with a host")
+    authority = parsed.netloc.rpartition("@")[2]
+    if authority.startswith("["):
+        if not re.fullmatch(r"\[[^\]]+\](?::[0-9]*)?", authority) or re.search(r"%(?![0-9A-Fa-f]{2})", host):
+            raise ValueError("HTTP or HTTPS URL contains an invalid IPv6 address")
+        try:
+            ipaddress.IPv6Address(host)
+        except ValueError:
+            raise ValueError("HTTP or HTTPS URL contains an invalid IPv6 address") from None
+    else:
+        if "[" in authority or "]" in authority:
+            raise ValueError("HTTP or HTTPS URL contains an invalid host")
+        try:
+            decoded_host = urllib.parse.unquote(host, errors="strict")
+        except UnicodeDecodeError:
+            raise ValueError("HTTP or HTTPS URL contains an invalid host escape") from None
+        if re.search(r"[\x00-\x20\x7f%#/:<>?@\[\]\\^|]", decoded_host):
+            raise ValueError("HTTP or HTTPS URL contains an invalid host")
+        if re.fullmatch(r"(?:0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)){3}\.?", decoded_host):
+            try:
+                ipaddress.IPv4Address(decoded_host.removesuffix("."))
+            except ValueError:
+                raise ValueError("HTTP or HTTPS URL contains an invalid IPv4 address") from None
+    if re.search(r"%(?![0-9A-Fa-f]{2})", parsed.path) or re.search(r"%(?![0-9A-Fa-f]{2})", parsed.fragment):
+        raise ValueError("HTTP or HTTPS URL contains an invalid path or fragment escape")
+    try:
+        _ = parsed.port
+    except ValueError as err:
+        raise ValueError("HTTP or HTTPS URL contains an invalid port") from err
+    return parsed
 
 
 async def open_browser(url: str) -> None:
     """Open the given URL in the default web browser.
 
-    Handles special case for WSL environments by using cmd.exe.
+    Uses the Windows URL handler in WSL.
 
     :param url: The URL to open.
     :type url: str
     """
+    _parse_http_url(url)
     if sys.platform.startswith("linux") and is_wsl():
         import subprocess
 
         subprocess.run(
-            ["cmd.exe", "/c", "start", url.replace("&", "^&")],  # noqa: S603,S607 -- required on WSL.
+            ["rundll32.exe", "url.dll,FileProtocolHandler", url],  # noqa: S603,S607 -- required on WSL.
             check=True,
         )
     else:
@@ -107,7 +152,7 @@ async def get_code(
     :raises RuntimeError: If browser fails to open or no code received.
     :raises TimeoutError: If timeout waiting for code.
     """
-    auth_url = urllib.parse.urlparse(auth_endpoint)
+    auth_url = _parse_http_url(auth_endpoint)
     callback = CallbackHandler()
     await callback.listen_and_serve()
 
@@ -250,8 +295,10 @@ async def authorize(
     :return: The token result containing access token and expiration.
     :rtype: :class:`GetTokenResult`
     """
-    token_url = urllib.parse.urljoin(https_url(federation_endpoint), TOKEN_ENDPOINT)
-    auth_url = urllib.parse.urljoin(https_url(federation_endpoint), AUTH_ENDPOINT)
+    federation_url = https_url(federation_endpoint)
+    _parse_http_url(federation_url)
+    token_url = urllib.parse.urljoin(federation_url, TOKEN_ENDPOINT)
+    auth_url = urllib.parse.urljoin(federation_url, AUTH_ENDPOINT)
 
     pkce = PKCE()
 

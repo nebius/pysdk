@@ -2120,7 +2120,7 @@ class InstanceSpec(_Message):
         ...
     @property
     def secondary_disks(self) -> _MutableSequence[AttachedDiskSpec]:
-        """List of additional data disks attached to the instance beyond the boot disk."""
+        """List of additional data disks attached to the instance beyond the boot disk.\nRemoving a ``managed_disk`` entry from this list deletes the disk.\nTo detach and keep the disk, first change the entry to ``existing_disk`` with the disk's ID.\nThen remove the entry from ``secondary_disks`` in a separate update."""
         ...
     @secondary_disks.setter
     def secondary_disks(self, value: _Iterable[AttachedDiskSpec] | None) -> None:
