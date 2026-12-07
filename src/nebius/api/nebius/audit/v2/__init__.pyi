@@ -440,7 +440,7 @@ class StartRequest(_Message):
         ...
     @property
     def region(self) -> _builtins.str:
-        """Region to retrieve audit logs (e.g. eu-north2, us-central1, eu-west1)\nSee https://docs.nebius.com/overview/regions"""
+        """Region to retrieve audit logs, such as ``eu-north1`` or ``us-central1``.\nSee https://docs.nebius.com/overview/regions"""
         ...
     @region.setter
     def region(self, value: _builtins.str | None) -> None:
@@ -514,7 +514,7 @@ class ListRequest(_Message):
         ...
     @property
     def region(self) -> _builtins.str:
-        """Region to retrieve audit exports (e.g. eu-north2, us-central1, eu-west1)\nSee https://docs.nebius.com/overview/regions"""
+        """Region in which to list audit exports, such as ``eu-north1`` or ``us-central1``.\nLearn more: https://docs.nebius.com/overview/regions"""
         ...
     @region.setter
     def region(self, value: _builtins.str | None) -> None:
@@ -618,7 +618,7 @@ class ListAuditEventRequest(_Message):
         ...
     @property
     def region(self) -> _builtins.str:
-        """Region to retrieve audit logs (e.g. eu-north2, us-central1, eu-west1)\nSee https://docs.nebius.com/overview/regions"""
+        """Region in which to list audit events, such as ``eu-north1`` or ``us-central1``.\nLearn more: https://docs.nebius.com/overview/regions"""
         ...
     @region.setter
     def region(self, value: _builtins.str | None) -> None:

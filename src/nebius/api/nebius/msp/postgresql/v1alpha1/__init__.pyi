@@ -631,7 +631,7 @@ class BackupSpec(_Message):
         ...
     @property
     def replication_interval(self) -> _timedelta | None:
-        """Time between two replication iterations.\nThe minimum value is 1 minute. The default value is 15 minutes."""
+        """Time between two replication iterations.\nThe minimum value is 1 minute. The default value is 1 minute."""
         ...
     @replication_interval.setter
     def replication_interval(self, value: _timedelta | _SerializableMessage | None) -> None:
@@ -985,7 +985,7 @@ class ClusterServiceClient(_ClientWithOperations[_type_nebius_common_v1alpha1_Op
     def list(
         self, request: ListClustersRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListClustersRequest, ListClustersResponse]:
-        """Retrieves the list of PostgreSQL Cluster resources that belong\nto the specified folder.\n\nThe request object is returned without starting the RPC."""
+        """Lists PostgreSQL clusters within the specified parent.\n\nThe request object is returned without starting the RPC."""
         ...
     def create(
         self, request: CreateClusterRequest, **kwargs: _Unpack[_RequestKwargs]

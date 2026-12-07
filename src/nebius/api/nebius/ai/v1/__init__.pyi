@@ -2178,7 +2178,7 @@ class ListHardwareRequest(_Message):
         ...
     @property
     def region(self) -> _builtins.str:
-        """Discovery region. Use the region selected by existing workload creation routing.\nThis field does not change the routing of subsequent workload creation requests."""
+        """Region in which to list eligible hardware.\nMust match the region selected for workload creation.\nDoes not change the routing of subsequent workload creation requests."""
         ...
     @region.setter
     def region(self, value: _builtins.str | None) -> None:
@@ -3494,7 +3494,7 @@ class DevlabServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation
     def list(
         self, request: ListDevlabsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListDevlabsRequest, ListDevlabsResponse]:
-        """Retrieves a list of Devlabs.\n\nThe request object is returned without starting the RPC."""
+        """Lists Devlabs.\n\nThe request object is returned without starting the RPC."""
         ...
     def create(
         self, request: CreateDevlabRequest, **kwargs: _Unpack[_RequestKwargs]
@@ -3532,7 +3532,7 @@ class EndpointServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operati
     def list(
         self, request: ListEndpointsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListEndpointsRequest, ListEndpointsResponse]:
-        """Retrieves a list of endpoints.\n\nThe request object is returned without starting the RPC."""
+        """Lists endpoints.\n\nThe request object is returned without starting the RPC."""
         ...
     def create(
         self, request: CreateEndpointRequest, **kwargs: _Unpack[_RequestKwargs]
@@ -3581,7 +3581,7 @@ class JobServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation, _
     def list(
         self, request: ListJobsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListJobsRequest, ListJobsResponse]:
-        """Retrieves a list of jobs.\n\nThe request object is returned without starting the RPC."""
+        """Lists jobs.\n\nThe request object is returned without starting the RPC."""
         ...
     def create(
         self, request: CreateJobRequest, **kwargs: _Unpack[_RequestKwargs]

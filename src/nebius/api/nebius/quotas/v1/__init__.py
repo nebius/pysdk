@@ -79,7 +79,7 @@ QuotaAllowanceSpec = _message_class(
     {},
     {
         "limit": "Total amount of resources allocated.",
-        "region": 'Name of the region where the quota is allocated.\nExample: "eu-north1".',
+        "region": "Region in which the quota is allocated, such as ``eu-north1`` or ``us-central1``.",
     },
     {},
     message_deprecation_details="",
@@ -262,7 +262,7 @@ GetByNameRequest = _message_class(
     {
         "name": 'Name of the quota.\nExample: "compute.disk.size.network-ssd".',
         "parent_id": "ID of the Container to list quotas for.",
-        "region": 'Name of the region where the quota is allocated.\nExample: "eu-north1".',
+        "region": "Region in which the quota is allocated, such as ``eu-north1`` or ``us-central1``.",
     },
     {},
     message_deprecation_details="",

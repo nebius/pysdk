@@ -840,7 +840,7 @@ class SecretServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation
     def list(
         self, request: ListSecretsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListSecretsRequest, ListSecretsResponse]:
-        """Returns the list of secrets in a specified container, without its Payload.\n\nThe request object is returned without starting the RPC."""
+        """Lists secrets in the specified parent. Excludes secret payloads.\n\nThe request object is returned without starting the RPC."""
         ...
     def delete(
         self, request: DeleteSecretRequest, **kwargs: _Unpack[_RequestKwargs]

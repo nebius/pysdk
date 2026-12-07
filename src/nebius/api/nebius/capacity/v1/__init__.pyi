@@ -482,7 +482,7 @@ class CapacityBlockGroupStatus(_Message):
     UsageState: _TypeAlias = CapacityBlockGroupStatus__UsageState
     @property
     def region(self) -> _builtins.str:
-        """Name of the region where the Capacity Block Group is allocated.\nExample: \"eu-north1\"."""
+        """Region in which the Capacity Block Group is allocated, such as ``eu-north1`` or ``us-central1``."""
         ...
     @region.setter
     def region(self, value: _builtins.str | None) -> None:
@@ -644,7 +644,7 @@ class GetCapacityBlockGroupRequest(_Message):
         ...
 
 class GetCapacityBlockGroupByResourceAffinityRequest(_Message):
-    """Get a Capacity Block Group in a Tenant by its Resource Affinity."""
+    """Get a Capacity Block Group in a tenant by its resource affinity."""
     @property
     def parent_id(self) -> _builtins.str:
         """Tenant ID of the Capacity Block Group."""
@@ -655,7 +655,7 @@ class GetCapacityBlockGroupByResourceAffinityRequest(_Message):
         ...
     @property
     def region(self) -> _builtins.str:
-        """Name of the region where the Capacity Block Group is allocated.\nExample: \"eu-north1\"."""
+        """Region in which the Capacity Block Group is allocated, such as ``eu-north1`` or ``us-central1``."""
         ...
     @region.setter
     def region(self, value: _builtins.str | None) -> None:
@@ -681,7 +681,7 @@ class GetCapacityBlockGroupByResourceAffinityRequest(_Message):
         ...
 
 class ListCapacityBlockGroupsRequest(_Message):
-    """List Capacity Block Groups by a Tenant ID."""
+    """List Capacity Block Groups by a tenant ID."""
     @property
     def parent_id(self) -> _builtins.str:
         """Tenant ID of the Capacity Block Group."""
@@ -718,7 +718,7 @@ class ListCapacityBlockGroupsRequest(_Message):
         ...
 
 class ListCapacityBlockGroupsResponse(_Message):
-    """All existing Capacity Block Groups in a Tenant."""
+    """All existing Capacity Block Groups in a tenant."""
     @property
     def items(self) -> _MutableSequence[CapacityBlockGroup]:
         """List of Capacity Block Groups on this result page."""
@@ -746,7 +746,7 @@ class ListCapacityBlockGroupsResponse(_Message):
         ...
 
 class ListCapacityBlockGroupResourcesRequest(_Message):
-    """List reservations instances in a Capacity Block Group by its ID."""
+    """List the IDs of the virtual machine instances that occupy a Capacity Block Group."""
     @property
     def id(self) -> _builtins.str:
         """ID of a Capacity Block Group."""
@@ -1493,7 +1493,7 @@ class CapacityBlockGroupServiceClient(_Client):
     def list(
         self, request: ListCapacityBlockGroupsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListCapacityBlockGroupsRequest, ListCapacityBlockGroupsResponse]:
-        """List all Capacity Block Groups for the specified Tenant.\n\nThe request object is returned without starting the RPC."""
+        """List all Capacity Block Groups for the specified tenant.\n\nThe request object is returned without starting the RPC."""
         ...
     def list_resources(
         self, request: ListCapacityBlockGroupResourcesRequest, **kwargs: _Unpack[_RequestKwargs]

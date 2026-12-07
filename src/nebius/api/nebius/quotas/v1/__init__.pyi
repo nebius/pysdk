@@ -42,7 +42,7 @@ class QuotaAllowanceSpec(_Message):
         ...
     @property
     def region(self) -> _builtins.str:
-        """Name of the region where the quota is allocated.\nExample: \"eu-north1\"."""
+        """Region in which the quota is allocated, such as ``eu-north1`` or ``us-central1``."""
         ...
     @region.setter
     def region(self, value: _builtins.str | None) -> None:
@@ -358,7 +358,7 @@ class GetByNameRequest(_Message):
         ...
     @property
     def region(self) -> _builtins.str:
-        """Name of the region where the quota is allocated.\nExample: \"eu-north1\"."""
+        """Region in which the quota is allocated, such as ``eu-north1`` or ``us-central1``."""
         ...
     @region.setter
     def region(self, value: _builtins.str | None) -> None:

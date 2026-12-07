@@ -1605,7 +1605,7 @@ class ClusterServiceClient(_ClientWithOperations):
     def list(
         self, request: ListClustersRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListClustersRequest, ListClustersResponse]:
-        "Returns a list of all mk8s clusters in the specified project.\n\nThe request object is returned without starting the RPC."
+        "Lists all mk8s clusters within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.mk8s.v1.ListClustersResponse"), **kwargs
         )
