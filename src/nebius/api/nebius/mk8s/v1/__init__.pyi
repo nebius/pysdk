@@ -2822,7 +2822,7 @@ class ClusterServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operatio
     def list(
         self, request: ListClustersRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListClustersRequest, ListClustersResponse]:
-        """Returns a list of all mk8s clusters in the specified project.\n\nThe request object is returned without starting the RPC."""
+        """Lists all mk8s clusters within the specified parent.\n\nThe request object is returned without starting the RPC."""
         ...
     def create(
         self, request: CreateClusterRequest, **kwargs: _Unpack[_RequestKwargs]

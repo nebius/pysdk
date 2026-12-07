@@ -371,7 +371,7 @@ CapacityBlockGroupStatus = _message_class(
         "next_change_at": "Time of the next Capacity Block Group quota change.",
         "next_change_to": "The next expected change of the Capacity Block Group quota limit.\nthe quota limit change that is currently performed.",
         "reconciling": "Shows that changes are in flight.",
-        "region": 'Name of the region where the Capacity Block Group is allocated.\nExample: "eu-north1".',
+        "region": "Region in which the Capacity Block Group is allocated, such as ``eu-north1`` or ``us-central1``.",
         "resource_affinity": "Specification of the Capacity Block Group.",
         "service": 'Service for which the Capacity Block Group is allocated.\nDerived from the resource\\_affinity variant (compute\\_v1 -> "compute", tokenfactory\\_v1 -> "tokenfactory").',
         "state": "Capacity Block Group state with respect to quota allocation.",
@@ -445,7 +445,7 @@ GetCapacityBlockGroupByResourceAffinityRequest = _message_class(
     {},
     {
         "parent_id": "Tenant ID of the Capacity Block Group.",
-        "region": 'Name of the region where the Capacity Block Group is allocated.\nExample: "eu-north1".',
+        "region": "Region in which the Capacity Block Group is allocated, such as ``eu-north1`` or ``us-central1``.",
         "resource_affinity": "Specifications of the Capacity Block Group.",
     },
     {},
@@ -456,7 +456,7 @@ GetCapacityBlockGroupByResourceAffinityRequest = _message_class(
 GetCapacityBlockGroupByResourceAffinityRequest.__module__ = __name__
 
 GetCapacityBlockGroupByResourceAffinityRequest.__doc__ = (
-    "Get a Capacity Block Group in a Tenant by its Resource Affinity."
+    "Get a Capacity Block Group in a tenant by its resource affinity."
 )
 
 ListCapacityBlockGroupsRequest = _message_class(
@@ -476,7 +476,7 @@ ListCapacityBlockGroupsRequest = _message_class(
 )
 ListCapacityBlockGroupsRequest.__module__ = __name__
 
-ListCapacityBlockGroupsRequest.__doc__ = "List Capacity Block Groups by a Tenant ID."
+ListCapacityBlockGroupsRequest.__doc__ = "List Capacity Block Groups by a tenant ID."
 
 ListCapacityBlockGroupsResponse = _message_class(
     "nebius.capacity.v1.ListCapacityBlockGroupsResponse",
@@ -494,7 +494,7 @@ ListCapacityBlockGroupsResponse = _message_class(
 )
 ListCapacityBlockGroupsResponse.__module__ = __name__
 
-ListCapacityBlockGroupsResponse.__doc__ = "All existing Capacity Block Groups in a Tenant."
+ListCapacityBlockGroupsResponse.__doc__ = "All existing Capacity Block Groups in a tenant."
 
 ListCapacityBlockGroupResourcesRequest = _message_class(
     "nebius.capacity.v1.ListCapacityBlockGroupResourcesRequest",
@@ -509,7 +509,9 @@ ListCapacityBlockGroupResourcesRequest = _message_class(
 )
 ListCapacityBlockGroupResourcesRequest.__module__ = __name__
 
-ListCapacityBlockGroupResourcesRequest.__doc__ = "List reservations instances in a Capacity Block Group by its ID."
+ListCapacityBlockGroupResourcesRequest.__doc__ = (
+    "List the IDs of the virtual machine instances that occupy a Capacity Block Group."
+)
 
 ListCapacityBlockGroupResourcesResponse = _message_class(
     "nebius.capacity.v1.ListCapacityBlockGroupResourcesResponse",
@@ -1082,7 +1084,7 @@ class CapacityBlockGroupServiceClient(_Client):
     def list(
         self, request: ListCapacityBlockGroupsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListCapacityBlockGroupsRequest, ListCapacityBlockGroupsResponse]:
-        "List all Capacity Block Groups for the specified Tenant.\n\nThe request object is returned without starting the RPC."
+        "List all Capacity Block Groups for the specified tenant.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.capacity.v1.ListCapacityBlockGroupsResponse"), **kwargs
         )

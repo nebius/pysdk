@@ -67,6 +67,7 @@ from grpc.aio._base_channel import (
 from grpc.aio._interceptor import ClientInterceptor
 from grpc.aio._typing import ChannelArgumentType
 
+from ..base._agent import detect_agent, detect_agent_host
 from ..base.constants import DOMAIN
 from ..base.error import SDKError
 from ..base.metadata import Metadata
@@ -1646,8 +1647,9 @@ class Channel(ChannelBase):  # type: ignore[unused-ignore,misc]
         Optional string prepended to the default SDK user-agent. The
         prefix will become mandatory in a future release; omitting it emits
         a :class:`FutureWarning`.
-        final user-agent string follows the pattern
-        ``"<user_agent_prefix> nebius-python-sdk/<version> (python/X.Y.Z)"``.
+
+        For example, ``"my-app/1.0 nebius-python-sdk/2.0 (python/3.12.0; agent/codex)"``.
+        The SDK adds agent and agent host metadata when it detects them.
         Recommended format:
         ``"my-app/1.0 (dependency-to-track/version; other-dependency)"``.
     :type user_agent_prefix: optional str
@@ -2053,10 +2055,14 @@ class Channel(ChannelBase):  # type: ignore[unused-ignore,misc]
         self._channel_lifecycle_ready = True
         self._methods = dict[str, str]()
         self._routes = dict[tuple[int, str, str, str], str]()
-        self.user_agent = "nebius-python-sdk/" + version
-        self.user_agent += " ("
-        self.user_agent += f"python/{sys.version_info.major}.{sys.version_info.minor}"
-        self.user_agent += f".{sys.version_info.micro})"
+        comments = []
+        major, minor, micro = sys.version_info[:3]
+        comments.append(f"python/{major}.{minor}.{micro}")
+        if agent := detect_agent(os.environ):
+            comments.append(f"agent/{agent}")
+        if host := detect_agent_host(os.environ):
+            comments.append(f"agent-host/{host}")
+        self.user_agent = f"nebius-python-sdk/{version} ({'; '.join(comments)})"
 
         if user_agent_prefix is not None:
             self.user_agent = f"{user_agent_prefix} {self.user_agent}"

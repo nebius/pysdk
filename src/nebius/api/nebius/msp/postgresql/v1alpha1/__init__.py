@@ -375,7 +375,7 @@ BackupSpec = _message_class(
     {},
     {
         "backup_window_start": 'Backup window start in "HH:MM:SS" format (UTC Time)',
-        "replication_interval": "Time between two replication iterations.\nThe minimum value is 1 minute. The default value is 15 minutes.",
+        "replication_interval": "Time between two replication iterations.\nThe minimum value is 1 minute. The default value is 1 minute.",
         "replication_regions": 'Regions that receive copies of the backups. Example: "eu-west1".\nThe list cannot contain the region of the cluster.',
         "retention_policy": "Retention policy to be used for backups and WALs (i.e. '7d')",
     },
@@ -762,7 +762,7 @@ class ClusterServiceClient(_ClientWithOperations):
     def list(
         self, request: ListClustersRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListClustersRequest, ListClustersResponse]:
-        "Retrieves the list of PostgreSQL Cluster resources that belong\nto the specified folder.\n\nThe request object is returned without starting the RPC."
+        "Lists PostgreSQL clusters within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.msp.postgresql.v1alpha1.ListClustersResponse"), **kwargs
         )

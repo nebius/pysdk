@@ -1135,7 +1135,7 @@ ListPublicRequest = _message_class(
     {"page_size": "page_size", "page_token": "page_token", "region": "region"},
     {},
     {
-        "region": "Region name (eu-north2, us-central1, eu-west1, etc.)\nFor details, see https://docs.nebius.com/overview/regions"
+        "region": "Region in which to list public images, such as ``eu-north1`` or ``us-central1``.\nLearn more: https://docs.nebius.com/overview/regions"
     },
     {},
     message_deprecation_details="",
@@ -2335,7 +2335,7 @@ class DiskServiceClient(_ClientWithOperations):
     def list(
         self, request: ListDisksRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListDisksRequest, ListDisksResponse]:
-        "Lists all disks within a specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists all disks within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.compute.v1.ListDisksResponse"), **kwargs
         )
@@ -2486,7 +2486,7 @@ class DiskSnapshotServiceClient(_ClientWithOperations):
     def list(
         self, request: ListDiskSnapshotsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListDiskSnapshotsRequest, ListDiskSnapshotsResponse]:
-        "Lists all snapshots in a specific parent resource.\n\nThe request object is returned without starting the RPC."
+        "Lists all snapshots within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.compute.v1.ListDiskSnapshotsResponse"), **kwargs
         )
@@ -2635,7 +2635,7 @@ class FilesystemServiceClient(_ClientWithOperations):
     def list(
         self, request: ListFilesystemsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListFilesystemsRequest, ListFilesystemsResponse]:
-        "Lists all filesystems within a specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists all filesystems within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.compute.v1.ListFilesystemsResponse"), **kwargs
         )
@@ -2772,19 +2772,19 @@ class GpuClusterServiceClient(_ClientWithOperations):
     def get(
         self, request: GetGpuClusterRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[GetGpuClusterRequest, GpuCluster]:
-        "Retrieves the specified GPU Cluster by its ID.\n\nThe request object is returned without starting the RPC."
+        "Retrieves the specified GPU cluster by its ID.\n\nThe request object is returned without starting the RPC."
         return super().request("Get", request, _REGISTRY.message_class("nebius.compute.v1.GpuCluster"), **kwargs)
 
     def get_by_name(
         self, request: _REGISTRY.message_class("nebius.common.v1.GetByNameRequest"), **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[_REGISTRY.message_class("nebius.common.v1.GetByNameRequest"), GpuCluster]:
-        "Retrieves the specified GPU Cluster by its parent and name.\n\nThe request object is returned without starting the RPC."
+        "Retrieves the specified GPU cluster by its parent and name.\n\nThe request object is returned without starting the RPC."
         return super().request("GetByName", request, _REGISTRY.message_class("nebius.compute.v1.GpuCluster"), **kwargs)
 
     def list(
         self, request: ListGpuClustersRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListGpuClustersRequest, ListGpuClustersResponse]:
-        "Lists GPU Clusters in the specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists GPU clusters within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.compute.v1.ListGpuClustersResponse"), **kwargs
         )
@@ -2939,7 +2939,7 @@ class ImageServiceClient(_ClientWithOperations):
     def list(
         self, request: ListImagesRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListImagesRequest, ListImagesResponse]:
-        "Lists all images in a specific parent resource.\n\nThe request object is returned without starting the RPC."
+        "Lists all images within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.compute.v1.ListImagesResponse"), **kwargs
         )
@@ -3104,7 +3104,7 @@ class InstanceServiceClient(_ClientWithOperations):
     def list(
         self, request: ListInstancesRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListInstancesRequest, ListInstancesResponse]:
-        "Lists all VM instances within a specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists all VM instances within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.compute.v1.ListInstancesResponse"), **kwargs
         )
@@ -3280,7 +3280,7 @@ class MaintenanceServiceClient(_Client):
     def list_active(
         self, request: ListMaintenanceEventsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListMaintenanceEventsRequest, ListMaintenanceEventsResponse]:
-        "Returns all unfinished maintenance events for the parent\n\nThe request object is returned without starting the RPC."
+        "Lists all unfinished maintenance events within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "ListActive", request, _REGISTRY.message_class("nebius.compute.v1.ListMaintenanceEventsResponse"), **kwargs
         )
@@ -3417,7 +3417,7 @@ class NVLInstanceGroupServiceClient(_ClientWithOperations):
     def list(
         self, request: ListNVLInstanceGroupsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListNVLInstanceGroupsRequest, ListNVLInstanceGroupsResponse]:
-        "List lists all NVL InstanceGroups in the specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists all NVL InstanceGroups within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.compute.v1.ListNVLInstanceGroupsResponse"), **kwargs
         )
@@ -3506,7 +3506,7 @@ class PlatformServiceClient(_Client):
     def list(
         self, request: ListPlatformsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListPlatformsRequest, ListPlatformsResponse]:
-        "Lists all compute platforms within a specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists all compute platforms within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.compute.v1.ListPlatformsResponse"), **kwargs
         )

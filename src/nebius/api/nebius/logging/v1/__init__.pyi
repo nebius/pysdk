@@ -863,7 +863,7 @@ class LogExportServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operat
     def list_exports(
         self, request: ListExportsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListExportsRequest, ListExportsResponse]:
-        """List export operations in the container given by ``--parent-id``.\n\nThe request object is returned without starting the RPC."""
+        """Lists export operations within the specified parent.\n\nThe request object is returned without starting the RPC."""
         ...
     def cancel_export_logs(
         self, request: CancelExportLogsRequest, **kwargs: _Unpack[_RequestKwargs]

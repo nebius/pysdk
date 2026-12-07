@@ -1169,7 +1169,7 @@ class AsymmetricKeyServiceClient(_ClientWithOperations[_type_nebius_common_v1_Op
     def list(
         self, request: ListAsymmetricKeysRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListAsymmetricKeysRequest, ListAsymmetricKeysResponse]:
-        """Returns the list of asymmetric KMS keys in the specified container.\n\nThe request object is returned without starting the RPC."""
+        """Lists asymmetric KMS keys within the specified parent.\n\nThe request object is returned without starting the RPC."""
         ...
     def delete(
         self, request: DeleteAsymmetricKeyRequest, **kwargs: _Unpack[_RequestKwargs]
@@ -1235,7 +1235,7 @@ class SymmetricKeyServiceClient(_ClientWithOperations[_type_nebius_common_v1_Ope
     def list(
         self, request: ListSymmetricKeysRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListSymmetricKeysRequest, ListSymmetricKeysResponse]:
-        """Returns the list of symmetric KMS keys in the specified container.\n\nThe request object is returned without starting the RPC."""
+        """Lists symmetric KMS keys within the specified parent.\n\nThe request object is returned without starting the RPC."""
         ...
     def delete(
         self, request: DeleteSymmetricKeyRequest, **kwargs: _Unpack[_RequestKwargs]

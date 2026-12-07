@@ -2325,13 +2325,13 @@ class AllocationServiceClient(_ClientWithOperations):
     def get_by_name(
         self, request: GetAllocationByNameRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[GetAllocationByNameRequest, Allocation]:
-        "Retrieves an allocation by its name within a specified parent.\n\nThe request object is returned without starting the RPC."
+        "Retrieves an allocation by its name within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request("GetByName", request, _REGISTRY.message_class("nebius.vpc.v1.Allocation"), **kwargs)
 
     def list(
         self, request: ListAllocationsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListAllocationsRequest, ListAllocationsResponse]:
-        "Lists allocations within a specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists allocations within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.vpc.v1.ListAllocationsResponse"), **kwargs
         )
@@ -2339,7 +2339,7 @@ class AllocationServiceClient(_ClientWithOperations):
     def list_aggregated(
         self, request: ListAggregatedAllocationsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListAggregatedAllocationsRequest, ListAllocationsResponse]:
-        "Lists allocations across regions for the specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists allocations within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "ListAggregated", request, _REGISTRY.message_class("nebius.vpc.v1.ListAllocationsResponse"), **kwargs
         )
@@ -2501,13 +2501,13 @@ class NetworkServiceClient(_ClientWithOperations):
     def list(
         self, request: ListNetworksRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListNetworksRequest, ListNetworksResponse]:
-        "Lists networks within a specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists networks within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request("List", request, _REGISTRY.message_class("nebius.vpc.v1.ListNetworksResponse"), **kwargs)
 
     def list_aggregated(
         self, request: ListAggregatedNetworksRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListAggregatedNetworksRequest, ListNetworksResponse]:
-        "Lists networks across regions for the specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists networks within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "ListAggregated", request, _REGISTRY.message_class("nebius.vpc.v1.ListNetworksResponse"), **kwargs
         )
@@ -2646,19 +2646,19 @@ class PoolServiceClient(_ClientWithOperations):
     def get_by_name(
         self, request: GetPoolByNameRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[GetPoolByNameRequest, Pool]:
-        "Retrieves a pool by its name within a specified parent.\n\nThe request object is returned without starting the RPC."
+        "Retrieves a pool by its name within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request("GetByName", request, _REGISTRY.message_class("nebius.vpc.v1.Pool"), **kwargs)
 
     def list(
         self, request: ListPoolsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListPoolsRequest, ListPoolsResponse]:
-        "Lists pools within a specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists pools within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request("List", request, _REGISTRY.message_class("nebius.vpc.v1.ListPoolsResponse"), **kwargs)
 
     def list_aggregated(
         self, request: ListAggregatedPoolsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListAggregatedPoolsRequest, ListPoolsResponse]:
-        "Lists pools across regions for the specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists pools within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "ListAggregated", request, _REGISTRY.message_class("nebius.vpc.v1.ListPoolsResponse"), **kwargs
         )
@@ -2914,13 +2914,13 @@ class RouteTableServiceClient(_ClientWithOperations):
     def get_by_name(
         self, request: GetRouteTableByNameRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[GetRouteTableByNameRequest, RouteTable]:
-        "Retrieves a route table by its name within a specified parent.\n\nThe request object is returned without starting the RPC."
+        "Retrieves a route table by its name within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request("GetByName", request, _REGISTRY.message_class("nebius.vpc.v1.RouteTable"), **kwargs)
 
     def list(
         self, request: ListRouteTablesRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListRouteTablesRequest, ListRouteTablesResponse]:
-        "Lists route tables within a specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists route tables within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.vpc.v1.ListRouteTablesResponse"), **kwargs
         )
@@ -2928,7 +2928,7 @@ class RouteTableServiceClient(_ClientWithOperations):
     def list_aggregated(
         self, request: ListAggregatedRouteTablesRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListAggregatedRouteTablesRequest, ListRouteTablesResponse]:
-        "Lists route tables across regions for the specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists route tables within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "ListAggregated", request, _REGISTRY.message_class("nebius.vpc.v1.ListRouteTablesResponse"), **kwargs
         )
@@ -3068,13 +3068,13 @@ class SecurityGroupServiceClient(_ClientWithOperations):
     def get_by_name(
         self, request: GetSecurityGroupByNameRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[GetSecurityGroupByNameRequest, SecurityGroup]:
-        "Retrieves a security group by its name within a specified parent.\n\nThe request object is returned without starting the RPC."
+        "Retrieves a security group by its name within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request("GetByName", request, _REGISTRY.message_class("nebius.vpc.v1.SecurityGroup"), **kwargs)
 
     def list(
         self, request: ListSecurityGroupsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListSecurityGroupsRequest, ListSecurityGroupsResponse]:
-        "Lists security groups within a specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists security groups within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.vpc.v1.ListSecurityGroupsResponse"), **kwargs
         )
@@ -3082,7 +3082,7 @@ class SecurityGroupServiceClient(_ClientWithOperations):
     def list_aggregated(
         self, request: ListAggregatedSecurityGroupsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListAggregatedSecurityGroupsRequest, ListSecurityGroupsResponse]:
-        "Lists security groups across regions for the specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists security groups within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "ListAggregated", request, _REGISTRY.message_class("nebius.vpc.v1.ListSecurityGroupsResponse"), **kwargs
         )
@@ -3358,19 +3358,19 @@ class SubnetServiceClient(_ClientWithOperations):
     def get_by_name(
         self, request: GetSubnetByNameRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[GetSubnetByNameRequest, Subnet]:
-        "Retrieves a subnet by its name within a specified parent.\n\nThe request object is returned without starting the RPC."
+        "Retrieves a subnet by its name within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request("GetByName", request, _REGISTRY.message_class("nebius.vpc.v1.Subnet"), **kwargs)
 
     def list(
         self, request: ListSubnetsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListSubnetsRequest, ListSubnetsResponse]:
-        "Lists subnets within a specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists subnets within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request("List", request, _REGISTRY.message_class("nebius.vpc.v1.ListSubnetsResponse"), **kwargs)
 
     def list_aggregated(
         self, request: ListAggregatedSubnetsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListAggregatedSubnetsRequest, ListSubnetsResponse]:
-        "Lists subnets across regions for the specified parent.\n\nThe request object is returned without starting the RPC."
+        "Lists subnets within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "ListAggregated", request, _REGISTRY.message_class("nebius.vpc.v1.ListSubnetsResponse"), **kwargs
         )

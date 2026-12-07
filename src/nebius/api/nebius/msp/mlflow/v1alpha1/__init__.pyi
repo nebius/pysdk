@@ -432,7 +432,7 @@ class ClusterServiceClient(_ClientWithOperations[_type_nebius_common_v1alpha1_Op
     def list(
         self, request: ListClustersRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListClustersRequest, ListClustersResponse]:
-        """Retrieves a list of clusters.\n\nThe request object is returned without starting the RPC."""
+        """Lists clusters.\n\nThe request object is returned without starting the RPC."""
         ...
     def create(
         self, request: CreateClusterRequest, **kwargs: _Unpack[_RequestKwargs]

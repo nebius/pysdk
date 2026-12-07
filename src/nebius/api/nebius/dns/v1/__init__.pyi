@@ -794,7 +794,7 @@ class ZoneServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation, 
     def list(
         self, request: ListZonesRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListZonesRequest, ListZonesResponse]:
-        """Lists DNS zones in the specified parent IAM container\n\nThe request object is returned without starting the RPC."""
+        """Lists DNS zones within the specified parent.\n\nThe request object is returned without starting the RPC."""
         ...
     def list_by_network(
         self, request: ListZonesByNetworkRequest, **kwargs: _Unpack[_RequestKwargs]

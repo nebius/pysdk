@@ -344,7 +344,7 @@ class ClusterServiceClient(_ClientWithOperations):
     def list(
         self, request: ListClustersRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListClustersRequest, ListClustersResponse]:
-        "Retrieves a list of clusters.\n\nThe request object is returned without starting the RPC."
+        "Lists clusters.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.msp.mlflow.v1alpha1.ListClustersResponse"), **kwargs
         )
