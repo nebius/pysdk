@@ -2762,6 +2762,304 @@ class UpgradeNodeGroupRequest(_Message):
         """Create a message from a source message and field values."""
         ...
 
+class NodeImageVersion(_Message):
+    """A node image version contains images for supported Kubernetes versions, operating systems, and hardware platforms."""
+    @property
+    def name(self) -> _builtins.str:
+        """Node image version name."""
+        ...
+    @name.setter
+    def name(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``name`` field."""
+        ...
+    @property
+    def images(self) -> _MutableSequence[NodeImage]:
+        """Images available in this node image version."""
+        ...
+    @images.setter
+    def images(self, value: _Iterable[NodeImage] | None) -> None:
+        """Set or clear the generated ``images`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        name: _builtins.str | None | _UnsetType = ...,
+        images: _Iterable[NodeImage] | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class NodeImage(_Message):
+    @property
+    def image_id(self) -> _builtins.str:
+        """Compute image ID."""
+        ...
+    @image_id.setter
+    def image_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``image_id`` field."""
+        ...
+    @property
+    def architecture(self) -> _builtins.str:
+        """CPU architecture of the image."""
+        ...
+    @architecture.setter
+    def architecture(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``architecture`` field."""
+        ...
+    @property
+    def os(self) -> _builtins.str:
+        """Operating system of the image."""
+        ...
+    @os.setter
+    def os(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``os`` field."""
+        ...
+    @property
+    def default_os(self) -> _builtins.bool:
+        """Indicates whether this operating system is the default."""
+        ...
+    @default_os.setter
+    def default_os(self, value: _builtins.bool | None) -> None:
+        """Set or clear the generated ``default_os`` field."""
+        ...
+    @property
+    def hardware_platforms(self) -> _MutableSequence[_builtins.str]:
+        """Compute hardware platforms compatible with the image."""
+        ...
+    @hardware_platforms.setter
+    def hardware_platforms(self, value: _Iterable[_builtins.str] | None) -> None:
+        """Set or clear the generated ``hardware_platforms`` field."""
+        ...
+    @property
+    def gpu_drivers_preset(self) -> _builtins.str:
+        """GPU driver preset included in the image."""
+        ...
+    @gpu_drivers_preset.setter
+    def gpu_drivers_preset(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``gpu_drivers_preset`` field."""
+        ...
+    @property
+    def kubernetes_versions(self) -> _MutableSequence[_builtins.str]:
+        """Supported Kubernetes major.minor versions."""
+        ...
+    @kubernetes_versions.setter
+    def kubernetes_versions(self, value: _Iterable[_builtins.str] | None) -> None:
+        """Set or clear the generated ``kubernetes_versions`` field."""
+        ...
+    @property
+    def components_versions(self) -> NodeComponentsVersions:
+        """Versions of components included in the image."""
+        ...
+    @components_versions.setter
+    def components_versions(self, value: NodeComponentsVersions | None) -> None:
+        """Set or clear the generated ``components_versions`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        image_id: _builtins.str | None | _UnsetType = ...,
+        architecture: _builtins.str | None | _UnsetType = ...,
+        os: _builtins.str | None | _UnsetType = ...,
+        default_os: _builtins.bool | None | _UnsetType = ...,
+        hardware_platforms: _Iterable[_builtins.str] | None | _UnsetType = ...,
+        gpu_drivers_preset: _builtins.str | None | _UnsetType = ...,
+        kubernetes_versions: _Iterable[_builtins.str] | None | _UnsetType = ...,
+        components_versions: NodeComponentsVersions | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class NodeComponentsVersions(_Message):
+    @property
+    def linux_kernel(self) -> _builtins.str:
+        """Linux kernel version."""
+        ...
+    @linux_kernel.setter
+    def linux_kernel(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``linux_kernel`` field."""
+        ...
+    @property
+    def containerd(self) -> _builtins.str:
+        """Containerd major.minor version."""
+        ...
+    @containerd.setter
+    def containerd(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``containerd`` field."""
+        ...
+    @property
+    def nvidia_driver(self) -> _builtins.str:
+        """Full NVIDIA GPU driver version."""
+        ...
+    @nvidia_driver.setter
+    def nvidia_driver(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``nvidia_driver`` field."""
+        ...
+    @property
+    def cuda(self) -> _builtins.str:
+        """CUDA version."""
+        ...
+    @cuda.setter
+    def cuda(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``cuda`` field."""
+        ...
+    @property
+    def nccl(self) -> _builtins.str:
+        """NVIDIA Collective Communications Library version."""
+        ...
+    @nccl.setter
+    def nccl(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``nccl`` field."""
+        ...
+    @property
+    def doca(self) -> _builtins.str:
+        """NVIDIA DOCA version."""
+        ...
+    @doca.setter
+    def doca(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``doca`` field."""
+        ...
+    @property
+    def gdrcopy(self) -> _builtins.str:
+        """GDRCopy version."""
+        ...
+    @gdrcopy.setter
+    def gdrcopy(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``gdrcopy`` field."""
+        ...
+    @property
+    def hpc(self) -> _builtins.str:
+        """HPC component version."""
+        ...
+    @hpc.setter
+    def hpc(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``hpc`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        linux_kernel: _builtins.str | None | _UnsetType = ...,
+        containerd: _builtins.str | None | _UnsetType = ...,
+        nvidia_driver: _builtins.str | None | _UnsetType = ...,
+        cuda: _builtins.str | None | _UnsetType = ...,
+        nccl: _builtins.str | None | _UnsetType = ...,
+        doca: _builtins.str | None | _UnsetType = ...,
+        gdrcopy: _builtins.str | None | _UnsetType = ...,
+        hpc: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SearchNodeImageVersionsRequest(_Message):
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to search for node image versions, for example, \"eu-north1\"."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int:
+        """Maximum number of node image versions per page. Default: 50. Maximum: 1000."""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str:
+        """Use next\\_page\\_token from the previous response. Keep the region and filters unchanged between pages."""
+        ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
+    def kubernetes_version(self) -> _builtins.str:
+        """Filter by Kubernetes major.minor version, for example, \"1.34\"."""
+        ...
+    @kubernetes_version.setter
+    def kubernetes_version(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``kubernetes_version`` field."""
+        ...
+    @property
+    def os(self) -> _builtins.str:
+        """Filter by operating system, for example, \"ubuntu24.04\"."""
+        ...
+    @os.setter
+    def os(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``os`` field."""
+        ...
+    @property
+    def gpu_drivers_version(self) -> _builtins.str:
+        """Filter by complete GPU driver version components: \"580\", \"580.95\", or \"580.95.05\".\n\"580\" matches the entire branch. \"580.95\" matches all patch versions in that branch."""
+        ...
+    @gpu_drivers_version.setter
+    def gpu_drivers_version(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``gpu_drivers_version`` field."""
+        ...
+    @property
+    def platform(self) -> _builtins.str:
+        """Filter by hardware platform, for example, \"gpu-b200-sxm\"."""
+        ...
+    @platform.setter
+    def platform(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``platform`` field."""
+        ...
+    @property
+    def gpu_drivers_preset(self) -> _builtins.str:
+        """Filter by the exact GPU driver preset name, for example, \"cuda13.0\"."""
+        ...
+    @gpu_drivers_preset.setter
+    def gpu_drivers_preset(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``gpu_drivers_preset`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        region: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        kubernetes_version: _builtins.str | None | _UnsetType = ...,
+        os: _builtins.str | None | _UnsetType = ...,
+        gpu_drivers_version: _builtins.str | None | _UnsetType = ...,
+        platform: _builtins.str | None | _UnsetType = ...,
+        gpu_drivers_preset: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SearchNodeImageVersionsResponse(_Message):
+    @property
+    def next_page_token(self) -> _builtins.str:
+        """Token for the next page. An empty token indicates the last page."""
+        ...
+    @next_page_token.setter
+    def next_page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``next_page_token`` field."""
+        ...
+    @property
+    def items(self) -> _MutableSequence[NodeImageVersion]:
+        """Node image versions that match the filters."""
+        ...
+    @items.setter
+    def items(self, value: _Iterable[NodeImageVersion] | None) -> None:
+        """Set or clear the generated ``items`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        next_page_token: _builtins.str | None | _UnsetType = ...,
+        items: _Iterable[NodeImageVersion] | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
 class ProgressData(_Message):
     @property
     def problems(self) -> _MutableSequence[Problem]:
@@ -2898,6 +3196,14 @@ class NodeGroupServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operat
         """The request object is returned without starting the RPC."""
         ...
 
+class NodeImageVersionServiceClient(_Client):
+    """Searches node image versions available to Managed Kubernetes node groups.\n\nThis class provides client methods for the ``nebius.mk8s.v1.NodeImageVersionService`` service."""
+    def search(
+        self, request: SearchNodeImageVersionsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[SearchNodeImageVersionsRequest, SearchNodeImageVersionsResponse]:
+        """Returns node image versions in descending release number order.\nAll specified filters must match the same image.\nEach returned version contains only matching images.\nVersions without matching images are excluded.\nWithout filters, returns all available versions and images.\nSet page\\_size to 1 for the latest matching version.\n\nThe request object is returned without starting the RPC."""
+        ...
+
 __all__ = [
     "AttachedFilesystemSpec",
     "AuditLogsSpec",
@@ -2947,6 +3253,7 @@ __all__ = [
     "NVLinkSpec",
     "NetworkInterfaceTemplate",
     "NodeAutoRepairCondition",
+    "NodeComponentsVersions",
     "NodeGroup",
     "NodeGroupAutoRepairSpec",
     "NodeGroupAutoscalingSpec",
@@ -2958,6 +3265,9 @@ __all__ = [
     "NodeGroupSpec",
     "NodeGroupStatus",
     "NodeGroupVersionSkew",
+    "NodeImage",
+    "NodeImageVersion",
+    "NodeImageVersionServiceClient",
     "NodeMetadataTemplate",
     "NodeTaint",
     "NodeTemplate",
@@ -2979,6 +3289,8 @@ __all__ = [
     "RemovedAPIUsageDetails",
     "ReservationPolicy",
     "ResourcesSpec",
+    "SearchNodeImageVersionsRequest",
+    "SearchNodeImageVersionsResponse",
     "SecurityGroup",
     "SpotPricingPolicySpec",
     "UpdateClusterRequest",

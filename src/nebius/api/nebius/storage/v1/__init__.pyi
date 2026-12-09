@@ -247,6 +247,14 @@ class BucketSpec(_Message):
     def last_access(self, value: LastAccessConfiguration | None) -> None:
         """Set or clear the generated ``last_access`` field."""
         ...
+    @property
+    def read_optimized(self) -> ReadOptimized:
+        """Configuration to optimize buckets for high read load."""
+        ...
+    @read_optimized.setter
+    def read_optimized(self, value: ReadOptimized | None) -> None:
+        """Set or clear the generated ``read_optimized`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -261,6 +269,7 @@ class BucketSpec(_Message):
         bucket_policy: BucketPolicy | None | _UnsetType = ...,
         filesystem_bucket: BucketSpec__FilesystemBucketType | None | _UnsetType = ...,
         last_access: LastAccessConfiguration | None | _UnsetType = ...,
+        read_optimized: ReadOptimized | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -1927,6 +1936,78 @@ class LifecycleNoncurrentVersionTransition(_Message):
         """Create a message from a source message and field values."""
         ...
 
+class ReadOptimized(_Message):
+    @property
+    def metadata_cache(self) -> MetadataCache:
+        """Configuration for object metadata caching."""
+        ...
+    @metadata_cache.setter
+    def metadata_cache(self, value: MetadataCache | None) -> None:
+        """Set or clear the generated ``metadata_cache`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        metadata_cache: MetadataCache | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class MetadataCache__Rule(_Message):
+    @property
+    def path(self) -> _builtins.str:
+        """Path glob that selects objects for metadata caching.\nExample: \"cached/directory/\\*.lancedb\" matches .lancedb files in the cached/directory directory."""
+        ...
+    @path.setter
+    def path(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``path`` field."""
+        ...
+    def __init__(
+        self, initial_message: _SerializableMessage | None = None, *, path: _builtins.str | None | _UnsetType = ...
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class MetadataCache(_Message):
+    """Metadata caching improves read performance by caching object metadata.\nThis feature weakens consistency guarantees in these cases:\n\n#. Reads can return the previous object version after an overwrite.\n#. Reads can succeed after an object is deleted.\n   Use ``max_stale_duration`` to limit how long these stale reads can continue.\n\nMetadata caching can reduce latency for frequent HeadObject requests and small GetObject requests.\nIt can be particularly useful for the ENHANCED\\_THROUGHPUT storage class."""
+
+    Rule: _TypeAlias = MetadataCache__Rule
+    @property
+    def enabled(self) -> _builtins.bool:
+        """Enables object metadata caching."""
+        ...
+    @enabled.setter
+    def enabled(self, value: _builtins.bool | None) -> None:
+        """Set or clear the generated ``enabled`` field."""
+        ...
+    @property
+    def rules(self) -> _MutableSequence[MetadataCache__Rule]:
+        """Rules define which objects are eligible for caching.\nIf no rules are specified, metadata can be cached for all objects."""
+        ...
+    @rules.setter
+    def rules(self, value: _Iterable[MetadataCache__Rule] | None) -> None:
+        """Set or clear the generated ``rules`` field."""
+        ...
+    @property
+    def max_stale_duration(self) -> _timedelta | None:
+        """Maximum time that cached metadata can remain stale.\nFor example, a 10-second duration permits stale metadata for up to 10 seconds after an object changes.\nLarger value can increase cache efficiency.\nBy default value is undefined - it will be selected automatically to maximize the cache efficiency.\nIt is recommended to not set this value unless you need specific guarantees."""
+        ...
+    @max_stale_duration.setter
+    def max_stale_duration(self, value: _timedelta | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``max_stale_duration`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        enabled: _builtins.bool | None | _UnsetType = ...,
+        rules: _Iterable[MetadataCache__Rule] | None | _UnsetType = ...,
+        max_stale_duration: _timedelta | _SerializableMessage | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
 class Transfer(_Message):
     """Transfer that migrates data from other providers or across different regions of Nebius Object Storage.\nTransfer consists of consecutive iterations where the service lists objects in the source bucket and\nmoves those that need to be transferred according to the specified overwrite strategy and touch unmanaged flag value.\nIf the enable deletes in destination flag is set, the service also lists destination bucket and deletes\nobjects which do not exist in the source bucket according to the touch unmanaged flag value.\nAfter an iteration completes, the transfer will stop if its stop condition is met. Otherwise,\nit will wait for the defined inter-iteration interval before starting the next iteration."""
     @property
@@ -3265,8 +3346,10 @@ __all__ = [
     "ListInventoriesResponse",
     "ListTransfersRequest",
     "ListTransfersResponse",
+    "MetadataCache",
     "NonCurrentBucketCounters",
     "PurgeBucketRequest",
+    "ReadOptimized",
     "ResumeTransferRequest",
     "StopTransferRequest",
     "StorageClass",

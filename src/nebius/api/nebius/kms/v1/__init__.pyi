@@ -244,12 +244,21 @@ class AsymmetricKeySpec(_Message):
     def algorithm(self, value: AsymmetricAlgorithm | None) -> None:
         """Set or clear the generated ``algorithm`` field."""
         ...
+    @property
+    def key_material_provisioning(self) -> KeyMaterialProvisioning:
+        """Source of the key material. Defaults to NEBIUS\\_GENERATED on creation.\nImported keys start in PENDING\\_IMPORT. After destruction, only the same pair can be restored.\nCannot be updated."""
+        ...
+    @key_material_provisioning.setter
+    def key_material_provisioning(self, value: KeyMaterialProvisioning | None) -> None:
+        """Set or clear the generated ``key_material_provisioning`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
         *,
         description: _builtins.str | None | _UnsetType = ...,
         algorithm: AsymmetricAlgorithm | None | _UnsetType = ...,
+        key_material_provisioning: KeyMaterialProvisioning | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -257,7 +266,7 @@ class AsymmetricKeySpec(_Message):
 class AsymmetricKeyStatus(_Message):
     @property
     def state(self) -> KeyState:
-        """State (ACTIVE, SCHEDULED\\_FOR\\_DELETION)."""
+        """Current state of the key (ACTIVE, SCHEDULED\\_FOR\\_DELETION, or PENDING\\_IMPORT)."""
         ...
     @state.setter
     def state(self, value: KeyState | None) -> None:
@@ -279,6 +288,14 @@ class AsymmetricKeyStatus(_Message):
     def purge_at(self, value: _datetime | _SerializableMessage | None) -> None:
         """Set or clear the generated ``purge_at`` field."""
         ...
+    @property
+    def has_ever_had_material(self) -> _builtins.bool:
+        """Generated keys report true from creation. Imported keys report true after the first successful import.\nThe value stays true after material destruction."""
+        ...
+    @has_ever_had_material.setter
+    def has_ever_had_material(self, value: _builtins.bool | None) -> None:
+        """Set or clear the generated ``has_ever_had_material`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -286,6 +303,7 @@ class AsymmetricKeyStatus(_Message):
         state: KeyState | None | _UnsetType = ...,
         deleted_at: _datetime | _SerializableMessage | None | _UnsetType = ...,
         purge_at: _datetime | _SerializableMessage | None | _UnsetType = ...,
+        has_ever_had_material: _builtins.bool | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -468,6 +486,98 @@ class ListAsymmetricKeysResponse(_Message):
         """Create a message from a source message and field values."""
         ...
 
+class IssueAsymmetricKeyImportParametersRequest(_Message):
+    """Requests wrapping parameters for an imported asymmetric KMS key."""
+    @property
+    def key_id(self) -> _builtins.str:
+        """ID of the asymmetric KMS key that will receive the material."""
+        ...
+    @key_id.setter
+    def key_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``key_id`` field."""
+        ...
+    @property
+    def wrapping_method(self) -> WrappingMethod:
+        """Wrapping method. This field is required and has no default.\nRSA-4096 keys require RSA\\_AES\\_KEY\\_WRAP\\_4096\\_SHA\\_256."""
+        ...
+    @wrapping_method.setter
+    def wrapping_method(self, value: WrappingMethod | None) -> None:
+        """Set or clear the generated ``wrapping_method`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        key_id: _builtins.str | None | _UnsetType = ...,
+        wrapping_method: WrappingMethod | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ImportAsymmetricKeyKeyMaterialRequest(_Message):
+    """Imports the only key pair into an asymmetric KMS key."""
+    @property
+    def key_id(self) -> _builtins.str:
+        """ID of the imported asymmetric KMS key."""
+        ...
+    @key_id.setter
+    def key_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``key_id`` field."""
+        ...
+    @property
+    def import_token(self) -> _builtins.bytes:
+        """Token returned by IssueImportParameters for this key."""
+        ...
+    @import_token.setter
+    def import_token(self, value: _builtins.bytes | None) -> None:
+        """Set or clear the generated ``import_token`` field."""
+        ...
+    @property
+    def wrapped_key_material(self) -> _builtins.bytes:
+        """Encode the unencrypted PKCS#8 private key material with BER or DER.\nWrap it with the issued public key and wrapping method.\nThe algorithm must match the key specification."""
+        ...
+    @wrapped_key_material.setter
+    def wrapped_key_material(self, value: _builtins.bytes | None) -> None:
+        """Set or clear the generated ``wrapped_key_material`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        key_id: _builtins.str | None | _UnsetType = ...,
+        import_token: _builtins.bytes | None | _UnsetType = ...,
+        wrapped_key_material: _builtins.bytes | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class DestroyAsymmetricKeyImportedKeyMaterialRequest(_Message):
+    @property
+    def id(self) -> _builtins.str:
+        """ID of the imported asymmetric KMS key whose private material becomes unavailable."""
+        ...
+    @id.setter
+    def id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``id`` field."""
+        ...
+    @property
+    def resource_version(self) -> _builtins.int:
+        """Required version from the key's metadata.resource\\_version.\nThe operation fails with ABORTED if the key's current version differs.\nAn exact idempotent retry returns the recorded result even if the key's current version has changed."""
+        ...
+    @resource_version.setter
+    def resource_version(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``resource_version`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        id: _builtins.str | None | _UnsetType = ...,
+        resource_version: _builtins.int | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
 class DeleteAsymmetricKeyRequest(_Message):
     @property
     def id(self) -> _builtins.str:
@@ -537,6 +647,130 @@ class UndeleteAsymmetricKeyRequest(_Message):
         """Create a message from a source message and field values."""
         ...
 
+class ImportParameters(_Message):
+    """Audit Trails records this resource when IssueImportParameters issues wrapping parameters for a key."""
+    @property
+    def metadata(self) -> _type_nebius_common_v1_ResourceMetadata: ...
+    @metadata.setter
+    def metadata(self, value: _type_nebius_common_v1_ResourceMetadata | None) -> None:
+        """Set or clear the generated ``metadata`` field."""
+        ...
+    @property
+    def spec(self) -> ImportParametersSpec: ...
+    @spec.setter
+    def spec(self, value: ImportParametersSpec | None) -> None:
+        """Set or clear the generated ``spec`` field."""
+        ...
+    @property
+    def status(self) -> ImportParametersStatus: ...
+    @status.setter
+    def status(self, value: ImportParametersStatus | None) -> None:
+        """Set or clear the generated ``status`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        metadata: _type_nebius_common_v1_ResourceMetadata | None | _UnsetType = ...,
+        spec: ImportParametersSpec | None | _UnsetType = ...,
+        status: ImportParametersStatus | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ImportParametersSpec(_Message):
+    @property
+    def wrapping_method(self) -> WrappingMethod:
+        """Algorithm used to wrap the imported material."""
+        ...
+    @wrapping_method.setter
+    def wrapping_method(self, value: WrappingMethod | None) -> None:
+        """Set or clear the generated ``wrapping_method`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        wrapping_method: WrappingMethod | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ImportParametersStatus(_Message):
+    @property
+    def expires_at(self) -> _datetime | None:
+        """Time when these parameters expire."""
+        ...
+    @expires_at.setter
+    def expires_at(self, value: _datetime | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``expires_at`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        expires_at: _datetime | _SerializableMessage | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class KeyMaterialProvisioning(_Enum):
+    """Source of the cryptographic material in a KMS key."""
+
+    KEY_MATERIAL_PROVISIONING_UNSPECIFIED = ...
+    """Uses NEBIUS\\_GENERATED when the field is omitted during key creation."""
+    NEBIUS_GENERATED = ...
+    """Nebius generates and rotates the key material."""
+    IMPORTED = ...
+    """The customer imports externally generated key material."""
+
+class WrappingMethod(_Enum):
+    """Algorithm used to wrap key material before import."""
+
+    WRAPPING_METHOD_UNSPECIFIED = ...
+    """A wrapping method must be specified."""
+    RSA_OAEP_4096_SHA_256 = ...
+    """RSA-4096 OAEP with SHA-256, MGF1-SHA-256, and an empty label.\nThe wrapped material is one 512-byte RSA ciphertext.\nSupports AES-256 keys and EC PKCS#8 material.\nEncode the EC material with BER or DER.\nThe unwrapped material must not exceed 446 bytes."""
+    RSA_AES_KEY_WRAP_4096_SHA_256 = ...
+    """RSA-4096 OAEP wraps a fresh AES-256 key with SHA-256, MGF1-SHA-256,\nand an empty label. The AES key wraps the imported material with RFC 5649\nAES-KWP. The 512-byte RSA ciphertext precedes the AES-KWP ciphertext.\nSupports all import algorithms and is required for RSA-4096 material."""
+
+class IssueImportParametersResponse(_Message):
+    """Parameters for wrapping key material for a specific KMS key."""
+    @property
+    def public_key(self) -> _builtins.bytes:
+        """RSA-4096 wrapping public key encoded as DER SubjectPublicKeyInfo."""
+        ...
+    @public_key.setter
+    def public_key(self, value: _builtins.bytes | None) -> None:
+        """Set or clear the generated ``public_key`` field."""
+        ...
+    @property
+    def import_token(self) -> _builtins.bytes:
+        """Opaque token bound to the target key, wrapping method, and expiry.\nThe token may be reused until it expires. It does not grant permission\nto import material."""
+        ...
+    @import_token.setter
+    def import_token(self, value: _builtins.bytes | None) -> None:
+        """Set or clear the generated ``import_token`` field."""
+        ...
+    @property
+    def expires_at(self) -> _datetime | None:
+        """Time when the parameters expire, 24 hours after issuance."""
+        ...
+    @expires_at.setter
+    def expires_at(self, value: _datetime | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``expires_at`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        public_key: _builtins.bytes | None | _UnsetType = ...,
+        import_token: _builtins.bytes | None | _UnsetType = ...,
+        expires_at: _datetime | _SerializableMessage | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
 class KeyState(_Enum):
     """Key state"""
 
@@ -546,6 +780,7 @@ class KeyState(_Enum):
     SCHEDULED_FOR_DELETION = ...
     """Key is scheduled for deletion."""
     PENDING_IMPORT = ...
+    """The key has no material. Import material before using the key for cryptographic operations."""
 
 class SymmetricEncryptRequest(_Message):
     @property
@@ -817,11 +1052,19 @@ class SymmetricKeySpec(_Message):
         ...
     @property
     def rotation_period(self) -> _timedelta | None:
-        """Key rotation period."""
+        """Key rotation period.\nOmit this field for imported keys."""
         ...
     @rotation_period.setter
     def rotation_period(self, value: _timedelta | _SerializableMessage | None) -> None:
         """Set or clear the generated ``rotation_period`` field."""
+        ...
+    @property
+    def key_material_provisioning(self) -> KeyMaterialProvisioning:
+        """Source of the key material. Defaults to NEBIUS\\_GENERATED on creation.\nImported keys start in PENDING\\_IMPORT and rotate only through material import.\nCannot be updated."""
+        ...
+    @key_material_provisioning.setter
+    def key_material_provisioning(self, value: KeyMaterialProvisioning | None) -> None:
+        """Set or clear the generated ``key_material_provisioning`` field."""
         ...
     def __init__(
         self,
@@ -830,6 +1073,7 @@ class SymmetricKeySpec(_Message):
         description: _builtins.str | None | _UnsetType = ...,
         algorithm: SymmetricAlgorithm | None | _UnsetType = ...,
         rotation_period: _timedelta | _SerializableMessage | None | _UnsetType = ...,
+        key_material_provisioning: KeyMaterialProvisioning | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -837,7 +1081,7 @@ class SymmetricKeySpec(_Message):
 class SymmetricKeyStatus(_Message):
     @property
     def state(self) -> KeyState:
-        """State (ACTIVE, SCHEDULED\\_FOR\\_DELETION)."""
+        """Current state of the key (ACTIVE, SCHEDULED\\_FOR\\_DELETION, or PENDING\\_IMPORT)."""
         ...
     @state.setter
     def state(self, value: KeyState | None) -> None:
@@ -859,6 +1103,14 @@ class SymmetricKeyStatus(_Message):
     def purge_at(self, value: _datetime | _SerializableMessage | None) -> None:
         """Set or clear the generated ``purge_at`` field."""
         ...
+    @property
+    def has_ever_had_material(self) -> _builtins.bool:
+        """Generated keys report true from creation. Imported keys report true after the first successful import.\nThe value stays true after material destruction."""
+        ...
+    @has_ever_had_material.setter
+    def has_ever_had_material(self, value: _builtins.bool | None) -> None:
+        """Set or clear the generated ``has_ever_had_material`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -866,6 +1118,7 @@ class SymmetricKeyStatus(_Message):
         state: KeyState | None | _UnsetType = ...,
         deleted_at: _datetime | _SerializableMessage | None | _UnsetType = ...,
         purge_at: _datetime | _SerializableMessage | None | _UnsetType = ...,
+        has_ever_had_material: _builtins.bool | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -1057,6 +1310,98 @@ class RotateSymmetricKeyRequest(_Message):
         """Create a message from a source message and field values."""
         ...
 
+class IssueSymmetricKeyImportParametersRequest(_Message):
+    """Requests wrapping parameters for an imported symmetric KMS key."""
+    @property
+    def key_id(self) -> _builtins.str:
+        """ID of the symmetric KMS key that will receive the material."""
+        ...
+    @key_id.setter
+    def key_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``key_id`` field."""
+        ...
+    @property
+    def wrapping_method(self) -> WrappingMethod:
+        """Wrapping method. This field is required and has no default."""
+        ...
+    @wrapping_method.setter
+    def wrapping_method(self, value: WrappingMethod | None) -> None:
+        """Set or clear the generated ``wrapping_method`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        key_id: _builtins.str | None | _UnsetType = ...,
+        wrapping_method: WrappingMethod | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ImportSymmetricKeyKeyMaterialRequest(_Message):
+    """Imports or restores primary material in a symmetric KMS key."""
+    @property
+    def key_id(self) -> _builtins.str:
+        """ID of the imported symmetric KMS key."""
+        ...
+    @key_id.setter
+    def key_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``key_id`` field."""
+        ...
+    @property
+    def import_token(self) -> _builtins.bytes:
+        """Token returned by IssueImportParameters for this key."""
+        ...
+    @import_token.setter
+    def import_token(self, value: _builtins.bytes | None) -> None:
+        """Set or clear the generated ``import_token`` field."""
+        ...
+    @property
+    def wrapped_key_material(self) -> _builtins.bytes:
+        """32 raw AES-256 bytes wrapped with the issued public key and wrapping method."""
+        ...
+    @wrapped_key_material.setter
+    def wrapped_key_material(self, value: _builtins.bytes | None) -> None:
+        """Set or clear the generated ``wrapped_key_material`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        key_id: _builtins.str | None | _UnsetType = ...,
+        import_token: _builtins.bytes | None | _UnsetType = ...,
+        wrapped_key_material: _builtins.bytes | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class DestroySymmetricKeyImportedKeyMaterialRequest(_Message):
+    @property
+    def id(self) -> _builtins.str:
+        """ID of the imported symmetric KMS key whose material becomes unavailable."""
+        ...
+    @id.setter
+    def id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``id`` field."""
+        ...
+    @property
+    def resource_version(self) -> _builtins.int:
+        """Required version from the key's metadata.resource\\_version.\nThe operation fails with ABORTED if the key's current version differs.\nAn exact idempotent retry returns the recorded result even if the key's current version has changed."""
+        ...
+    @resource_version.setter
+    def resource_version(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``resource_version`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        id: _builtins.str | None | _UnsetType = ...,
+        resource_version: _builtins.int | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
 class DeleteSymmetricKeyRequest(_Message):
     @property
     def id(self) -> _builtins.str:
@@ -1156,6 +1501,21 @@ class AsymmetricKeyServiceClient(_ClientWithOperations[_type_nebius_common_v1_Op
     ) -> _Request[UpdateAsymmetricKeyRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
         """Updates an asymmetric KMS key.\n\nThe request object is returned without starting the RPC."""
         ...
+    def issue_import_parameters(
+        self, request: IssueAsymmetricKeyImportParametersRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[IssueAsymmetricKeyImportParametersRequest, IssueImportParametersResponse]:
+        """Issues fresh wrapping parameters for an imported asymmetric key.\nEvery call creates a new parameter set, even with the same X-Idempotency-Key.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def import_key_material(
+        self, request: ImportAsymmetricKeyKeyMaterialRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ImportAsymmetricKeyKeyMaterialRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
+        """Imports the private material into a pending asymmetric key and activates it.\nAfter destruction, only the same key pair can be restored. Returns a completed Operation.\nExact retries with the same X-Idempotency-Key return the original Operation.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def destroy_imported_key_material(
+        self, request: DestroyAsymmetricKeyImportedKeyMaterialRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[DestroyAsymmetricKeyImportedKeyMaterialRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
+        """Makes the imported key pair unavailable for cryptographic operations, including GetPublicKey.\nOnly the same key pair can be restored.\nCryptographic operations admitted before destruction may finish.\n\nThe request object is returned without starting the RPC."""
+        ...
     def get(
         self, request: GetAsymmetricKeyRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[GetAsymmetricKeyRequest, AsymmetricKey]:
@@ -1174,7 +1534,7 @@ class AsymmetricKeyServiceClient(_ClientWithOperations[_type_nebius_common_v1_Op
     def delete(
         self, request: DeleteAsymmetricKeyRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[DeleteAsymmetricKeyRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
-        """Schedules an asymmetric KMS key for deletion.\n\nThe request object is returned without starting the RPC."""
+        """Schedules an asymmetric KMS key for deletion.\nIf an imported key has never held material, KMS deletes it immediately and permanently.\n\nThe request object is returned without starting the RPC."""
         ...
     def update_deletion_delay(
         self, request: UpdateAsymmetricKeyDeletionDelayRequest, **kwargs: _Unpack[_RequestKwargs]
@@ -1220,7 +1580,22 @@ class SymmetricKeyServiceClient(_ClientWithOperations[_type_nebius_common_v1_Ope
     def rotate(
         self, request: RotateSymmetricKeyRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[RotateSymmetricKeyRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
-        """Rotates the specified key: creates a new key version and makes it the primary version.\nThe old version remains available for decryption of ciphertext encrypted with it.\n\nThe request object is returned without starting the RPC."""
+        """Rotates the specified key: creates a new key version and makes it the primary version.\nThe old version remains available for decryption of ciphertext encrypted with it.\nUse ImportKeyMaterial to rotate an imported key.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def issue_import_parameters(
+        self, request: IssueSymmetricKeyImportParametersRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[IssueSymmetricKeyImportParametersRequest, IssueImportParametersResponse]:
+        """Issues fresh wrapping parameters for an imported symmetric key.\nEvery call creates a new parameter set, even with the same X-Idempotency-Key.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def import_key_material(
+        self, request: ImportSymmetricKeyKeyMaterialRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ImportSymmetricKeyKeyMaterialRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
+        """Imports or restores wrapped AES-256 material and makes it primary.\nOther available material remains usable for decryption. Returns a completed Operation.\nExact retries with the same X-Idempotency-Key return the original Operation.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def destroy_imported_key_material(
+        self, request: DestroySymmetricKeyImportedKeyMaterialRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[DestroySymmetricKeyImportedKeyMaterialRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
+        """Makes all imported material unavailable for cryptographic operations.\nReimport each original material to restore access to the ciphertext it protects.\nCryptographic operations admitted before destruction may finish.\n\nThe request object is returned without starting the RPC."""
         ...
     def get(
         self, request: GetSymmetricKeyRequest, **kwargs: _Unpack[_RequestKwargs]
@@ -1240,7 +1615,7 @@ class SymmetricKeyServiceClient(_ClientWithOperations[_type_nebius_common_v1_Ope
     def delete(
         self, request: DeleteSymmetricKeyRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[DeleteSymmetricKeyRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
-        """Schedules a symmetric KMS key for deletion.\n\nThe request object is returned without starting the RPC."""
+        """Schedules a symmetric KMS key for deletion.\nIf an imported key has never held material, KMS deletes it immediately and permanently.\n\nThe request object is returned without starting the RPC."""
         ...
     def update_deletion_delay(
         self, request: UpdateSymmetricKeyDeletionDelayRequest, **kwargs: _Unpack[_RequestKwargs]
@@ -1270,12 +1645,23 @@ __all__ = [
     "CreateSymmetricKeyRequest",
     "DeleteAsymmetricKeyRequest",
     "DeleteSymmetricKeyRequest",
+    "DestroyAsymmetricKeyImportedKeyMaterialRequest",
+    "DestroySymmetricKeyImportedKeyMaterialRequest",
     "GenerateDataKeyRequest",
     "GenerateDataKeyResponse",
     "GetAsymmetricKeyByNameRequest",
     "GetAsymmetricKeyRequest",
     "GetSymmetricKeyByNameRequest",
     "GetSymmetricKeyRequest",
+    "ImportAsymmetricKeyKeyMaterialRequest",
+    "ImportParameters",
+    "ImportParametersSpec",
+    "ImportParametersStatus",
+    "ImportSymmetricKeyKeyMaterialRequest",
+    "IssueAsymmetricKeyImportParametersRequest",
+    "IssueImportParametersResponse",
+    "IssueSymmetricKeyImportParametersRequest",
+    "KeyMaterialProvisioning",
     "KeyState",
     "ListAsymmetricKeysRequest",
     "ListAsymmetricKeysResponse",
@@ -1298,4 +1684,5 @@ __all__ = [
     "UpdateAsymmetricKeyRequest",
     "UpdateSymmetricKeyDeletionDelayRequest",
     "UpdateSymmetricKeyRequest",
+    "WrappingMethod",
 ]

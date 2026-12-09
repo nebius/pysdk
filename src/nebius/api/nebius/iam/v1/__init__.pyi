@@ -2068,6 +2068,142 @@ class DeleteFederationRequest(_Message):
         """Create a message from a source message and field values."""
         ...
 
+class CreateFederationUserRequest(_Message):
+    @property
+    def federation_id(self) -> _builtins.str:
+        """ID of the federation that connects your identity provider to your tenant."""
+        ...
+    @federation_id.setter
+    def federation_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``federation_id`` field."""
+        ...
+    @property
+    def federation_user_account_id(self) -> _builtins.str:
+        """User ID in the identity provider. For SAML, use the exact NameID value from the SAML assertion.\nMaximum length: 255 characters."""
+        ...
+    @federation_user_account_id.setter
+    def federation_user_account_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``federation_user_account_id`` field."""
+        ...
+    @property
+    def attributes(self) -> FederationUserAttributes:
+        """Optional user profile attributes."""
+        ...
+    @attributes.setter
+    def attributes(self, value: FederationUserAttributes | None) -> None:
+        """Set or clear the generated ``attributes`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        federation_id: _builtins.str | None | _UnsetType = ...,
+        federation_user_account_id: _builtins.str | None | _UnsetType = ...,
+        attributes: FederationUserAttributes | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class UpdateFederationUserRequest(_Message):
+    @property
+    def federation_id(self) -> _builtins.str:
+        """ID of the federation that connects your identity provider to your tenant."""
+        ...
+    @federation_id.setter
+    def federation_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``federation_id`` field."""
+        ...
+    @property
+    def federation_user_account_id(self) -> _builtins.str:
+        """User ID in the identity provider. For SAML, use the exact NameID value from the SAML assertion.\nMaximum length: 255 characters."""
+        ...
+    @federation_user_account_id.setter
+    def federation_user_account_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``federation_user_account_id`` field."""
+        ...
+    @property
+    def attributes(self) -> FederationUserAttributes:
+        """Replaces the user profile attributes. Omitted fields within ``attributes`` are cleared.\nIf omitted, the attributes remain unchanged."""
+        ...
+    @attributes.setter
+    def attributes(self, value: FederationUserAttributes | None) -> None:
+        """Set or clear the generated ``attributes`` field."""
+        ...
+    @property
+    def active(self) -> _builtins.bool | None:
+        """Set to true to activate the user or false to prevent sign-in.\nIf omitted, the activation state remains unchanged."""
+        ...
+    @active.setter
+    def active(self, value: _builtins.bool | None) -> None:
+        """Set or clear the generated ``active`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        federation_id: _builtins.str | None | _UnsetType = ...,
+        federation_user_account_id: _builtins.str | None | _UnsetType = ...,
+        attributes: FederationUserAttributes | None | _UnsetType = ...,
+        active: _builtins.bool | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class FederationUserAttributes(_Message):
+    """Profile attributes of a federation user."""
+    @property
+    def name(self) -> _builtins.str:
+        """Full name for display in the user profile."""
+        ...
+    @name.setter
+    def name(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``name`` field."""
+        ...
+    @property
+    def given_name(self) -> _builtins.str:
+        """Given name for the user profile."""
+        ...
+    @given_name.setter
+    def given_name(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``given_name`` field."""
+        ...
+    @property
+    def family_name(self) -> _builtins.str:
+        """Family name for the user profile."""
+        ...
+    @family_name.setter
+    def family_name(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``family_name`` field."""
+        ...
+    @property
+    def preferred_username(self) -> _builtins.str:
+        """Preferred username for display in the user profile."""
+        ...
+    @preferred_username.setter
+    def preferred_username(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``preferred_username`` field."""
+        ...
+    @property
+    def email(self) -> _builtins.str:
+        """Email address. An empty string is allowed."""
+        ...
+    @email.setter
+    def email(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``email`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        name: _builtins.str | None | _UnsetType = ...,
+        given_name: _builtins.str | None | _UnsetType = ...,
+        family_name: _builtins.str | None | _UnsetType = ...,
+        preferred_username: _builtins.str | None | _UnsetType = ...,
+        email: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
 class Group(_Message):
     @property
     def metadata(self) -> _type_nebius_common_v1_ResourceMetadata: ...
@@ -5041,6 +5177,19 @@ class FederationServiceClient(_ClientWithOperations[_type_nebius_common_v1_Opera
         """Deletes a federation. An active federation cannot be deleted and must be deactivated first.\n\nThe request object is returned without starting the RPC."""
         ...
 
+class FederationUserServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation, _Any]):
+    """Creates and updates tenant user accounts for users of an identity federation.\nUse Create to provision users before their first sign-in.\nUse Update to replace user attributes or activate or deactivate a user.\nBoth methods return an operation with the tenant user account ID in ``resource_id``.\n\nThis class provides client methods for the ``nebius.iam.v1.FederationUserService`` service."""
+    def create(
+        self, request: CreateFederationUserRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[CreateFederationUserRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
+        """Creates a user account in the federation's tenant. The federation must be active.\nReturns ALREADY\\_EXISTS if the user already has an account in this tenant.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def update(
+        self, request: UpdateFederationUserRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[UpdateFederationUserRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
+        """Updates an existing federation user account.\nUse the same ``federation_id`` and ``federation_user_account_id`` as in Create.\n\nThe request object is returned without starting the RPC."""
+        ...
+
 class GroupMembershipServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation, _Any]):
     """This class provides client methods for the ``nebius.iam.v1.GroupMembershipService`` service."""
     def create(
@@ -5344,6 +5493,7 @@ __all__ = [
     "CreateFederatedCredentialsRequest",
     "CreateFederationCertificateRequest",
     "CreateFederationRequest",
+    "CreateFederationUserRequest",
     "CreateGroupMembershipRequest",
     "CreateGroupRequest",
     "CreateInvitationRequest",
@@ -5379,6 +5529,8 @@ __all__ = [
     "FederationServiceClient",
     "FederationSpec",
     "FederationStatus",
+    "FederationUserAttributes",
+    "FederationUserServiceClient",
     "FindStaticKeyRequest",
     "FindStaticKeyResponse",
     "GetAccessKeyByAwsIdRequest",
@@ -5494,6 +5646,7 @@ __all__ = [
     "UpdateFederatedCredentialsRequest",
     "UpdateFederationCertificateRequest",
     "UpdateFederationRequest",
+    "UpdateFederationUserRequest",
     "UpdateGroupRequest",
     "UpdateInvitationRequest",
     "UpdateProjectRequest",

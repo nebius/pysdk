@@ -437,6 +437,14 @@ class ClusterStatus(_Message):
     def connection_endpoints(self, value: Endpoints | None) -> None:
         """Set or clear the generated ``connection_endpoints`` field."""
         ...
+    @property
+    def backup_replication(self) -> BackupReplication:
+        """Backup replication status of the PostgreSQL cluster."""
+        ...
+    @backup_replication.setter
+    def backup_replication(self, value: BackupReplication | None) -> None:
+        """Set or clear the generated ``backup_replication`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -445,6 +453,7 @@ class ClusterStatus(_Message):
         state: _type_nebius_msp_v1alpha1_ClusterStatus_State | None | _UnsetType = ...,
         preset_details: _type_nebius_msp_v1alpha1_resource_PresetDetails | None | _UnsetType = ...,
         connection_endpoints: Endpoints | None | _UnsetType = ...,
+        backup_replication: BackupReplication | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -490,6 +499,24 @@ class Endpoints(_Message):
         private_read_only: _builtins.str | None | _UnsetType = ...,
         public_read_write: _builtins.str | None | _UnsetType = ...,
         public_read_only: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class BackupReplication(_Message):
+    @property
+    def regions(self) -> _MutableSequence[_builtins.str]:
+        """Regions that receive copies of the backups of the cluster now.\nIf the spec has replication regions, the service replicates the backups to these regions.\nIf the spec has no replication regions, the service can replicate the backups\nto the default regions of the cluster region. The spec does not show the default regions."""
+        ...
+    @regions.setter
+    def regions(self, value: _Iterable[_builtins.str] | None) -> None:
+        """Set or clear the generated ``regions`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        regions: _Iterable[_builtins.str] | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -1020,6 +1047,7 @@ class ClusterServiceClient(_ClientWithOperations[_type_nebius_common_v1alpha1_Op
 
 __all__ = [
     "Backup",
+    "BackupReplication",
     "BackupServiceClient",
     "BackupSpec",
     "BootstrapSpec",

@@ -32,7 +32,7 @@ EXTENSIONS: _ExtensionRegistry
 EXTENSION_HANDLES: dict[str, _Extension[_Any]]
 
 class Payload(_Message):
-    """Represents the secret's content as key-value pair."""
+    """Represents the secret's content as key-value pair.\n\nThe MysteryBox v1 API is deprecated. Use the SecretStash v1 API to access your existing secrets."""
     class __OneOfClass_payload__(_OneOf):
         name: _Literal["payload"] = ...
 
@@ -805,7 +805,7 @@ class UndeleteSecretVersionRequest(_Message):
         ...
 
 class PayloadServiceClient(_Client):
-    """This class provides client methods for the ``nebius.mysterybox.v1.PayloadService`` service."""
+    """The MysteryBox v1 API is deprecated. Use the SecretStash v1 API to access your existing secrets.\n\nThis class provides client methods for the ``nebius.mysterybox.v1.PayloadService`` service."""
     def get(
         self, request: GetPayloadRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[GetPayloadRequest, SecretPayload]:
@@ -818,7 +818,7 @@ class PayloadServiceClient(_Client):
         ...
 
 class SecretServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation, _Any]):
-    """A set of methods for managing secrets.\n\nThis class provides client methods for the ``nebius.mysterybox.v1.SecretService`` service."""
+    """A set of methods for managing secrets.\n\nThe MysteryBox v1 API is deprecated. Use the SecretStash v1 API to access your existing secrets.\n\nThis class provides client methods for the ``nebius.mysterybox.v1.SecretService`` service."""
     def create(
         self, request: CreateSecretRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[CreateSecretRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
@@ -854,7 +854,7 @@ class SecretServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation
         ...
 
 class SecretVersionServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation, _Any]):
-    """A set of methods for managing secret's versions.\n\nThis class provides client methods for the ``nebius.mysterybox.v1.SecretVersionService`` service."""
+    """A set of methods for managing secret's versions.\n\nThe MysteryBox v1 API is deprecated. Use the SecretStash v1 API to access your existing secrets.\n\nThis class provides client methods for the ``nebius.mysterybox.v1.SecretVersionService`` service."""
     def create(
         self, request: CreateSecretVersionRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[CreateSecretVersionRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:

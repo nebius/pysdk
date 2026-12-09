@@ -3725,12 +3725,21 @@ class NVLInstanceGroupStatus(_Message):
     def reconciling(self, value: _builtins.bool | None) -> None:
         """Set or clear the generated ``reconciling`` field."""
         ...
+    @property
+    def maintenance_event_id(self) -> _builtins.str:
+        """ID of the active nebius.compute.v2 maintenance event with the earliest deadline for this NVLink instance group.\nEmpty if the group has no active maintenance events."""
+        ...
+    @maintenance_event_id.setter
+    def maintenance_event_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``maintenance_event_id`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
         *,
         instances: _Mapping[_builtins.str, NVLInstanceGroupStatus__InstanceInfo] | None | _UnsetType = ...,
         reconciling: _builtins.bool | None | _UnsetType = ...,
+        maintenance_event_id: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
