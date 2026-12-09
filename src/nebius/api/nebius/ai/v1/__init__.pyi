@@ -3056,6 +3056,14 @@ class JobStatus(_Message):
     def finished_at(self, value: _datetime | _SerializableMessage | None) -> None:
         """Set or clear the generated ``finished_at`` field."""
         ...
+    @property
+    def exit_code(self) -> _builtins.int | None:
+        """Exit code of the job container in a terminal job state.\nZero means the container exited successfully.\nThe field is absent if the service has no recorded exit code."""
+        ...
+    @exit_code.setter
+    def exit_code(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``exit_code`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -3067,6 +3075,7 @@ class JobStatus(_Message):
         state_details: JobStateDetails | None | _UnsetType = ...,
         started_at: _datetime | _SerializableMessage | None | _UnsetType = ...,
         finished_at: _datetime | _SerializableMessage | None | _UnsetType = ...,
+        exit_code: _builtins.int | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...

@@ -52,12 +52,16 @@ _register_file(
     b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xa4\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"X\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04nameBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
 )
 _register_file(
+    "nebius/kms/v1/key_import.proto",
+    b'\n\x1enebius/kms/v1/key_import.proto\x12\rnebius.kms.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xa6\x01\n\x1dIssueImportParametersResponse\x12"\n\npublic_key\x18\x01 \x01(\x0cB\x03\xc0J\x01R\tpublicKey\x12&\n\x0cimport_token\x18\x02 \x01(\x0cB\x03\xc0J\x01R\x0bimportToken\x129\n\nexpires_at\x18\x03 \x01(\x0b2\x1a.google.protobuf.TimestampR\texpiresAt*h\n\x17KeyMaterialProvisioning\x12)\n%KEY_MATERIAL_PROVISIONING_UNSPECIFIED\x10\x00\x12\x14\n\x10NEBIUS_GENERATED\x10\x01\x12\x0c\n\x08IMPORTED\x10\x02*o\n\x0eWrappingMethod\x12\x1f\n\x1bWRAPPING_METHOD_UNSPECIFIED\x10\x00\x12\x19\n\x15RSA_OAEP_4096_SHA_256\x10\x01\x12!\n\x1dRSA_AES_KEY_WRAP_4096_SHA_256\x10\x02BU\n\x14ai.nebius.pub.kms.v1B\x0eKeyImportProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/kms/v1b\x06proto3',
+)
+_register_file(
     "nebius/kms/v1/key_state.proto",
     b"\n\x1dnebius/kms/v1/key_state.proto\x12\rnebius.kms.v1*a\n\x08KeyState\x12\x19\n\x15KEY_STATE_UNSPECIFIED\x10\x00\x12\n\n\x06ACTIVE\x10\x01\x12\x1a\n\x16SCHEDULED_FOR_DELETION\x10\x02\x12\x12\n\x0ePENDING_IMPORT\x10\x03BT\n\x14ai.nebius.pub.kms.v1B\rKeyStateProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/kms/v1b\x06proto3",
 )
 _register_file(
     "nebius/kms/v1/asymmetric_key.proto",
-    b'\n"nebius/kms/v1/asymmetric_key.proto\x12\rnebius.kms.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a\x1dnebius/kms/v1/key_state.proto"\xcf\x01\n\rAsymmetricKey\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x124\n\x04spec\x18\x02 \x01(\x0b2 .nebius.kms.v1.AsymmetricKeySpecR\x04spec\x12:\n\x06status\x18\x03 \x01(\x0b2".nebius.kms.v1.AsymmetricKeyStatusR\x06status"\x92\x01\n\x11AsymmetricKeySpec\x12*\n\x0bdescription\x18\x01 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x0bdescription\x12Q\n\talgorithm\x18\x02 \x01(\x0e2".nebius.kms.v1.AsymmetricAlgorithmB\x0f\xbaH\x08\xc8\x01\x01\x82\x01\x02\x10\x01\xbaJ\x01\x02R\talgorithm"\xb6\x01\n\x13AsymmetricKeyStatus\x12-\n\x05state\x18\x01 \x01(\x0e2\x17.nebius.kms.v1.KeyStateR\x05state\x129\n\ndeleted_at\x18\x02 \x01(\x0b2\x1a.google.protobuf.TimestampR\tdeletedAt\x125\n\x08purge_at\x18\x03 \x01(\x0b2\x1a.google.protobuf.TimestampR\x07purgeAt*\x94\x01\n\x13AsymmetricAlgorithm\x12$\n ASYMMETRIC_ALGORITHM_UNSPECIFIED\x10\x00\x12\x1b\n\x17ECDSA_NIST_P256_SHA_256\x10\x01\x12\x1b\n\x17ECDSA_NIST_P384_SHA_384\x10\x02\x12\x1d\n\x19RSA_4096_ENC_OAEP_SHA_256\x10\x03BY\n\x14ai.nebius.pub.kms.v1B\x12AsymmetricKeyProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/kms/v1b\x06proto3',
+    b'\n"nebius/kms/v1/asymmetric_key.proto\x12\rnebius.kms.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a\x1enebius/kms/v1/key_import.proto\x1a\x1dnebius/kms/v1/key_state.proto"\xcf\x01\n\rAsymmetricKey\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x124\n\x04spec\x18\x02 \x01(\x0b2 .nebius.kms.v1.AsymmetricKeySpecR\x04spec\x12:\n\x06status\x18\x03 \x01(\x0b2".nebius.kms.v1.AsymmetricKeyStatusR\x06status"\x85\x02\n\x11AsymmetricKeySpec\x12*\n\x0bdescription\x18\x01 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x0bdescription\x12Q\n\talgorithm\x18\x02 \x01(\x0e2".nebius.kms.v1.AsymmetricAlgorithmB\x0f\xbaH\x08\xc8\x01\x01\x82\x01\x02\x10\x01\xbaJ\x01\x02R\talgorithm\x12q\n\x19key_material_provisioning\x18\x03 \x01(\x0e2&.nebius.kms.v1.KeyMaterialProvisioningB\r\xbaH\x05\x82\x01\x02\x10\x01\xbaJ\x02\x02\x07R\x17keyMaterialProvisioning"\xe9\x01\n\x13AsymmetricKeyStatus\x12-\n\x05state\x18\x01 \x01(\x0e2\x17.nebius.kms.v1.KeyStateR\x05state\x129\n\ndeleted_at\x18\x02 \x01(\x0b2\x1a.google.protobuf.TimestampR\tdeletedAt\x125\n\x08purge_at\x18\x03 \x01(\x0b2\x1a.google.protobuf.TimestampR\x07purgeAt\x121\n\x15has_ever_had_material\x18\x04 \x01(\x08R\x12hasEverHadMaterial*\x94\x01\n\x13AsymmetricAlgorithm\x12$\n ASYMMETRIC_ALGORITHM_UNSPECIFIED\x10\x00\x12\x1b\n\x17ECDSA_NIST_P256_SHA_256\x10\x01\x12\x1b\n\x17ECDSA_NIST_P384_SHA_384\x10\x02\x12\x1d\n\x19RSA_4096_ENC_OAEP_SHA_256\x10\x03BY\n\x14ai.nebius.pub.kms.v1B\x12AsymmetricKeyProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/kms/v1b\x06proto3',
 )
 _register_file(
     "google/protobuf/any.proto",
@@ -77,11 +81,15 @@ _register_file(
 )
 _register_file(
     "nebius/kms/v1/asymmetric_key_service.proto",
-    b'\n*nebius/kms/v1/asymmetric_key_service.proto\x12\rnebius.kms.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a"nebius/kms/v1/asymmetric_key.proto"\xae\x01\n\x1aCreateAsymmetricKeyRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12<\n\x04spec\x18\x02 \x01(\x0b2 .nebius.kms.v1.AsymmetricKeySpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"\xa6\x01\n\x1aUpdateAsymmetricKeyRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x124\n\x04spec\x18\x02 \x01(\x0b2 .nebius.kms.v1.AsymmetricKeySpecR\x04spec"\x7f\n\x17GetAsymmetricKeyRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\nkmsasymkeyR\x02id\x12=\n\x1bshow_scheduled_for_deletion\x18\x02 \x01(\x08R\x18showScheduledForDeletion"l\n\x1dGetAsymmetricKeyByNameRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name"\xc7\x01\n\x19ListAsymmetricKeysRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12=\n\x1bshow_scheduled_for_deletion\x18\x04 \x01(\x08R\x18showScheduledForDeletion"x\n\x1aListAsymmetricKeysResponse\x122\n\x05items\x18\x01 \x03(\x0b2\x1c.nebius.kms.v1.AsymmetricKeyR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"C\n\x1aDeleteAsymmetricKeyRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\nkmsasymkeyR\x02id"\xaa\x01\n\'UpdateAsymmetricKeyDeletionDelayRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\nkmsasymkeyR\x02id\x12X\n\x0edeletion_delay\x18\x02 \x01(\x0b2\x19.google.protobuf.DurationB\x16\xbaH\x13\xc8\x01\x01\xaa\x01\r"\x05\x08\x80\x9a\x9e\x012\x04\x08\x80\xa3\x05R\rdeletionDelay"Y\n\x1cUndeleteAsymmetricKeyRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\nkmsasymkeyR\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name2\xdd\x05\n\x14AsymmetricKeyService\x12P\n\x06Create\x12).nebius.kms.v1.CreateAsymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12P\n\x06Update\x12).nebius.kms.v1.UpdateAsymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n\x03Get\x12&.nebius.kms.v1.GetAsymmetricKeyRequest\x1a\x1c.nebius.kms.v1.AsymmetricKey\x12W\n\tGetByName\x12,.nebius.kms.v1.GetAsymmetricKeyByNameRequest\x1a\x1c.nebius.kms.v1.AsymmetricKey\x12[\n\x04List\x12(.nebius.kms.v1.ListAsymmetricKeysRequest\x1a).nebius.kms.v1.ListAsymmetricKeysResponse\x12P\n\x06Delete\x12).nebius.kms.v1.DeleteAsymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12j\n\x13UpdateDeletionDelay\x126.nebius.kms.v1.UpdateAsymmetricKeyDeletionDelayRequest\x1a\x1b.nebius.common.v1.Operation\x12T\n\x08Undelete\x12+.nebius.kms.v1.UndeleteAsymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x1a\n\xbaJ\x07cpl.kmsB`\n\x14ai.nebius.pub.kms.v1B\x19AsymmetricKeyServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/kms/v1b\x06proto3',
+    b'\n*nebius/kms/v1/asymmetric_key_service.proto\x12\rnebius.kms.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a"nebius/kms/v1/asymmetric_key.proto\x1a\x1enebius/kms/v1/key_import.proto"\xae\x01\n\x1aCreateAsymmetricKeyRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12<\n\x04spec\x18\x02 \x01(\x0b2 .nebius.kms.v1.AsymmetricKeySpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"\xa6\x01\n\x1aUpdateAsymmetricKeyRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x124\n\x04spec\x18\x02 \x01(\x0b2 .nebius.kms.v1.AsymmetricKeySpecR\x04spec"\x7f\n\x17GetAsymmetricKeyRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\nkmsasymkeyR\x02id\x12=\n\x1bshow_scheduled_for_deletion\x18\x02 \x01(\x08R\x18showScheduledForDeletion"l\n\x1dGetAsymmetricKeyByNameRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name"\xc7\x01\n\x19ListAsymmetricKeysRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12=\n\x1bshow_scheduled_for_deletion\x18\x04 \x01(\x08R\x18showScheduledForDeletion"x\n\x1aListAsymmetricKeysResponse\x122\n\x05items\x18\x01 \x03(\x0b2\x1c.nebius.kms.v1.AsymmetricKeyR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\xae\x01\n)IssueAsymmetricKeyImportParametersRequest\x12,\n\x06key_id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\nkmsasymkeyR\x05keyId\x12S\n\x0fwrapping_method\x18\x02 \x01(\x0e2\x1d.nebius.kms.v1.WrappingMethodB\x0b\xbaH\x08\xc8\x01\x01\x82\x01\x02\x10\x01R\x0ewrappingMethod"\xce\x01\n%ImportAsymmetricKeyKeyMaterialRequest\x12,\n\x06key_id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\nkmsasymkeyR\x05keyId\x123\n\x0cimport_token\x18\x02 \x01(\x0cB\x10\xbaH\n\xc8\x01\x01z\x05\x10\x01\x18\x80@\xc0J\x01R\x0bimportToken\x12B\n\x14wrapped_key_material\x18\x03 \x01(\x0cB\x10\xbaH\n\xc8\x01\x01z\x05\x10\x01\x18\x80@\xc0J\x01R\x12wrappedKeyMaterial"\x8e\x01\n.DestroyAsymmetricKeyImportedKeyMaterialRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\nkmsasymkeyR\x02id\x125\n\x10resource_version\x18\x02 \x01(\x03B\n\xbaH\x07\xc8\x01\x01"\x02 \x00R\x0fresourceVersion"C\n\x1aDeleteAsymmetricKeyRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\nkmsasymkeyR\x02id"\xaa\x01\n\'UpdateAsymmetricKeyDeletionDelayRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\nkmsasymkeyR\x02id\x12X\n\x0edeletion_delay\x18\x02 \x01(\x0b2\x19.google.protobuf.DurationB\x16\xbaH\x13\xc8\x01\x01\xaa\x01\r"\x05\x08\x80\x9a\x9e\x012\x04\x08\x80\xa3\x05R\rdeletionDelay"Y\n\x1cUndeleteAsymmetricKeyRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\nkmsasymkeyR\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name2\xcc\x08\n\x14AsymmetricKeyService\x12P\n\x06Create\x12).nebius.kms.v1.CreateAsymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12P\n\x06Update\x12).nebius.kms.v1.UpdateAsymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12\x7f\n\x15IssueImportParameters\x128.nebius.kms.v1.IssueAsymmetricKeyImportParametersRequest\x1a,.nebius.kms.v1.IssueImportParametersResponse\x12l\n\x11ImportKeyMaterial\x124.nebius.kms.v1.ImportAsymmetricKeyKeyMaterialRequest\x1a\x1b.nebius.common.v1.Operation"\x04\xeaJ\x01\x04\x12~\n\x1aDestroyImportedKeyMaterial\x12=.nebius.kms.v1.DestroyAsymmetricKeyImportedKeyMaterialRequest\x1a\x1b.nebius.common.v1.Operation"\x04\xeaJ\x01\x04\x12K\n\x03Get\x12&.nebius.kms.v1.GetAsymmetricKeyRequest\x1a\x1c.nebius.kms.v1.AsymmetricKey\x12W\n\tGetByName\x12,.nebius.kms.v1.GetAsymmetricKeyByNameRequest\x1a\x1c.nebius.kms.v1.AsymmetricKey\x12[\n\x04List\x12(.nebius.kms.v1.ListAsymmetricKeysRequest\x1a).nebius.kms.v1.ListAsymmetricKeysResponse\x12P\n\x06Delete\x12).nebius.kms.v1.DeleteAsymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12j\n\x13UpdateDeletionDelay\x126.nebius.kms.v1.UpdateAsymmetricKeyDeletionDelayRequest\x1a\x1b.nebius.common.v1.Operation\x12T\n\x08Undelete\x12+.nebius.kms.v1.UndeleteAsymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x1a\n\xbaJ\x07cpl.kmsB`\n\x14ai.nebius.pub.kms.v1B\x19AsymmetricKeyServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/kms/v1b\x06proto3',
+)
+_register_file(
+    "nebius/kms/v1/import_parameters.proto",
+    b'\n%nebius/kms/v1/import_parameters.proto\x12\rnebius.kms.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a\x1enebius/kms/v1/key_import.proto"\xec\x01\n\x10ImportParameters\x12Z\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x1a\xe2J\x17\x12\tkmssymkey\x12\nkmsasymkeyR\x08metadata\x127\n\x04spec\x18\x02 \x01(\x0b2#.nebius.kms.v1.ImportParametersSpecR\x04spec\x12=\n\x06status\x18\x03 \x01(\x0b2%.nebius.kms.v1.ImportParametersStatusR\x06status:\x04\xbaJ\x01\x02"d\n\x14ImportParametersSpec\x12L\n\x0fwrapping_method\x18\x01 \x01(\x0e2\x1d.nebius.kms.v1.WrappingMethodB\x04\xbaJ\x01\x02R\x0ewrappingMethod"S\n\x16ImportParametersStatus\x129\n\nexpires_at\x18\x01 \x01(\x0b2\x1a.google.protobuf.TimestampR\texpiresAtB\\\n\x14ai.nebius.pub.kms.v1B\x15ImportParametersProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/kms/v1b\x06proto3',
 )
 _register_file(
     "nebius/kms/v1/symmetric_key.proto",
-    b'\n!nebius/kms/v1/symmetric_key.proto\x12\rnebius.kms.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a\x1dnebius/kms/v1/key_state.proto"\xcc\x01\n\x0cSymmetricKey\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x123\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.kms.v1.SymmetricKeySpecR\x04spec\x129\n\x06status\x18\x03 \x01(\x0b2!.nebius.kms.v1.SymmetricKeyStatusR\x06status"\xee\x01\n\x10SymmetricKeySpec\x12*\n\x0bdescription\x18\x01 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x0bdescription\x12P\n\talgorithm\x18\x02 \x01(\x0e2!.nebius.kms.v1.SymmetricAlgorithmB\x0f\xbaH\x08\xc8\x01\x01\x82\x01\x02\x10\x01\xbaJ\x01\x02R\talgorithm\x12\\\n\x0frotation_period\x18\x03 \x01(\x0b2\x19.google.protobuf.DurationB\x18\xbaH\x11\xaa\x01\x0e"\x06\x08\x80\x86\xb0\x96\x012\x04\x08\x80\xa3\x05\xbaJ\x01\x07R\x0erotationPeriod"\xb5\x01\n\x12SymmetricKeyStatus\x12-\n\x05state\x18\x01 \x01(\x0e2\x17.nebius.kms.v1.KeyStateR\x05state\x129\n\ndeleted_at\x18\x02 \x01(\x0b2\x1a.google.protobuf.TimestampR\tdeletedAt\x125\n\x08purge_at\x18\x03 \x01(\x0b2\x1a.google.protobuf.TimestampR\x07purgeAt*S\n\x12SymmetricAlgorithm\x12#\n\x1fSYMMETRIC_ALGORITHM_UNSPECIFIED\x10\x00\x12\x0b\n\x07AES_128\x10\x01\x12\x0b\n\x07AES_256\x10\x03BX\n\x14ai.nebius.pub.kms.v1B\x11SymmetricKeyProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/kms/v1b\x06proto3',
+    b'\n!nebius/kms/v1/symmetric_key.proto\x12\rnebius.kms.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a\x1enebius/kms/v1/key_import.proto\x1a\x1dnebius/kms/v1/key_state.proto"\xcc\x01\n\x0cSymmetricKey\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x123\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.kms.v1.SymmetricKeySpecR\x04spec\x129\n\x06status\x18\x03 \x01(\x0b2!.nebius.kms.v1.SymmetricKeyStatusR\x06status"\xe1\x02\n\x10SymmetricKeySpec\x12*\n\x0bdescription\x18\x01 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x0bdescription\x12P\n\talgorithm\x18\x02 \x01(\x0e2!.nebius.kms.v1.SymmetricAlgorithmB\x0f\xbaH\x08\xc8\x01\x01\x82\x01\x02\x10\x01\xbaJ\x01\x02R\talgorithm\x12\\\n\x0frotation_period\x18\x03 \x01(\x0b2\x19.google.protobuf.DurationB\x18\xbaH\x11\xaa\x01\x0e"\x06\x08\x80\x86\xb0\x96\x012\x04\x08\x80\xa3\x05\xbaJ\x01\x07R\x0erotationPeriod\x12q\n\x19key_material_provisioning\x18\x04 \x01(\x0e2&.nebius.kms.v1.KeyMaterialProvisioningB\r\xbaH\x05\x82\x01\x02\x10\x01\xbaJ\x02\x02\x07R\x17keyMaterialProvisioning"\xe8\x01\n\x12SymmetricKeyStatus\x12-\n\x05state\x18\x01 \x01(\x0e2\x17.nebius.kms.v1.KeyStateR\x05state\x129\n\ndeleted_at\x18\x02 \x01(\x0b2\x1a.google.protobuf.TimestampR\tdeletedAt\x125\n\x08purge_at\x18\x03 \x01(\x0b2\x1a.google.protobuf.TimestampR\x07purgeAt\x121\n\x15has_ever_had_material\x18\x04 \x01(\x08R\x12hasEverHadMaterial*S\n\x12SymmetricAlgorithm\x12#\n\x1fSYMMETRIC_ALGORITHM_UNSPECIFIED\x10\x00\x12\x0b\n\x07AES_128\x10\x01\x12\x0b\n\x07AES_256\x10\x03BX\n\x14ai.nebius.pub.kms.v1B\x11SymmetricKeyProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/kms/v1b\x06proto3',
 )
 _register_file(
     "nebius/kms/v1/symmetric_crypto_service.proto",
@@ -89,7 +97,7 @@ _register_file(
 )
 _register_file(
     "nebius/kms/v1/symmetric_key_service.proto",
-    b'\n)nebius/kms/v1/symmetric_key_service.proto\x12\rnebius.kms.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a!nebius/kms/v1/symmetric_key.proto"\xac\x01\n\x19CreateSymmetricKeyRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12;\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.kms.v1.SymmetricKeySpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"\xa4\x01\n\x19UpdateSymmetricKeyRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x123\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.kms.v1.SymmetricKeySpecR\x04spec"}\n\x16GetSymmetricKeyRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\x0b\n\tkmssymkeyR\x02id\x12=\n\x1bshow_scheduled_for_deletion\x18\x02 \x01(\x08R\x18showScheduledForDeletion"k\n\x1cGetSymmetricKeyByNameRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name"\xc6\x01\n\x18ListSymmetricKeysRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12=\n\x1bshow_scheduled_for_deletion\x18\x04 \x01(\x08R\x18showScheduledForDeletion"v\n\x19ListSymmetricKeysResponse\x121\n\x05items\x18\x01 \x03(\x0b2\x1b.nebius.kms.v1.SymmetricKeyR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"A\n\x19RotateSymmetricKeyRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\x0b\n\tkmssymkeyR\x02id"A\n\x19DeleteSymmetricKeyRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\x0b\n\tkmssymkeyR\x02id"\xa8\x01\n&UpdateSymmetricKeyDeletionDelayRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\x0b\n\tkmssymkeyR\x02id\x12X\n\x0edeletion_delay\x18\x02 \x01(\x0b2\x19.google.protobuf.DurationB\x16\xbaH\x13\xc8\x01\x01\xaa\x01\r"\x05\x08\x80\x9a\x9e\x012\x04\x08\x80\xa3\x05R\rdeletionDelay"W\n\x1bUndeleteSymmetricKeyRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\x0b\n\tkmssymkeyR\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name2\xa2\x06\n\x13SymmetricKeyService\x12O\n\x06Create\x12(.nebius.kms.v1.CreateSymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Update\x12(.nebius.kms.v1.UpdateSymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Rotate\x12(.nebius.kms.v1.RotateSymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12I\n\x03Get\x12%.nebius.kms.v1.GetSymmetricKeyRequest\x1a\x1b.nebius.kms.v1.SymmetricKey\x12U\n\tGetByName\x12+.nebius.kms.v1.GetSymmetricKeyByNameRequest\x1a\x1b.nebius.kms.v1.SymmetricKey\x12Y\n\x04List\x12\'.nebius.kms.v1.ListSymmetricKeysRequest\x1a(.nebius.kms.v1.ListSymmetricKeysResponse\x12O\n\x06Delete\x12(.nebius.kms.v1.DeleteSymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12i\n\x13UpdateDeletionDelay\x125.nebius.kms.v1.UpdateSymmetricKeyDeletionDelayRequest\x1a\x1b.nebius.common.v1.Operation\x12S\n\x08Undelete\x12*.nebius.kms.v1.UndeleteSymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x1a\n\xbaJ\x07cpl.kmsB_\n\x14ai.nebius.pub.kms.v1B\x18SymmetricKeyServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/kms/v1b\x06proto3',
+    b'\n)nebius/kms/v1/symmetric_key_service.proto\x12\rnebius.kms.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a\x1enebius/kms/v1/key_import.proto\x1a!nebius/kms/v1/symmetric_key.proto"\xac\x01\n\x19CreateSymmetricKeyRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12;\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.kms.v1.SymmetricKeySpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"\xa4\x01\n\x19UpdateSymmetricKeyRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x123\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.kms.v1.SymmetricKeySpecR\x04spec"}\n\x16GetSymmetricKeyRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\x0b\n\tkmssymkeyR\x02id\x12=\n\x1bshow_scheduled_for_deletion\x18\x02 \x01(\x08R\x18showScheduledForDeletion"k\n\x1cGetSymmetricKeyByNameRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name"\xc6\x01\n\x18ListSymmetricKeysRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12=\n\x1bshow_scheduled_for_deletion\x18\x04 \x01(\x08R\x18showScheduledForDeletion"v\n\x19ListSymmetricKeysResponse\x121\n\x05items\x18\x01 \x03(\x0b2\x1b.nebius.kms.v1.SymmetricKeyR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"A\n\x19RotateSymmetricKeyRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\x0b\n\tkmssymkeyR\x02id"\xac\x01\n(IssueSymmetricKeyImportParametersRequest\x12+\n\x06key_id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\x0b\n\tkmssymkeyR\x05keyId\x12S\n\x0fwrapping_method\x18\x02 \x01(\x0e2\x1d.nebius.kms.v1.WrappingMethodB\x0b\xbaH\x08\xc8\x01\x01\x82\x01\x02\x10\x01R\x0ewrappingMethod"\xcc\x01\n$ImportSymmetricKeyKeyMaterialRequest\x12+\n\x06key_id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\x0b\n\tkmssymkeyR\x05keyId\x123\n\x0cimport_token\x18\x02 \x01(\x0cB\x10\xbaH\n\xc8\x01\x01z\x05\x10\x01\x18\x80@\xc0J\x01R\x0bimportToken\x12B\n\x14wrapped_key_material\x18\x03 \x01(\x0cB\x10\xbaH\n\xc8\x01\x01z\x05\x10\x01\x18\x80@\xc0J\x01R\x12wrappedKeyMaterial"\x8c\x01\n-DestroySymmetricKeyImportedKeyMaterialRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\x0b\n\tkmssymkeyR\x02id\x125\n\x10resource_version\x18\x02 \x01(\x03B\n\xbaH\x07\xc8\x01\x01"\x02 \x00R\x0fresourceVersion"A\n\x19DeleteSymmetricKeyRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\x0b\n\tkmssymkeyR\x02id"\xa8\x01\n&UpdateSymmetricKeyDeletionDelayRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\x0b\n\tkmssymkeyR\x02id\x12X\n\x0edeletion_delay\x18\x02 \x01(\x0b2\x19.google.protobuf.DurationB\x16\xbaH\x13\xc8\x01\x01\xaa\x01\r"\x05\x08\x80\x9a\x9e\x012\x04\x08\x80\xa3\x05R\rdeletionDelay"W\n\x1bUndeleteSymmetricKeyRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xbaH\x03\xc8\x01\x01\xe2J\x0b\n\tkmssymkeyR\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name2\x8e\t\n\x13SymmetricKeyService\x12O\n\x06Create\x12(.nebius.kms.v1.CreateSymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Update\x12(.nebius.kms.v1.UpdateSymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Rotate\x12(.nebius.kms.v1.RotateSymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12~\n\x15IssueImportParameters\x127.nebius.kms.v1.IssueSymmetricKeyImportParametersRequest\x1a,.nebius.kms.v1.IssueImportParametersResponse\x12k\n\x11ImportKeyMaterial\x123.nebius.kms.v1.ImportSymmetricKeyKeyMaterialRequest\x1a\x1b.nebius.common.v1.Operation"\x04\xeaJ\x01\x04\x12}\n\x1aDestroyImportedKeyMaterial\x12<.nebius.kms.v1.DestroySymmetricKeyImportedKeyMaterialRequest\x1a\x1b.nebius.common.v1.Operation"\x04\xeaJ\x01\x04\x12I\n\x03Get\x12%.nebius.kms.v1.GetSymmetricKeyRequest\x1a\x1b.nebius.kms.v1.SymmetricKey\x12U\n\tGetByName\x12+.nebius.kms.v1.GetSymmetricKeyByNameRequest\x1a\x1b.nebius.kms.v1.SymmetricKey\x12Y\n\x04List\x12\'.nebius.kms.v1.ListSymmetricKeysRequest\x1a(.nebius.kms.v1.ListSymmetricKeysResponse\x12O\n\x06Delete\x12(.nebius.kms.v1.DeleteSymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x12i\n\x13UpdateDeletionDelay\x125.nebius.kms.v1.UpdateSymmetricKeyDeletionDelayRequest\x1a\x1b.nebius.common.v1.Operation\x12S\n\x08Undelete\x12*.nebius.kms.v1.UndeleteSymmetricKeyRequest\x1a\x1b.nebius.common.v1.Operation\x1a\n\xbaJ\x07cpl.kmsB_\n\x14ai.nebius.pub.kms.v1B\x18SymmetricKeyServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/kms/v1b\x06proto3',
 )
 
 AsymmetricSignHashRequest = _message_class(
@@ -209,29 +217,36 @@ AsymmetricKey.__doc__ = "An asymmetric KMS key that contains at most one key pai
 AsymmetricKeySpec = _message_class(
     "nebius.kms.v1.AsymmetricKeySpec",
     "AsymmetricKeySpec",
-    {"algorithm": "algorithm", "description": "description"},
+    {"algorithm": "algorithm", "description": "description", "key_material_provisioning": "key_material_provisioning"},
     {},
     {
         "algorithm": "Cryptographic algorithm that should be used with the key.\nMust be specified only during create operations. Cannot be updated.",
         "description": "Description of the key.",
+        "key_material_provisioning": "Source of the key material. Defaults to NEBIUS\\_GENERATED on creation.\nImported keys start in PENDING\\_IMPORT. After destruction, only the same pair can be restored.\nCannot be updated.",
     },
     {},
     message_deprecation_details="",
     field_deprecation_details={},
     enum_value_deprecations={},
-    immutable_fields=["algorithm"],
+    immutable_fields=["algorithm", "key_material_provisioning"],
 )
 AsymmetricKeySpec.__module__ = __name__
 
 AsymmetricKeyStatus = _message_class(
     "nebius.kms.v1.AsymmetricKeyStatus",
     "AsymmetricKeyStatus",
-    {"deleted_at": "deleted_at", "purge_at": "purge_at", "state": "state"},
+    {
+        "deleted_at": "deleted_at",
+        "has_ever_had_material": "has_ever_had_material",
+        "purge_at": "purge_at",
+        "state": "state",
+    },
     {},
     {
         "deleted_at": "Time when the key was scheduled for deletion.",
+        "has_ever_had_material": "Generated keys report true from creation. Imported keys report true after the first successful import.\nThe value stays true after material destruction.",
         "purge_at": "Time when the key will be permanently deleted.",
-        "state": "State (ACTIVE, SCHEDULED\\_FOR\\_DELETION).",
+        "state": "Current state of the key (ACTIVE, SCHEDULED\\_FOR\\_DELETION, or PENDING\\_IMPORT).",
     },
     {},
     message_deprecation_details="",
@@ -336,6 +351,60 @@ ListAsymmetricKeysResponse = _message_class(
 )
 ListAsymmetricKeysResponse.__module__ = __name__
 
+IssueAsymmetricKeyImportParametersRequest = _message_class(
+    "nebius.kms.v1.IssueAsymmetricKeyImportParametersRequest",
+    "IssueAsymmetricKeyImportParametersRequest",
+    {"key_id": "key_id", "wrapping_method": "wrapping_method"},
+    {},
+    {
+        "key_id": "ID of the asymmetric KMS key that will receive the material.",
+        "wrapping_method": "Wrapping method. This field is required and has no default.\nRSA-4096 keys require RSA\\_AES\\_KEY\\_WRAP\\_4096\\_SHA\\_256.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+IssueAsymmetricKeyImportParametersRequest.__module__ = __name__
+
+IssueAsymmetricKeyImportParametersRequest.__doc__ = "Requests wrapping parameters for an imported asymmetric KMS key."
+
+ImportAsymmetricKeyKeyMaterialRequest = _message_class(
+    "nebius.kms.v1.ImportAsymmetricKeyKeyMaterialRequest",
+    "ImportAsymmetricKeyKeyMaterialRequest",
+    {"import_token": "import_token", "key_id": "key_id", "wrapped_key_material": "wrapped_key_material"},
+    {},
+    {
+        "import_token": "Token returned by IssueImportParameters for this key.",
+        "key_id": "ID of the imported asymmetric KMS key.",
+        "wrapped_key_material": "Encode the unencrypted PKCS#8 private key material with BER or DER.\nWrap it with the issued public key and wrapping method.\nThe algorithm must match the key specification.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+    sensitive_fields=["import_token", "wrapped_key_material"],
+)
+ImportAsymmetricKeyKeyMaterialRequest.__module__ = __name__
+
+ImportAsymmetricKeyKeyMaterialRequest.__doc__ = "Imports the only key pair into an asymmetric KMS key."
+
+DestroyAsymmetricKeyImportedKeyMaterialRequest = _message_class(
+    "nebius.kms.v1.DestroyAsymmetricKeyImportedKeyMaterialRequest",
+    "DestroyAsymmetricKeyImportedKeyMaterialRequest",
+    {"id": "id", "resource_version": "resource_version"},
+    {},
+    {
+        "id": "ID of the imported asymmetric KMS key whose private material becomes unavailable.",
+        "resource_version": "Required version from the key's metadata.resource\\_version.\nThe operation fails with ABORTED if the key's current version differs.\nAn exact idempotent retry returns the recorded result even if the key's current version has changed.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+DestroyAsymmetricKeyImportedKeyMaterialRequest.__module__ = __name__
+
 DeleteAsymmetricKeyRequest = _message_class(
     "nebius.kms.v1.DeleteAsymmetricKeyRequest",
     "DeleteAsymmetricKeyRequest",
@@ -379,6 +448,88 @@ UndeleteAsymmetricKeyRequest = _message_class(
     enum_value_deprecations={},
 )
 UndeleteAsymmetricKeyRequest.__module__ = __name__
+
+ImportParameters = _message_class(
+    "nebius.kms.v1.ImportParameters",
+    "ImportParameters",
+    {"metadata": "metadata", "spec": "spec", "status": "status"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ImportParameters.__module__ = __name__
+
+ImportParameters.__doc__ = (
+    "Audit Trails records this resource when IssueImportParameters issues wrapping parameters for a key."
+)
+
+ImportParametersSpec = _message_class(
+    "nebius.kms.v1.ImportParametersSpec",
+    "ImportParametersSpec",
+    {"wrapping_method": "wrapping_method"},
+    {},
+    {"wrapping_method": "Algorithm used to wrap the imported material."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+    immutable_fields=["wrapping_method"],
+)
+ImportParametersSpec.__module__ = __name__
+
+ImportParametersStatus = _message_class(
+    "nebius.kms.v1.ImportParametersStatus",
+    "ImportParametersStatus",
+    {"expires_at": "expires_at"},
+    {},
+    {"expires_at": "Time when these parameters expire."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ImportParametersStatus.__module__ = __name__
+
+KeyMaterialProvisioning = _enum_class(
+    "nebius.kms.v1.KeyMaterialProvisioning",
+    "KeyMaterialProvisioning",
+    {"KEY_MATERIAL_PROVISIONING_UNSPECIFIED": 0, "NEBIUS_GENERATED": 1, "IMPORTED": 2},
+)
+KeyMaterialProvisioning.__module__ = __name__
+
+KeyMaterialProvisioning.__doc__ = "Source of the cryptographic material in a KMS key."
+
+WrappingMethod = _enum_class(
+    "nebius.kms.v1.WrappingMethod",
+    "WrappingMethod",
+    {"WRAPPING_METHOD_UNSPECIFIED": 0, "RSA_OAEP_4096_SHA_256": 1, "RSA_AES_KEY_WRAP_4096_SHA_256": 2},
+)
+WrappingMethod.__module__ = __name__
+
+WrappingMethod.__doc__ = "Algorithm used to wrap key material before import."
+
+IssueImportParametersResponse = _message_class(
+    "nebius.kms.v1.IssueImportParametersResponse",
+    "IssueImportParametersResponse",
+    {"expires_at": "expires_at", "import_token": "import_token", "public_key": "public_key"},
+    {},
+    {
+        "expires_at": "Time when the parameters expire, 24 hours after issuance.",
+        "import_token": "Opaque token bound to the target key, wrapping method, and expiry.\nThe token may be reused until it expires. It does not grant permission\nto import material.",
+        "public_key": "RSA-4096 wrapping public key encoded as DER SubjectPublicKeyInfo.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+    sensitive_fields=["import_token", "public_key"],
+)
+IssueImportParametersResponse.__module__ = __name__
+
+IssueImportParametersResponse.__doc__ = "Parameters for wrapping key material for a specific KMS key."
 
 KeyState = _enum_class(
     "nebius.kms.v1.KeyState",
@@ -522,30 +673,42 @@ SymmetricKey.__doc__ = "A symmetric KMS key."
 SymmetricKeySpec = _message_class(
     "nebius.kms.v1.SymmetricKeySpec",
     "SymmetricKeySpec",
-    {"algorithm": "algorithm", "description": "description", "rotation_period": "rotation_period"},
+    {
+        "algorithm": "algorithm",
+        "description": "description",
+        "key_material_provisioning": "key_material_provisioning",
+        "rotation_period": "rotation_period",
+    },
     {},
     {
         "algorithm": "Encryption algorithm that should be used when using the key to encrypt plaintext.\nMust be specified only during create operations. Cannot be updated.",
         "description": "Description of the key.",
-        "rotation_period": "Key rotation period.",
+        "key_material_provisioning": "Source of the key material. Defaults to NEBIUS\\_GENERATED on creation.\nImported keys start in PENDING\\_IMPORT and rotate only through material import.\nCannot be updated.",
+        "rotation_period": "Key rotation period.\nOmit this field for imported keys.",
     },
     {},
     message_deprecation_details="",
     field_deprecation_details={},
     enum_value_deprecations={},
-    immutable_fields=["algorithm"],
+    immutable_fields=["algorithm", "key_material_provisioning"],
 )
 SymmetricKeySpec.__module__ = __name__
 
 SymmetricKeyStatus = _message_class(
     "nebius.kms.v1.SymmetricKeyStatus",
     "SymmetricKeyStatus",
-    {"deleted_at": "deleted_at", "purge_at": "purge_at", "state": "state"},
+    {
+        "deleted_at": "deleted_at",
+        "has_ever_had_material": "has_ever_had_material",
+        "purge_at": "purge_at",
+        "state": "state",
+    },
     {},
     {
         "deleted_at": "Time when the key was scheduled for deletion.",
+        "has_ever_had_material": "Generated keys report true from creation. Imported keys report true after the first successful import.\nThe value stays true after material destruction.",
         "purge_at": "Time when the key will be permanently deleted.",
-        "state": "State (ACTIVE, SCHEDULED\\_FOR\\_DELETION).",
+        "state": "Current state of the key (ACTIVE, SCHEDULED\\_FOR\\_DELETION, or PENDING\\_IMPORT).",
     },
     {},
     message_deprecation_details="",
@@ -661,6 +824,60 @@ RotateSymmetricKeyRequest = _message_class(
     enum_value_deprecations={},
 )
 RotateSymmetricKeyRequest.__module__ = __name__
+
+IssueSymmetricKeyImportParametersRequest = _message_class(
+    "nebius.kms.v1.IssueSymmetricKeyImportParametersRequest",
+    "IssueSymmetricKeyImportParametersRequest",
+    {"key_id": "key_id", "wrapping_method": "wrapping_method"},
+    {},
+    {
+        "key_id": "ID of the symmetric KMS key that will receive the material.",
+        "wrapping_method": "Wrapping method. This field is required and has no default.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+IssueSymmetricKeyImportParametersRequest.__module__ = __name__
+
+IssueSymmetricKeyImportParametersRequest.__doc__ = "Requests wrapping parameters for an imported symmetric KMS key."
+
+ImportSymmetricKeyKeyMaterialRequest = _message_class(
+    "nebius.kms.v1.ImportSymmetricKeyKeyMaterialRequest",
+    "ImportSymmetricKeyKeyMaterialRequest",
+    {"import_token": "import_token", "key_id": "key_id", "wrapped_key_material": "wrapped_key_material"},
+    {},
+    {
+        "import_token": "Token returned by IssueImportParameters for this key.",
+        "key_id": "ID of the imported symmetric KMS key.",
+        "wrapped_key_material": "32 raw AES-256 bytes wrapped with the issued public key and wrapping method.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+    sensitive_fields=["import_token", "wrapped_key_material"],
+)
+ImportSymmetricKeyKeyMaterialRequest.__module__ = __name__
+
+ImportSymmetricKeyKeyMaterialRequest.__doc__ = "Imports or restores primary material in a symmetric KMS key."
+
+DestroySymmetricKeyImportedKeyMaterialRequest = _message_class(
+    "nebius.kms.v1.DestroySymmetricKeyImportedKeyMaterialRequest",
+    "DestroySymmetricKeyImportedKeyMaterialRequest",
+    {"id": "id", "resource_version": "resource_version"},
+    {},
+    {
+        "id": "ID of the imported symmetric KMS key whose material becomes unavailable.",
+        "resource_version": "Required version from the key's metadata.resource\\_version.\nThe operation fails with ABORTED if the key's current version differs.\nAn exact idempotent retry returns the recorded result even if the key's current version has changed.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+DestroySymmetricKeyImportedKeyMaterialRequest.__module__ = __name__
 
 DeleteSymmetricKeyRequest = _message_class(
     "nebius.kms.v1.DeleteSymmetricKeyRequest",
@@ -856,6 +1073,64 @@ class AsymmetricKeyServiceClient(_ClientWithOperations):
             **kwargs,
         )
 
+    def issue_import_parameters(
+        self, request: IssueAsymmetricKeyImportParametersRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[IssueAsymmetricKeyImportParametersRequest, IssueImportParametersResponse]:
+        "Issues fresh wrapping parameters for an imported asymmetric key.\nEvery call creates a new parameter set, even with the same X-Idempotency-Key.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "IssueImportParameters",
+            request,
+            _REGISTRY.message_class("nebius.kms.v1.IssueImportParametersResponse"),
+            **kwargs,
+        )
+
+    def import_key_material(
+        self, request: ImportAsymmetricKeyKeyMaterialRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[
+        ImportAsymmetricKeyKeyMaterialRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]
+    ]:
+        "Imports the private material into a pending asymmetric key and activates it.\nAfter destruction, only the same key pair can be restored. Returns a completed Operation.\nExact retries with the same X-Idempotency-Key return the original Operation.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ImportKeyMaterial",
+            request,
+            _REGISTRY.message_class("nebius.common.v1.Operation"),
+            result_wrapper=lambda _method, _channel, value: _Operation(
+                _Route(
+                    service="nebius.kms.v1.AsymmetricKeyService",
+                    method="ImportKeyMaterial",
+                    api_service_name="cpl.kms",
+                    registry=_REGISTRY,
+                ),
+                _channel,
+                value,
+            ),
+            **kwargs,
+        )
+
+    def destroy_imported_key_material(
+        self, request: DestroyAsymmetricKeyImportedKeyMaterialRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[
+        DestroyAsymmetricKeyImportedKeyMaterialRequest,
+        _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")],
+    ]:
+        "Makes the imported key pair unavailable for cryptographic operations, including GetPublicKey.\nOnly the same key pair can be restored.\nCryptographic operations admitted before destruction may finish.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "DestroyImportedKeyMaterial",
+            request,
+            _REGISTRY.message_class("nebius.common.v1.Operation"),
+            result_wrapper=lambda _method, _channel, value: _Operation(
+                _Route(
+                    service="nebius.kms.v1.AsymmetricKeyService",
+                    method="DestroyImportedKeyMaterial",
+                    api_service_name="cpl.kms",
+                    registry=_REGISTRY,
+                ),
+                _channel,
+                value,
+            ),
+            **kwargs,
+        )
+
     def get(
         self, request: GetAsymmetricKeyRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[GetAsymmetricKeyRequest, AsymmetricKey]:
@@ -879,7 +1154,7 @@ class AsymmetricKeyServiceClient(_ClientWithOperations):
     def delete(
         self, request: DeleteAsymmetricKeyRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[DeleteAsymmetricKeyRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
-        "Schedules an asymmetric KMS key for deletion.\n\nThe request object is returned without starting the RPC."
+        "Schedules an asymmetric KMS key for deletion.\nIf an imported key has never held material, KMS deletes it immediately and permanently.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "Delete",
             request,
@@ -1097,7 +1372,7 @@ class SymmetricKeyServiceClient(_ClientWithOperations):
     def rotate(
         self, request: RotateSymmetricKeyRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[RotateSymmetricKeyRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
-        "Rotates the specified key: creates a new key version and makes it the primary version.\nThe old version remains available for decryption of ciphertext encrypted with it.\n\nThe request object is returned without starting the RPC."
+        "Rotates the specified key: creates a new key version and makes it the primary version.\nThe old version remains available for decryption of ciphertext encrypted with it.\nUse ImportKeyMaterial to rotate an imported key.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "Rotate",
             request,
@@ -1106,6 +1381,63 @@ class SymmetricKeyServiceClient(_ClientWithOperations):
                 _Route(
                     service="nebius.kms.v1.SymmetricKeyService",
                     method="Rotate",
+                    api_service_name="cpl.kms",
+                    registry=_REGISTRY,
+                ),
+                _channel,
+                value,
+            ),
+            **kwargs,
+        )
+
+    def issue_import_parameters(
+        self, request: IssueSymmetricKeyImportParametersRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[IssueSymmetricKeyImportParametersRequest, IssueImportParametersResponse]:
+        "Issues fresh wrapping parameters for an imported symmetric key.\nEvery call creates a new parameter set, even with the same X-Idempotency-Key.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "IssueImportParameters",
+            request,
+            _REGISTRY.message_class("nebius.kms.v1.IssueImportParametersResponse"),
+            **kwargs,
+        )
+
+    def import_key_material(
+        self, request: ImportSymmetricKeyKeyMaterialRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[
+        ImportSymmetricKeyKeyMaterialRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]
+    ]:
+        "Imports or restores wrapped AES-256 material and makes it primary.\nOther available material remains usable for decryption. Returns a completed Operation.\nExact retries with the same X-Idempotency-Key return the original Operation.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ImportKeyMaterial",
+            request,
+            _REGISTRY.message_class("nebius.common.v1.Operation"),
+            result_wrapper=lambda _method, _channel, value: _Operation(
+                _Route(
+                    service="nebius.kms.v1.SymmetricKeyService",
+                    method="ImportKeyMaterial",
+                    api_service_name="cpl.kms",
+                    registry=_REGISTRY,
+                ),
+                _channel,
+                value,
+            ),
+            **kwargs,
+        )
+
+    def destroy_imported_key_material(
+        self, request: DestroySymmetricKeyImportedKeyMaterialRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[
+        DestroySymmetricKeyImportedKeyMaterialRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]
+    ]:
+        "Makes all imported material unavailable for cryptographic operations.\nReimport each original material to restore access to the ciphertext it protects.\nCryptographic operations admitted before destruction may finish.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "DestroyImportedKeyMaterial",
+            request,
+            _REGISTRY.message_class("nebius.common.v1.Operation"),
+            result_wrapper=lambda _method, _channel, value: _Operation(
+                _Route(
+                    service="nebius.kms.v1.SymmetricKeyService",
+                    method="DestroyImportedKeyMaterial",
                     api_service_name="cpl.kms",
                     registry=_REGISTRY,
                 ),
@@ -1138,7 +1470,7 @@ class SymmetricKeyServiceClient(_ClientWithOperations):
     def delete(
         self, request: DeleteSymmetricKeyRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[DeleteSymmetricKeyRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
-        "Schedules a symmetric KMS key for deletion.\n\nThe request object is returned without starting the RPC."
+        "Schedules a symmetric KMS key for deletion.\nIf an imported key has never held material, KMS deletes it immediately and permanently.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "Delete",
             request,
@@ -1220,12 +1552,23 @@ __all__ = [
     "CreateSymmetricKeyRequest",
     "DeleteAsymmetricKeyRequest",
     "DeleteSymmetricKeyRequest",
+    "DestroyAsymmetricKeyImportedKeyMaterialRequest",
+    "DestroySymmetricKeyImportedKeyMaterialRequest",
     "GenerateDataKeyRequest",
     "GenerateDataKeyResponse",
     "GetAsymmetricKeyByNameRequest",
     "GetAsymmetricKeyRequest",
     "GetSymmetricKeyByNameRequest",
     "GetSymmetricKeyRequest",
+    "ImportAsymmetricKeyKeyMaterialRequest",
+    "ImportParameters",
+    "ImportParametersSpec",
+    "ImportParametersStatus",
+    "ImportSymmetricKeyKeyMaterialRequest",
+    "IssueAsymmetricKeyImportParametersRequest",
+    "IssueImportParametersResponse",
+    "IssueSymmetricKeyImportParametersRequest",
+    "KeyMaterialProvisioning",
     "KeyState",
     "ListAsymmetricKeysRequest",
     "ListAsymmetricKeysResponse",
@@ -1248,4 +1591,5 @@ __all__ = [
     "UpdateAsymmetricKeyRequest",
     "UpdateSymmetricKeyDeletionDelayRequest",
     "UpdateSymmetricKeyRequest",
+    "WrappingMethod",
 ]

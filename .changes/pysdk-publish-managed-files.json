@@ -82,6 +82,8 @@
     "src/nebius/api/nebius/common/v1alpha1/__init__.pyi",
     "src/nebius/api/nebius/compute/v1/__init__.py",
     "src/nebius/api/nebius/compute/v1/__init__.pyi",
+    "src/nebius/api/nebius/compute/v2/__init__.py",
+    "src/nebius/api/nebius/compute/v2/__init__.pyi",
     "src/nebius/api/nebius/dns/v1/__init__.py",
     "src/nebius/api/nebius/dns/v1/__init__.pyi",
     "src/nebius/api/nebius/iam/v1/__init__.py",

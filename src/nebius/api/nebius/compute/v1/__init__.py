@@ -137,7 +137,7 @@ _register_file(
 )
 _register_file(
     "nebius/compute/v1/nvlinstancegroup.proto",
-    b'\n(nebius/compute/v1/nvlinstancegroup.proto\x12\x11nebius.compute.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/compute/v1/instance.proto"\x82\x02\n\x10NVLInstanceGroup\x12n\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB.\xe2J\t\x12\x07project\xeaJ\x1f\n\x02id\x12\x19\n\x17computenvlinstancegroupR\x08metadata\x12;\n\x04spec\x18\x02 \x01(\x0b2\'.nebius.compute.v1.NVLInstanceGroupSpecR\x04spec\x12A\n\x06status\x18\x03 \x01(\x0b2).nebius.compute.v1.NVLInstanceGroupStatusR\x06status"\xd1\x01\n\x14NVLInstanceGroupSpec\x12V\n\x04type\x18\x01 \x01(\x0e2<.nebius.compute.v1.NVLInstanceGroupSpec.NVLInstanceGroupTypeB\x04\xbaJ\x01\x02R\x04type\x12"\n\x04size\x18\x02 \x01(\x03B\x0e\xbaH\x07\xc8\x01\x01"\x02 \x00\xbaJ\x01\x02R\x04size"=\n\x14NVLInstanceGroupType\x12\x0f\n\x0bUNSPECIFIED\x10\x00\x12\t\n\x05GB200\x10\x01\x12\t\n\x05GB300\x10\x02"\xf8\x02\n\x16NVLInstanceGroupStatus\x12V\n\tinstances\x18\x01 \x03(\x0b28.nebius.compute.v1.NVLInstanceGroupStatus.InstancesEntryR\tinstances\x12 \n\x0breconciling\x18\x03 \x01(\x08R\x0breconciling\x1an\n\x0cInstanceInfo\x12^\n\x0einstance_state\x18\x01 \x01(\x0e2/.nebius.compute.v1.InstanceStatus.InstanceStateB\x06\xbaH\x03\xc8\x01\x01R\rinstanceState\x1at\n\x0eInstancesEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12L\n\x05value\x18\x02 \x01(\x0b26.nebius.compute.v1.NVLInstanceGroupStatus.InstanceInfoR\x05value:\x028\x01Bd\n\x18ai.nebius.pub.compute.v1B\x15NvlinstancegroupProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
+    b'\n(nebius/compute/v1/nvlinstancegroup.proto\x12\x11nebius.compute.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/compute/v1/instance.proto"\x82\x02\n\x10NVLInstanceGroup\x12n\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB.\xe2J\t\x12\x07project\xeaJ\x1f\n\x02id\x12\x19\n\x17computenvlinstancegroupR\x08metadata\x12;\n\x04spec\x18\x02 \x01(\x0b2\'.nebius.compute.v1.NVLInstanceGroupSpecR\x04spec\x12A\n\x06status\x18\x03 \x01(\x0b2).nebius.compute.v1.NVLInstanceGroupStatusR\x06status"\xd1\x01\n\x14NVLInstanceGroupSpec\x12V\n\x04type\x18\x01 \x01(\x0e2<.nebius.compute.v1.NVLInstanceGroupSpec.NVLInstanceGroupTypeB\x04\xbaJ\x01\x02R\x04type\x12"\n\x04size\x18\x02 \x01(\x03B\x0e\xbaH\x07\xc8\x01\x01"\x02 \x00\xbaJ\x01\x02R\x04size"=\n\x14NVLInstanceGroupType\x12\x0f\n\x0bUNSPECIFIED\x10\x00\x12\t\n\x05GB200\x10\x01\x12\t\n\x05GB300\x10\x02"\xc3\x03\n\x16NVLInstanceGroupStatus\x12V\n\tinstances\x18\x01 \x03(\x0b28.nebius.compute.v1.NVLInstanceGroupStatus.InstancesEntryR\tinstances\x12 \n\x0breconciling\x18\x03 \x01(\x08R\x0breconciling\x12I\n\x14maintenance_event_id\x18\x0b \x01(\tB\x17\xe2J\x14\n\x12computemaintenanceR\x12maintenanceEventId\x1an\n\x0cInstanceInfo\x12^\n\x0einstance_state\x18\x01 \x01(\x0e2/.nebius.compute.v1.InstanceStatus.InstanceStateB\x06\xbaH\x03\xc8\x01\x01R\rinstanceState\x1at\n\x0eInstancesEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12L\n\x05value\x18\x02 \x01(\x0b26.nebius.compute.v1.NVLInstanceGroupStatus.InstanceInfoR\x05value:\x028\x01Bd\n\x18ai.nebius.pub.compute.v1B\x15NvlinstancegroupProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
 )
 _register_file(
     "nebius/compute/v1/nvlinstancegroup_service.proto",
@@ -2051,10 +2051,11 @@ setattr(NVLInstanceGroupSpec, "NVLInstanceGroupType", NVLInstanceGroupSpec__NVLI
 NVLInstanceGroupStatus = _message_class(
     "nebius.compute.v1.NVLInstanceGroupStatus",
     "NVLInstanceGroupStatus",
-    {"instances": "instances", "reconciling": "reconciling"},
+    {"instances": "instances", "maintenance_event_id": "maintenance_event_id", "reconciling": "reconciling"},
     {},
     {
         "instances": "Instances that are associated with this NVLink InstanceGroup",
+        "maintenance_event_id": "ID of the active nebius.compute.v2 maintenance event with the earliest deadline for this NVLink instance group.\nEmpty if the group has no active maintenance events.",
         "reconciling": "Indicates whether there is an ongoing operation with any VM in the InstanceGroup",
     },
     {},

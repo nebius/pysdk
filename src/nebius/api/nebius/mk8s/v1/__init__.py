@@ -96,6 +96,14 @@ _register_file(
     b'\n\'nebius/mk8s/v1/node_group_service.proto\x12\x0enebius.mk8s.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a&nebius/common/v1/preflight_check.proto\x1a\x1fnebius/mk8s/v1/node_group.proto"\x8a\x01\n&GetNodeGroupCompatibilityMatrixRequest\x12D\n\x1acluster_kubernetes_version\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x18clusterKubernetesVersion\x12\x1a\n\x08platform\x18\x02 \x01(\tR\x08platform"i\n\x1cNodeGroupCompatibilityMatrix\x12I\n\x08versions\x18\x01 \x03(\x0b2-.nebius.mk8s.v1.NodeGroupCompatibilityVersionR\x08versions"\x97\x01\n\x1dNodeGroupCompatibilityVersion\x12-\n\x12kubernetes_version\x18\x01 \x01(\tR\x11kubernetesVersion\x12G\n\x05items\x18\x02 \x03(\x0b21.nebius.mk8s.v1.NodeGroupCompatibilityVersionItemR\x05items"\x8d\x01\n!NodeGroupCompatibilityVersionItem\x12\x0e\n\x02os\x18\x01 \x01(\tR\x02os\x12%\n\x0edrivers_preset\x18\x03 \x01(\tR\rdriversPreset\x121\n\x14compatible_platforms\x18\x05 \x03(\tR\x13compatiblePlatforms"\xb7\x06\n\x16CreateNodeGroupRequest\x12\xde\x02\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x9d\x02\xbaH\x89\x02\xba\x01\x82\x02\n\rmetadata_name\x12|\'name\' must be 1 to 63 characters long and use only letters, digits, \'-\', or \'_\', starting and ending with a letter or digit\x1assize(this.name) >= 1 && size(this.name) <= 63 && this.name.matches(\'^(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?$\')\xc8\x01\x01\xe2J\r\x12\x0bmk8sclusterR\x08metadata\x129\n\x04spec\x18\x02 \x01(\x0b2\x1d.nebius.mk8s.v1.NodeGroupSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec:\x80\x03\xbaH\xfc\x02\x1a\xf9\x02\n$node_group_create.initial_node_count\x12Dinitial_node_count must be between min_node_count and max_node_count\x1a\x8a\x02!has(this.spec) || !has(this.spec.autoscaling) || !has(this.spec.autoscaling.initial_node_count) || (this.spec.autoscaling.min_node_count <= this.spec.autoscaling.initial_node_count && this.spec.autoscaling.initial_node_count <= this.spec.autoscaling.max_node_count)"\xa0\x01\n\x13GetNodeGroupRequest\x12(\n\x02id\x18\x01 \x01(\tB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\n\rmk8snodegroupR\x02id\x12_\n\x10resource_version\x18\x02 \x01(\tB4\xd2J/\x12-This field is ignored. Omit it from requests.\x18\x01R\x0fresourceVersion"\x88\x01\n\x15ListNodeGroupsRequest\x123\n\tparent_id\x18\x01 \x01(\tB\x16\xbaH\x03\xc8\x01\x01\xe2J\r\n\x0bmk8sclusterR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"q\n\x16ListNodeGroupsResponse\x12/\n\x05items\x18\x01 \x03(\x0b2\x19.nebius.mk8s.v1.NodeGroupR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\xa3\x01\n\x16UpdateNodeGroupRequest\x12V\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x16\xbaH\x03\xc8\x01\x01\xe2J\r\x12\x0bmk8sclusterR\x08metadata\x121\n\x04spec\x18\x02 \x01(\x0b2\x1d.nebius.mk8s.v1.NodeGroupSpecR\x04spec"\xd6\x01\n\x1ePreflightCheckNodeGroupRequest\x12A\n\x07context\x18\x01 \x01(\x0b2\'.nebius.common.v1.PreflightCheckContextR\x07context\x12>\n\x08metadata\x18\x02 \x01(\x0b2".nebius.common.v1.ResourceMetadataR\x08metadata\x121\n\x04spec\x18\x03 \x01(\x0b2\x1d.nebius.mk8s.v1.NodeGroupSpecR\x04spec"\xdb\x01\n\x1fPreflightCheckNodeGroupResponse\x12L\n\x0bdiagnostics\x18\x01 \x03(\x0b2*.nebius.common.v1.PreflightCheckDiagnosticR\x0bdiagnostics\x124\n\x16paths_require_recreate\x18\x02 \x01(\tR\x14pathsRequireRecreate\x124\n\x16requires_user_approval\x18\x03 \x01(\x08R\x14requiresUserApproval"B\n\x16DeleteNodeGroupRequest\x12(\n\x02id\x18\x01 \x01(\tB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\n\rmk8snodegroupR\x02id"\xac\x01\n\x17UpgradeNodeGroupRequest\x12(\n\x02id\x18\x01 \x01(\tB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\n\rmk8snodegroupR\x02id\x12P\n\x14latest_infra_version\x18\x02 \x01(\x0b2\x16.google.protobuf.EmptyB\x04\xbaJ\x01\x06H\x00R\x12latestInfraVersionB\x15\n\x0cupgrade_type\x12\x05\xbaH\x02\x08\x012\xb6\x06\n\x10NodeGroupService\x12E\n\x03Get\x12#.nebius.mk8s.v1.GetNodeGroupRequest\x1a\x19.nebius.mk8s.v1.NodeGroup\x12J\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x19.nebius.mk8s.v1.NodeGroup\x12U\n\x04List\x12%.nebius.mk8s.v1.ListNodeGroupsRequest\x1a&.nebius.mk8s.v1.ListNodeGroupsResponse\x12M\n\x06Create\x12&.nebius.mk8s.v1.CreateNodeGroupRequest\x1a\x1b.nebius.common.v1.Operation\x12M\n\x06Update\x12&.nebius.mk8s.v1.UpdateNodeGroupRequest\x1a\x1b.nebius.common.v1.Operation\x12M\n\x06Delete\x12&.nebius.mk8s.v1.DeleteNodeGroupRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x07Upgrade\x12\'.nebius.mk8s.v1.UpgradeNodeGroupRequest\x1a\x1b.nebius.common.v1.Operation\x12q\n\x0ePreflightCheck\x12..nebius.mk8s.v1.PreflightCheckNodeGroupRequest\x1a/.nebius.mk8s.v1.PreflightCheckNodeGroupResponse\x12~\n\x16GetCompatibilityMatrix\x126.nebius.mk8s.v1.GetNodeGroupCompatibilityMatrixRequest\x1a,.nebius.mk8s.v1.NodeGroupCompatibilityMatrix\x1a\x07\xbaJ\x04mk8sB^\n\x15ai.nebius.pub.mk8s.v1B\x15NodeGroupServiceProtoP\x01Z,github.com/nebius/gosdk/proto/nebius/mk8s/v1b\x06proto3',
 )
 _register_file(
+    "nebius/mk8s/v1/node_image_version.proto",
+    b'\n\'nebius/mk8s/v1/node_image_version.proto\x12\x0enebius.mk8s.v1"Y\n\x10NodeImageVersion\x12\x12\n\x04name\x18\x01 \x01(\tR\x04name\x121\n\x06images\x18\x02 \x03(\x0b2\x19.nebius.mk8s.v1.NodeImageR\x06images"\xe0\x02\n\tNodeImage\x12\x19\n\x08image_id\x18\x01 \x01(\tR\x07imageId\x12"\n\x0carchitecture\x18\x02 \x01(\tR\x0carchitecture\x12\x0e\n\x02os\x18\x03 \x01(\tR\x02os\x12\x1d\n\ndefault_os\x18\x04 \x01(\x08R\tdefaultOs\x12-\n\x12hardware_platforms\x18\x05 \x03(\tR\x11hardwarePlatforms\x12,\n\x12gpu_drivers_preset\x18\x06 \x01(\tR\x10gpuDriversPreset\x12/\n\x13kubernetes_versions\x18\x07 \x03(\tR\x12kubernetesVersions\x12W\n\x13components_versions\x18\x08 \x01(\x0b2&.nebius.mk8s.v1.NodeComponentsVersionsR\x12componentsVersions"\xe8\x01\n\x16NodeComponentsVersions\x12!\n\x0clinux_kernel\x18\x01 \x01(\tR\x0blinuxKernel\x12\x1e\n\ncontainerd\x18\x02 \x01(\tR\ncontainerd\x12#\n\rnvidia_driver\x18\x03 \x01(\tR\x0cnvidiaDriver\x12\x12\n\x04cuda\x18\x04 \x01(\tR\x04cuda\x12\x12\n\x04nccl\x18\x05 \x01(\tR\x04nccl\x12\x12\n\x04doca\x18\x06 \x01(\tR\x04doca\x12\x18\n\x07gdrcopy\x18\x07 \x01(\tR\x07gdrcopy\x12\x10\n\x03hpc\x18\x08 \x01(\tR\x03hpcB^\n\x15ai.nebius.pub.mk8s.v1B\x15NodeImageVersionProtoP\x01Z,github.com/nebius/gosdk/proto/nebius/mk8s/v1b\x06proto3',
+)
+_register_file(
+    "nebius/mk8s/v1/node_image_version_service.proto",
+    b'\n/nebius/mk8s/v1/node_image_version_service.proto\x12\x0enebius.mk8s.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\'nebius/mk8s/v1/node_image_version.proto"\xd8\x02\n\x1eSearchNodeImageVersionsRequest\x12\x1e\n\x06region\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06region\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12-\n\x12kubernetes_version\x18\x04 \x01(\tR\x11kubernetesVersion\x12\x0e\n\x02os\x18\x05 \x01(\tR\x02os\x12Q\n\x13gpu_drivers_version\x18\x06 \x01(\tB!\xbaH\x1er\x1c2\x1a^([0-9]+(\\.[0-9]+){0,2})?$R\x11gpuDriversVersion\x12\x1a\n\x08platform\x18\x07 \x01(\tR\x08platform\x12,\n\x12gpu_drivers_preset\x18\x08 \x01(\tR\x10gpuDriversPreset"\x81\x01\n\x1fSearchNodeImageVersionsResponse\x12&\n\x0fnext_page_token\x18\x01 \x01(\tR\rnextPageToken\x126\n\x05items\x18\x02 \x03(\x0b2 .nebius.mk8s.v1.NodeImageVersionR\x05items2\x93\x01\n\x17NodeImageVersionService\x12o\n\x06Search\x12..nebius.mk8s.v1.SearchNodeImageVersionsRequest\x1a/.nebius.mk8s.v1.SearchNodeImageVersionsResponse"\x04\xeaJ\x01\x03\x1a\x07\xbaJ\x04mk8sBe\n\x15ai.nebius.pub.mk8s.v1B\x1cNodeImageVersionServiceProtoP\x01Z,github.com/nebius/gosdk/proto/nebius/mk8s/v1b\x06proto3',
+)
+_register_file(
     "nebius/mk8s/v1/progress_data.proto",
     b'\n"nebius/mk8s/v1/progress_data.proto\x12\x0enebius.mk8s.v1"C\n\x0cProgressData\x123\n\x08problems\x18\x01 \x03(\x0b2\x17.nebius.mk8s.v1.ProblemR\x08problems"9\n\x07Problem\x12\x14\n\x05stage\x18\x01 \x01(\tR\x05stage\x12\x18\n\x07message\x18\x02 \x01(\tR\x07messageBZ\n\x15ai.nebius.pub.mk8s.v1B\x11ProgressDataProtoP\x01Z,github.com/nebius/gosdk/proto/nebius/mk8s/v1b\x06proto3',
 )
@@ -1513,6 +1521,132 @@ UpgradeNodeGroupRequest = _message_class(
 )
 UpgradeNodeGroupRequest.__module__ = __name__
 
+NodeImageVersion = _message_class(
+    "nebius.mk8s.v1.NodeImageVersion",
+    "NodeImageVersion",
+    {"images": "images", "name": "name"},
+    {},
+    {"images": "Images available in this node image version.", "name": "Node image version name."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+NodeImageVersion.__module__ = __name__
+
+NodeImageVersion.__doc__ = (
+    "A node image version contains images for supported Kubernetes versions, operating systems, and hardware platforms."
+)
+
+NodeImage = _message_class(
+    "nebius.mk8s.v1.NodeImage",
+    "NodeImage",
+    {
+        "architecture": "architecture",
+        "components_versions": "components_versions",
+        "default_os": "default_os",
+        "gpu_drivers_preset": "gpu_drivers_preset",
+        "hardware_platforms": "hardware_platforms",
+        "image_id": "image_id",
+        "kubernetes_versions": "kubernetes_versions",
+        "os": "os",
+    },
+    {},
+    {
+        "architecture": "CPU architecture of the image.",
+        "components_versions": "Versions of components included in the image.",
+        "default_os": "Indicates whether this operating system is the default.",
+        "gpu_drivers_preset": "GPU driver preset included in the image.",
+        "hardware_platforms": "Compute hardware platforms compatible with the image.",
+        "image_id": "Compute image ID.",
+        "kubernetes_versions": "Supported Kubernetes major.minor versions.",
+        "os": "Operating system of the image.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+NodeImage.__module__ = __name__
+
+NodeComponentsVersions = _message_class(
+    "nebius.mk8s.v1.NodeComponentsVersions",
+    "NodeComponentsVersions",
+    {
+        "containerd": "containerd",
+        "cuda": "cuda",
+        "doca": "doca",
+        "gdrcopy": "gdrcopy",
+        "hpc": "hpc",
+        "linux_kernel": "linux_kernel",
+        "nccl": "nccl",
+        "nvidia_driver": "nvidia_driver",
+    },
+    {},
+    {
+        "containerd": "Containerd major.minor version.",
+        "cuda": "CUDA version.",
+        "doca": "NVIDIA DOCA version.",
+        "gdrcopy": "GDRCopy version.",
+        "hpc": "HPC component version.",
+        "linux_kernel": "Linux kernel version.",
+        "nccl": "NVIDIA Collective Communications Library version.",
+        "nvidia_driver": "Full NVIDIA GPU driver version.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+NodeComponentsVersions.__module__ = __name__
+
+SearchNodeImageVersionsRequest = _message_class(
+    "nebius.mk8s.v1.SearchNodeImageVersionsRequest",
+    "SearchNodeImageVersionsRequest",
+    {
+        "gpu_drivers_preset": "gpu_drivers_preset",
+        "gpu_drivers_version": "gpu_drivers_version",
+        "kubernetes_version": "kubernetes_version",
+        "os": "os",
+        "page_size": "page_size",
+        "page_token": "page_token",
+        "platform": "platform",
+        "region": "region",
+    },
+    {},
+    {
+        "gpu_drivers_preset": 'Filter by the exact GPU driver preset name, for example, "cuda13.0".',
+        "gpu_drivers_version": 'Filter by complete GPU driver version components: "580", "580.95", or "580.95.05".\n"580" matches the entire branch. "580.95" matches all patch versions in that branch.',
+        "kubernetes_version": 'Filter by Kubernetes major.minor version, for example, "1.34".',
+        "os": 'Filter by operating system, for example, "ubuntu24.04".',
+        "page_size": "Maximum number of node image versions per page. Default: 50. Maximum: 1000.",
+        "page_token": "Use next\\_page\\_token from the previous response. Keep the region and filters unchanged between pages.",
+        "platform": 'Filter by hardware platform, for example, "gpu-b200-sxm".',
+        "region": 'Region in which to search for node image versions, for example, "eu-north1".',
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SearchNodeImageVersionsRequest.__module__ = __name__
+
+SearchNodeImageVersionsResponse = _message_class(
+    "nebius.mk8s.v1.SearchNodeImageVersionsResponse",
+    "SearchNodeImageVersionsResponse",
+    {"items": "items", "next_page_token": "next_page_token"},
+    {},
+    {
+        "items": "Node image versions that match the filters.",
+        "next_page_token": "Token for the next page. An empty token indicates the last page.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SearchNodeImageVersionsResponse.__module__ = __name__
+
 ProgressData = _message_class(
     "nebius.mk8s.v1.ProgressData",
     "ProgressData",
@@ -1877,6 +2011,46 @@ class NodeGroupServiceClient(_ClientWithOperations):
 
 _register_client("nebius.mk8s.v1.NodeGroupService", NodeGroupServiceClient)
 
+from .....aio.client import Client as _Client, ClientWithOperations as _ClientWithOperations
+from .....aio.constant_channel import Constant as _Constant
+from .....aio.operation import Operation as _Operation
+from .....aio.request import Request as _Request
+from .....aio.request_kwargs import RequestKwargs as _RequestKwargs, StreamRequestKwargs as _StreamRequestKwargs
+from .....aio.route import Route as _Route
+from .....aio.stream import StreamRequest as _StreamRequest
+from .....base.fieldmask_protobuf import ensure_reset_mask_in_metadata as _ensure_reset_mask_in_metadata
+
+from typing_extensions import Unpack as _Unpack
+
+
+class NodeImageVersionServiceClient(_Client):
+    "Searches node image versions available to Managed Kubernetes node groups.\n\nThis class provides client methods for the ``nebius.mk8s.v1.NodeImageVersionService`` service."
+
+    __service_name__ = "nebius.mk8s.v1.NodeImageVersionService"
+    """Fully qualified protobuf service name for RPC routes."""
+    __api_service_name__ = "mk8s"
+    """API gateway name for service routes."""
+    __registry__ = _REGISTRY
+    """Descriptor registry for request metadata."""
+    __PB2_DESCRIPTOR__ = _REGISTRY.service_descriptor("nebius.mk8s.v1.NodeImageVersionService")
+    """Alias for code that expects a protobuf service descriptor."""
+
+    @classmethod
+    def get_descriptor(cls):
+        """Return the protobuf service descriptor from the registry."""
+        return _REGISTRY.service_descriptor("nebius.mk8s.v1.NodeImageVersionService")
+
+    def search(
+        self, request: SearchNodeImageVersionsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[SearchNodeImageVersionsRequest, SearchNodeImageVersionsResponse]:
+        "Returns node image versions in descending release number order.\nAll specified filters must match the same image.\nEach returned version contains only matching images.\nVersions without matching images are excluded.\nWithout filters, returns all available versions and images.\nSet page\\_size to 1 for the latest matching version.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "Search", request, _REGISTRY.message_class("nebius.mk8s.v1.SearchNodeImageVersionsResponse"), **kwargs
+        )
+
+
+_register_client("nebius.mk8s.v1.NodeImageVersionService", NodeImageVersionServiceClient)
+
 __all__ = [
     "AttachedFilesystemSpec",
     "AuditLogsSpec",
@@ -1926,6 +2100,7 @@ __all__ = [
     "NVLinkSpec",
     "NetworkInterfaceTemplate",
     "NodeAutoRepairCondition",
+    "NodeComponentsVersions",
     "NodeGroup",
     "NodeGroupAutoRepairSpec",
     "NodeGroupAutoscalingSpec",
@@ -1937,6 +2112,9 @@ __all__ = [
     "NodeGroupSpec",
     "NodeGroupStatus",
     "NodeGroupVersionSkew",
+    "NodeImage",
+    "NodeImageVersion",
+    "NodeImageVersionServiceClient",
     "NodeMetadataTemplate",
     "NodeTaint",
     "NodeTemplate",
@@ -1958,6 +2136,8 @@ __all__ = [
     "RemovedAPIUsageDetails",
     "ReservationPolicy",
     "ResourcesSpec",
+    "SearchNodeImageVersionsRequest",
+    "SearchNodeImageVersionsResponse",
     "SecurityGroup",
     "SpotPricingPolicySpec",
     "UpdateClusterRequest",

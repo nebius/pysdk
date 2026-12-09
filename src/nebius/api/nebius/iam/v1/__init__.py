@@ -128,6 +128,10 @@ _register_file(
     b'\n&nebius/iam/v1/federation_service.proto\x12\rnebius.iam.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a\x1enebius/iam/v1/federation.proto"\x8c\x01\n\x17CreateFederationRequest\x12>\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataR\x08metadata\x121\n\x04spec\x18\x02 \x01(\x0b2\x1d.nebius.iam.v1.FederationSpecR\x04spec".\n\x14GetFederationRequest\x12\x16\n\x02id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x02id"\x91\x01\n\x16ListFederationsRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06filter\x18\x04 \x01(\tR\x06filter"r\n\x17ListFederationsResponse\x12/\n\x05items\x18\x01 \x03(\x0b2\x19.nebius.iam.v1.FederationR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\xf6\x01\n\x17UpdateFederationRequest\x12>\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataR\x08metadata\x121\n\x04spec\x18\x02 \x01(\x0b2\x1d.nebius.iam.v1.FederationSpecR\x04spec\x12h\n\x06status\x18\x03 \x01(\x0b2\x1f.nebius.iam.v1.FederationStatusB/\xd2J*\x12(\'status\' is ignored for update requests.\x18\x01R\x06status"H\n\x19ActivateFederationRequest\x12+\n\rfederation_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0cfederationId"J\n\x1bDeactivateFederationRequest\x12+\n\rfederation_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0cfederationId"1\n\x17DeleteFederationRequest\x12\x16\n\x02id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x02id2\xa0\x05\n\x11FederationService\x12M\n\x06Create\x12&.nebius.iam.v1.CreateFederationRequest\x1a\x1b.nebius.common.v1.Operation\x12E\n\x03Get\x12#.nebius.iam.v1.GetFederationRequest\x1a\x19.nebius.iam.v1.Federation\x12J\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x19.nebius.iam.v1.Federation\x12U\n\x04List\x12%.nebius.iam.v1.ListFederationsRequest\x1a&.nebius.iam.v1.ListFederationsResponse\x12M\n\x06Update\x12&.nebius.iam.v1.UpdateFederationRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n\x08Activate\x12(.nebius.iam.v1.ActivateFederationRequest\x1a\x1b.nebius.common.v1.Operation\x12U\n\nDeactivate\x12*.nebius.iam.v1.DeactivateFederationRequest\x1a\x1b.nebius.common.v1.Operation\x12M\n\x06Delete\x12&.nebius.iam.v1.DeleteFederationRequest\x1a\x1b.nebius.common.v1.Operation\x1a\n\xbaJ\x07cpl.iamB]\n\x14ai.nebius.pub.iam.v1B\x16FederationServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/iam/v1b\x06proto3',
 )
 _register_file(
+    "nebius/iam/v1/federation_user_service.proto",
+    b"\n+nebius/iam/v1/federation_user_service.proto\x12\rnebius.iam.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a nebius/common/v1/operation.proto\"\xe0\x01\n\x1bCreateFederationUserRequest\x12+\n\rfederation_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0cfederationId\x12K\n\x1afederation_user_account_id\x18\x02 \x01(\tB\x0e\xbaH\x08\xc8\x01\x01r\x03\x18\xff\x01\xc0J\x01R\x17federationUserAccountId\x12G\n\nattributes\x18\x03 \x01(\x0b2'.nebius.iam.v1.FederationUserAttributesR\nattributes\"\x88\x02\n\x1bUpdateFederationUserRequest\x12+\n\rfederation_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0cfederationId\x12K\n\x1afederation_user_account_id\x18\x02 \x01(\tB\x0e\xbaH\x08\xc8\x01\x01r\x03\x18\xff\x01\xc0J\x01R\x17federationUserAccountId\x12G\n\nattributes\x18\x03 \x01(\x0b2'.nebius.iam.v1.FederationUserAttributesR\nattributes\x12\x1b\n\x06active\x18\x04 \x01(\x08H\x00R\x06active\x88\x01\x01B\t\n\x07_active\"\xa3\x02\n\x18FederationUserAttributes\x12\x17\n\x04name\x18\x01 \x01(\tB\x03\xc0J\x01R\x04name\x12\"\n\ngiven_name\x18\x02 \x01(\tB\x03\xc0J\x01R\tgivenName\x12$\n\x0bfamily_name\x18\x03 \x01(\tB\x03\xc0J\x01R\nfamilyName\x122\n\x12preferred_username\x18\x04 \x01(\tB\x03\xc0J\x01R\x11preferredUsername\x12p\n\x05email\x18\x05 \x01(\tBZ\xbaHT\xba\x01Q\n\x0cstring.email\x12#value must be a valid email address\x1a\x1cthis == '' || this.isEmail()\xc0J\x01R\x05email2\xc9\x01\n\x15FederationUserService\x12Q\n\x06Create\x12*.nebius.iam.v1.CreateFederationUserRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n\x06Update\x12*.nebius.iam.v1.UpdateFederationUserRequest\x1a\x1b.nebius.common.v1.Operation\x1a\n\xbaJ\x07cpl.iamBa\n\x14ai.nebius.pub.iam.v1B\x1aFederationUserServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/iam/v1b\x06proto3",
+)
+_register_file(
     "nebius/iam/v1/group.proto",
     b'\n\x19nebius/iam/v1/group.proto\x12\rnebius.iam.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto"\xbf\x01\n\x05Group\x12F\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x06\xbaH\x03\xc8\x01\x01R\x08metadata\x124\n\x04spec\x18\x02 \x01(\x0b2\x18.nebius.iam.v1.GroupSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x128\n\x06status\x18\x03 \x01(\x0b2\x1a.nebius.iam.v1.GroupStatusB\x04\xbaJ\x01\x05R\x06status"\x0b\n\tGroupSpec"\x83\x02\n\x0bGroupStatus\x126\n\x05state\x18\x01 \x01(\x0e2 .nebius.iam.v1.GroupStatus.StateR\x05state\x12#\n\rmembers_count\x18\x02 \x01(\x05R\x0cmembersCount\x124\n\x16service_accounts_count\x18\x03 \x01(\x05R\x14serviceAccountsCount\x12;\n\x1atenant_user_accounts_count\x18\x04 \x01(\x05R\x17tenantUserAccountsCount"$\n\x05State\x12\x0f\n\x0bUNSPECIFIED\x10\x00\x12\n\n\x06ACTIVE\x10\x01BQ\n\x14ai.nebius.pub.iam.v1B\nGroupProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/iam/v1b\x06proto3',
 )
@@ -1352,6 +1356,80 @@ DeleteFederationRequest = _message_class(
     enum_value_deprecations={},
 )
 DeleteFederationRequest.__module__ = __name__
+
+CreateFederationUserRequest = _message_class(
+    "nebius.iam.v1.CreateFederationUserRequest",
+    "CreateFederationUserRequest",
+    {
+        "attributes": "attributes",
+        "federation_id": "federation_id",
+        "federation_user_account_id": "federation_user_account_id",
+    },
+    {},
+    {
+        "attributes": "Optional user profile attributes.",
+        "federation_id": "ID of the federation that connects your identity provider to your tenant.",
+        "federation_user_account_id": "User ID in the identity provider. For SAML, use the exact NameID value from the SAML assertion.\nMaximum length: 255 characters.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+    sensitive_fields=["federation_user_account_id"],
+)
+CreateFederationUserRequest.__module__ = __name__
+
+UpdateFederationUserRequest = _message_class(
+    "nebius.iam.v1.UpdateFederationUserRequest",
+    "UpdateFederationUserRequest",
+    {
+        "active": "active",
+        "attributes": "attributes",
+        "federation_id": "federation_id",
+        "federation_user_account_id": "federation_user_account_id",
+    },
+    {},
+    {
+        "active": "Set to true to activate the user or false to prevent sign-in.\nIf omitted, the activation state remains unchanged.",
+        "attributes": "Replaces the user profile attributes. Omitted fields within ``attributes`` are cleared.\nIf omitted, the attributes remain unchanged.",
+        "federation_id": "ID of the federation that connects your identity provider to your tenant.",
+        "federation_user_account_id": "User ID in the identity provider. For SAML, use the exact NameID value from the SAML assertion.\nMaximum length: 255 characters.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+    sensitive_fields=["federation_user_account_id"],
+)
+UpdateFederationUserRequest.__module__ = __name__
+
+FederationUserAttributes = _message_class(
+    "nebius.iam.v1.FederationUserAttributes",
+    "FederationUserAttributes",
+    {
+        "email": "email",
+        "family_name": "family_name",
+        "given_name": "given_name",
+        "name": "name",
+        "preferred_username": "preferred_username",
+    },
+    {},
+    {
+        "email": "Email address. An empty string is allowed.",
+        "family_name": "Family name for the user profile.",
+        "given_name": "Given name for the user profile.",
+        "name": "Full name for display in the user profile.",
+        "preferred_username": "Preferred username for display in the user profile.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+    sensitive_fields=["email", "family_name", "given_name", "name", "preferred_username"],
+)
+FederationUserAttributes.__module__ = __name__
+
+FederationUserAttributes.__doc__ = "Profile attributes of a federation user."
 
 Group = _message_class(
     "nebius.iam.v1.Group",
@@ -3866,6 +3944,103 @@ from .....base.fieldmask_protobuf import ensure_reset_mask_in_metadata as _ensur
 from typing_extensions import Unpack as _Unpack
 
 
+class FederationUserServiceClient(_ClientWithOperations):
+    "Creates and updates tenant user accounts for users of an identity federation.\nUse Create to provision users before their first sign-in.\nUse Update to replace user attributes or activate or deactivate a user.\nBoth methods return an operation with the tenant user account ID in ``resource_id``.\n\nThis class provides client methods for the ``nebius.iam.v1.FederationUserService`` service."
+
+    __service_name__ = "nebius.iam.v1.FederationUserService"
+    """Fully qualified protobuf service name for RPC routes."""
+    __api_service_name__ = "cpl.iam"
+    """API gateway name for service routes."""
+    __registry__ = _REGISTRY
+    """Descriptor registry for request metadata."""
+    __PB2_DESCRIPTOR__ = _REGISTRY.service_descriptor("nebius.iam.v1.FederationUserService")
+    """Alias for code that expects a protobuf service descriptor."""
+
+    @classmethod
+    def get_descriptor(cls):
+        """Return the protobuf service descriptor from the registry."""
+        return _REGISTRY.service_descriptor("nebius.iam.v1.FederationUserService")
+
+    __operation_type__ = _REGISTRY.message_class("nebius.common.v1.Operation")
+    """Message type representing a long-running operation."""
+    __operation_source_method__ = "Create"
+    """RPC method that supplies the operation route."""
+
+    def operation_service(self):
+        """Return the client that manages long-running operations."""
+        if self.__operation_service__ is None:
+            service_type = _REGISTRY.client_class("nebius.common.v1.OperationService")
+            self.__operation_service__ = service_type(
+                _Constant(
+                    _Route(
+                        service="nebius.iam.v1.FederationUserService",
+                        method="Create",
+                        api_service_name="cpl.iam",
+                        registry=_REGISTRY,
+                    ),
+                    self._channel,
+                )
+            )
+        return self.__operation_service__
+
+    def create(
+        self, request: CreateFederationUserRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[CreateFederationUserRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
+        "Creates a user account in the federation's tenant. The federation must be active.\nReturns ALREADY\\_EXISTS if the user already has an account in this tenant.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "Create",
+            request,
+            _REGISTRY.message_class("nebius.common.v1.Operation"),
+            result_wrapper=lambda _method, _channel, value: _Operation(
+                _Route(
+                    service="nebius.iam.v1.FederationUserService",
+                    method="Create",
+                    api_service_name="cpl.iam",
+                    registry=_REGISTRY,
+                ),
+                _channel,
+                value,
+            ),
+            **kwargs,
+        )
+
+    def update(
+        self, request: UpdateFederationUserRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[UpdateFederationUserRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
+        "Updates an existing federation user account.\nUse the same ``federation_id`` and ``federation_user_account_id`` as in Create.\n\nThe request object is returned without starting the RPC."
+        kwargs["metadata"] = _ensure_reset_mask_in_metadata(request, kwargs.get("metadata"))
+        return super().request(
+            "Update",
+            request,
+            _REGISTRY.message_class("nebius.common.v1.Operation"),
+            result_wrapper=lambda _method, _channel, value: _Operation(
+                _Route(
+                    service="nebius.iam.v1.FederationUserService",
+                    method="Update",
+                    api_service_name="cpl.iam",
+                    registry=_REGISTRY,
+                ),
+                _channel,
+                value,
+            ),
+            **kwargs,
+        )
+
+
+_register_client("nebius.iam.v1.FederationUserService", FederationUserServiceClient)
+
+from .....aio.client import Client as _Client, ClientWithOperations as _ClientWithOperations
+from .....aio.constant_channel import Constant as _Constant
+from .....aio.operation import Operation as _Operation
+from .....aio.request import Request as _Request
+from .....aio.request_kwargs import RequestKwargs as _RequestKwargs, StreamRequestKwargs as _StreamRequestKwargs
+from .....aio.route import Route as _Route
+from .....aio.stream import StreamRequest as _StreamRequest
+from .....base.fieldmask_protobuf import ensure_reset_mask_in_metadata as _ensure_reset_mask_in_metadata
+
+from typing_extensions import Unpack as _Unpack
+
+
 class GroupMembershipServiceClient(_ClientWithOperations):
     "This class provides client methods for the ``nebius.iam.v1.GroupMembershipService`` service."
 
@@ -5020,6 +5195,7 @@ __all__ = [
     "CreateFederatedCredentialsRequest",
     "CreateFederationCertificateRequest",
     "CreateFederationRequest",
+    "CreateFederationUserRequest",
     "CreateGroupMembershipRequest",
     "CreateGroupRequest",
     "CreateInvitationRequest",
@@ -5055,6 +5231,8 @@ __all__ = [
     "FederationServiceClient",
     "FederationSpec",
     "FederationStatus",
+    "FederationUserAttributes",
+    "FederationUserServiceClient",
     "FindStaticKeyRequest",
     "FindStaticKeyResponse",
     "GetAccessKeyByAwsIdRequest",
@@ -5170,6 +5348,7 @@ __all__ = [
     "UpdateFederatedCredentialsRequest",
     "UpdateFederationCertificateRequest",
     "UpdateFederationRequest",
+    "UpdateFederationUserRequest",
     "UpdateGroupRequest",
     "UpdateInvitationRequest",
     "UpdateProjectRequest",

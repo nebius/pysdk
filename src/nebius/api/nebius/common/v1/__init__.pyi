@@ -1451,6 +1451,8 @@ class Warning__Code(_Enum):
     """ListAggregated returned incomplete results because one or more regions could not be queried."""
     CODE_IGNORED_FILTER_VALUE_REQUEST = ...
     """The service ignored a filter value in the request."""
+    CODE_OUTDATED_TOOL_VERSION = ...
+    """The client tool version is outdated. The client can continue to use it."""
 
 class Warning(_Message):
     Target: _TypeAlias = Warning__Target
