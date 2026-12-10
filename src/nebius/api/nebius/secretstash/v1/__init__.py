@@ -53,7 +53,7 @@ _register_file(
 )
 _register_file(
     "nebius/common/v1/metadata.proto",
-    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xa4\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"X\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04nameBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
+    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xc3\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\x07R\x06region\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"p\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06regionBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
 )
 _register_file(
     "nebius/secretstash/v1/secret_version.proto",
@@ -81,7 +81,7 @@ _register_file(
 )
 _register_file(
     "nebius/secretstash/v1/secret_service.proto",
-    b'\n*nebius/secretstash/v1/secret_service.proto\x12\x15nebius.secretstash.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a"nebius/secretstash/v1/secret.proto"\x9a\x01\n\x13CreateSecretRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x125\n\x04spec\x18\x02 \x01(\x0b2!.nebius.secretstash.v1.SecretSpecR\x04spec"\x9a\x01\n\x13UpdateSecretRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x125\n\x04spec\x18\x02 \x01(\x0b2!.nebius.secretstash.v1.SecretSpecR\x04spec"s\n\x10GetSecretRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xbaH\x03\xc8\x01\x01\xe2J\x07\n\x05mbsecR\x02id\x12=\n\x1bshow_scheduled_for_deletion\x18\x02 \x01(\x08R\x18showScheduledForDeletion"e\n\x16GetSecretByNameRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name"\xcf\x01\n\x12ListSecretsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12*\n\tpage_size\x18\x02 \x01(\x03B\r\xbaH\n\xd8\x01\x01"\x05\x18\xe8\x07(\x00R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12=\n\x1bshow_scheduled_for_deletion\x18\x04 \x01(\x08R\x18showScheduledForDeletion"r\n\x13ListSecretsResponse\x123\n\x05items\x18\x01 \x03(\x0b2\x1d.nebius.secretstash.v1.SecretR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"7\n\x13DeleteSecretRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xbaH\x03\xc8\x01\x01\xe2J\x07\n\x05mbsecR\x02id"M\n\x15UndeleteSecretRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xbaH\x03\xc8\x01\x01\xe2J\x07\n\x05mbsecR\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name2\xfc\x04\n\rSecretService\x12Q\n\x06Create\x12*.nebius.secretstash.v1.CreateSecretRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n\x06Update\x12*.nebius.secretstash.v1.UpdateSecretRequest\x1a\x1b.nebius.common.v1.Operation\x12M\n\x03Get\x12\'.nebius.secretstash.v1.GetSecretRequest\x1a\x1d.nebius.secretstash.v1.Secret\x12Y\n\tGetByName\x12-.nebius.secretstash.v1.GetSecretByNameRequest\x1a\x1d.nebius.secretstash.v1.Secret\x12]\n\x04List\x12).nebius.secretstash.v1.ListSecretsRequest\x1a*.nebius.secretstash.v1.ListSecretsResponse\x12Q\n\x06Delete\x12*.nebius.secretstash.v1.DeleteSecretRequest\x1a\x1b.nebius.common.v1.Operation\x12U\n\x08Undelete\x12,.nebius.secretstash.v1.UndeleteSecretRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x12\xbaJ\x0fcpl.secretstashBi\n\x1cai.nebius.pub.secretstash.v1B\x12SecretServiceProtoP\x01Z3github.com/nebius/gosdk/proto/nebius/secretstash/v1b\x06proto3',
+    b'\n*nebius/secretstash/v1/secret_service.proto\x12\x15nebius.secretstash.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a"nebius/secretstash/v1/secret.proto"\x9a\x01\n\x13CreateSecretRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x125\n\x04spec\x18\x02 \x01(\x0b2!.nebius.secretstash.v1.SecretSpecR\x04spec"\x9a\x01\n\x13UpdateSecretRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x125\n\x04spec\x18\x02 \x01(\x0b2!.nebius.secretstash.v1.SecretSpecR\x04spec"s\n\x10GetSecretRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xbaH\x03\xc8\x01\x01\xe2J\x07\n\x05mbsecR\x02id\x12=\n\x1bshow_scheduled_for_deletion\x18\x02 \x01(\x08R\x18showScheduledForDeletion"}\n\x16GetSecretByNameRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\x12\x16\n\x06region\x18\x04 \x01(\tR\x06region"\xe7\x01\n\x12ListSecretsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12*\n\tpage_size\x18\x02 \x01(\x03B\r\xbaH\n\xd8\x01\x01"\x05\x18\xe8\x07(\x00R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12=\n\x1bshow_scheduled_for_deletion\x18\x04 \x01(\x08R\x18showScheduledForDeletion\x12\x16\n\x06region\x18\x05 \x01(\tR\x06region"\xca\x01\n\x1cListAggregatedSecretsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12=\n\x1bshow_scheduled_for_deletion\x18\x04 \x01(\x08R\x18showScheduledForDeletion"r\n\x13ListSecretsResponse\x123\n\x05items\x18\x01 \x03(\x0b2\x1d.nebius.secretstash.v1.SecretR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"7\n\x13DeleteSecretRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xbaH\x03\xc8\x01\x01\xe2J\x07\n\x05mbsecR\x02id"M\n\x15UndeleteSecretRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xbaH\x03\xc8\x01\x01\xe2J\x07\n\x05mbsecR\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name2\xef\x05\n\rSecretService\x12Q\n\x06Create\x12*.nebius.secretstash.v1.CreateSecretRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n\x06Update\x12*.nebius.secretstash.v1.UpdateSecretRequest\x1a\x1b.nebius.common.v1.Operation\x12M\n\x03Get\x12\'.nebius.secretstash.v1.GetSecretRequest\x1a\x1d.nebius.secretstash.v1.Secret\x12Y\n\tGetByName\x12-.nebius.secretstash.v1.GetSecretByNameRequest\x1a\x1d.nebius.secretstash.v1.Secret\x12]\n\x04List\x12).nebius.secretstash.v1.ListSecretsRequest\x1a*.nebius.secretstash.v1.ListSecretsResponse\x12q\n\x0eListAggregated\x123.nebius.secretstash.v1.ListAggregatedSecretsRequest\x1a*.nebius.secretstash.v1.ListSecretsResponse\x12Q\n\x06Delete\x12*.nebius.secretstash.v1.DeleteSecretRequest\x1a\x1b.nebius.common.v1.Operation\x12U\n\x08Undelete\x12,.nebius.secretstash.v1.UndeleteSecretRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x12\xbaJ\x0fcpl.secretstashBi\n\x1cai.nebius.pub.secretstash.v1B\x12SecretServiceProtoP\x01Z3github.com/nebius/gosdk/proto/nebius/secretstash/v1b\x06proto3',
 )
 _register_file(
     "nebius/secretstash/v1/secret_version_service.proto",
@@ -288,9 +288,12 @@ GetSecretRequest.__module__ = __name__
 GetSecretByNameRequest = _message_class(
     "nebius.secretstash.v1.GetSecretByNameRequest",
     "GetSecretByNameRequest",
-    {"name": "name", "parent_id": "parent_id"},
+    {"name": "name", "parent_id": "parent_id", "region": "region"},
     {},
-    {"parent_id": "ParentId and name of the secret to return."},
+    {
+        "parent_id": "ParentId and name of the secret to return.",
+        "region": "Region in which to search for the secret, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used.",
+    },
     {},
     message_deprecation_details="",
     field_deprecation_details={},
@@ -301,6 +304,31 @@ GetSecretByNameRequest.__module__ = __name__
 ListSecretsRequest = _message_class(
     "nebius.secretstash.v1.ListSecretsRequest",
     "ListSecretsRequest",
+    {
+        "page_size": "page_size",
+        "page_token": "page_token",
+        "parent_id": "parent_id",
+        "region": "region",
+        "show_scheduled_for_deletion": "show_scheduled_for_deletion",
+    },
+    {},
+    {
+        "page_size": "The maximum number of results per page to return. If the number of available\nresults is larger than [page\\_size], the service returns a [ListSecretsResponse.next\\_page\\_token]\nthat can be used to get the next page of results in subsequent list requests.\nDefault value: 100.",
+        "page_token": "Page token. To get the next page of results, set [page\\_token] to the\n[ListSecretsResponse.next\\_page\\_token] returned by a previous list request.",
+        "parent_id": "ParentId of the secret to return.",
+        "region": "Region in which to list secrets, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used.",
+        "show_scheduled_for_deletion": "By default, List operation doesn't include resources that are scheduled for deletion.\nIf show\\_scheduled\\_for\\_deletion = true, the listing includes resources that are scheduled for deletion.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListSecretsRequest.__module__ = __name__
+
+ListAggregatedSecretsRequest = _message_class(
+    "nebius.secretstash.v1.ListAggregatedSecretsRequest",
+    "ListAggregatedSecretsRequest",
     {
         "page_size": "page_size",
         "page_token": "page_token",
@@ -319,7 +347,7 @@ ListSecretsRequest = _message_class(
     field_deprecation_details={},
     enum_value_deprecations={},
 )
-ListSecretsRequest.__module__ = __name__
+ListAggregatedSecretsRequest.__module__ = __name__
 
 ListSecretsResponse = _message_class(
     "nebius.secretstash.v1.ListSecretsResponse",
@@ -676,6 +704,14 @@ class SecretServiceClient(_ClientWithOperations):
             "List", request, _REGISTRY.message_class("nebius.secretstash.v1.ListSecretsResponse"), **kwargs
         )
 
+    def list_aggregated(
+        self, request: ListAggregatedSecretsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedSecretsRequest, ListSecretsResponse]:
+        "Lists secrets within the specified parent across available regions.\nExcludes secret payloads.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated", request, _REGISTRY.message_class("nebius.secretstash.v1.ListSecretsResponse"), **kwargs
+        )
+
     def delete(
         self, request: DeleteSecretRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[DeleteSecretRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
@@ -862,6 +898,7 @@ __all__ = [
     "GetSecretByNameRequest",
     "GetSecretRequest",
     "GetSecretVersionRequest",
+    "ListAggregatedSecretsRequest",
     "ListSecretVersionsRequest",
     "ListSecretVersionsResponse",
     "ListSecretsRequest",

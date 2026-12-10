@@ -720,12 +720,21 @@ class GetBucketByNameRequest(_Message):
     def name(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``name`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to search for the bucket, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
         *,
         parent_id: _builtins.str | None | _UnsetType = ...,
         name: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -896,6 +905,60 @@ class ListBucketsRequest(_Message):
     def filter(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``filter`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        filter: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedBucketsRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str:
+        """Represents the container ID."""
+        ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int:
+        """Specifies the maximum number of items to return in the response."""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str:
+        """Token for pagination, allowing the retrieval of the next set of results."""
+        ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
+    def filter(self) -> _builtins.str:
+        """Filters the buckets by the specified criteria."""
+        ...
+    @filter.setter
+    def filter(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``filter`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -991,6 +1054,60 @@ class ListBucketsWithFilterRequest(_Message):
     @property
     def filters(self) -> ListBucketsWithFilterRequest__Filters:
         """Additional filters for buckets."""
+        ...
+    @filters.setter
+    def filters(self, value: ListBucketsWithFilterRequest__Filters | None) -> None:
+        """Set or clear the generated ``filters`` field."""
+        ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        filters: ListBucketsWithFilterRequest__Filters | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListBucketsWithFilterAggregatedRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str:
+        """Represents the container ID."""
+        ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int:
+        """Specifies the maximum number of items to return in the response."""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str:
+        """Token for pagination, allowing the retrieval of the next set of results."""
+        ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
+    def filters(self) -> ListBucketsWithFilterRequest__Filters:
+        """Filters the buckets by type and filesystem."""
         ...
     @filters.setter
     def filters(self, value: ListBucketsWithFilterRequest__Filters | None) -> None:
@@ -2976,6 +3093,51 @@ class ListTransfersRequest(_Message):
     def page_token(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``page_token`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedTransfersRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str:
+        """Represents the container ID."""
+        ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int:
+        """Specifies the maximum number of items to return in the response. Default: 10."""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str:
+        """Token for pagination, allowing the retrieval of the next set of results."""
+        ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -3189,10 +3351,20 @@ class BucketServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation
     ) -> _Request[ListBucketsRequest, ListBucketsResponse]:
         """The request object is returned without starting the RPC."""
         ...
+    def list_aggregated(
+        self, request: ListAggregatedBucketsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedBucketsRequest, ListBucketsResponse]:
+        """Lists buckets within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."""
+        ...
     def list_with_filter(
         self, request: ListBucketsWithFilterRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListBucketsWithFilterRequest, ListBucketsWithFilterResponse]:
         """ListWithFilter lists only buckets with specified filters (e.g. bucket\\_type and filesystem\\_id).\n\nThe request object is returned without starting the RPC."""
+        ...
+    def list_with_filter_aggregated(
+        self, request: ListBucketsWithFilterAggregatedRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListBucketsWithFilterAggregatedRequest, ListBucketsWithFilterResponse]:
+        """Lists buckets within the specified parent across available regions.\nApplies the specified filters.\n\nThe request object is returned without starting the RPC."""
         ...
     def create(
         self, request: CreateBucketRequest, **kwargs: _Unpack[_RequestKwargs]
@@ -3270,6 +3442,11 @@ class TransferServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operati
     ) -> _Request[ListTransfersRequest, ListTransfersResponse]:
         """The request object is returned without starting the RPC."""
         ...
+    def list_aggregated(
+        self, request: ListAggregatedTransfersRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedTransfersRequest, ListTransfersResponse]:
+        """Lists transfers within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."""
+        ...
     def create(
         self, request: CreateTransferRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[CreateTransferRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
@@ -3338,8 +3515,11 @@ __all__ = [
     "LifecycleNoncurrentVersionTransition",
     "LifecycleRule",
     "LifecycleTransition",
+    "ListAggregatedBucketsRequest",
+    "ListAggregatedTransfersRequest",
     "ListBucketsRequest",
     "ListBucketsResponse",
+    "ListBucketsWithFilterAggregatedRequest",
     "ListBucketsWithFilterRequest",
     "ListBucketsWithFilterResponse",
     "ListInventoriesRequest",

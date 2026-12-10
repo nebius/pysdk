@@ -69,11 +69,11 @@ _register_file(
 )
 _register_file(
     "nebius/logging/v1/log_export_service.proto",
-    b'\n*nebius/logging/v1/log_export_service.proto\x12\x11nebius.logging.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x18nebius/annotations.proto\x1a nebius/common/v1/operation.proto\x1a"nebius/logging/v1/log_export.proto"y\n\x11ExportLogsRequest\x12?\n\x06params\x18\x01 \x01(\x0b2\x1f.nebius.logging.v1.ExportParamsB\x06\xbaH\x03\xc8\x01\x01R\x06params\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId"a\n\x17CancelExportLogsRequest\x12F\n\x13export_operation_id\x18\x01 \x01(\tB\x16\xbaH\x03\xc8\x01\x01\xe2J\r\n\x0boplogexportR\x11exportOperationId"\xac\x01\n\x12ListExportsRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1d\n\npage_token\x18\x02 \x01(\tR\tpageToken\x12\x1b\n\tpage_size\x18\x03 \x01(\x03R\x08pageSize\x125\n\x08order_by\x18\x04 \x01(\x0e2\x1a.nebius.logging.v1.OrderByR\x07orderBy"x\n\x13ListExportsResponse\x129\n\x07exports\x18\x01 \x03(\x0b2\x1f.nebius.logging.v1.ExportStatusR\x07exports\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"^\n\x14GetExportInfoRequest\x12F\n\x13export_operation_id\x18\x01 \x01(\tB\x16\xbaH\x03\xc8\x01\x01\xe2J\r\n\x0boplogexportR\x11exportOperationId2\x82\x03\n\x10LogExportService\x12O\n\nExportLogs\x12$.nebius.logging.v1.ExportLogsRequest\x1a\x1b.nebius.common.v1.Operation\x12Y\n\rGetExportInfo\x12\'.nebius.logging.v1.GetExportInfoRequest\x1a\x1f.nebius.logging.v1.ExportStatus\x12\\\n\x0bListExports\x12%.nebius.logging.v1.ListExportsRequest\x1a&.nebius.logging.v1.ListExportsResponse\x12V\n\x10CancelExportLogs\x12*.nebius.logging.v1.CancelExportLogsRequest\x1a\x16.google.protobuf.Empty\x1a\x0c\xbaJ\tcpl.teploBd\n\x18ai.nebius.pub.logging.v1B\x15LogExportServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/logging/v1b\x06proto3',
+    b'\n*nebius/logging/v1/log_export_service.proto\x12\x11nebius.logging.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x18nebius/annotations.proto\x1a nebius/common/v1/operation.proto\x1a"nebius/logging/v1/log_export.proto"\x91\x01\n\x11ExportLogsRequest\x12?\n\x06params\x18\x01 \x01(\x0b2\x1f.nebius.logging.v1.ExportParamsB\x06\xbaH\x03\xc8\x01\x01R\x06params\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x16\n\x06region\x18\x03 \x01(\tR\x06region"a\n\x17CancelExportLogsRequest\x12F\n\x13export_operation_id\x18\x01 \x01(\tB\x16\xbaH\x03\xc8\x01\x01\xe2J\r\n\x0boplogexportR\x11exportOperationId"\xc4\x01\n\x12ListExportsRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1d\n\npage_token\x18\x02 \x01(\tR\tpageToken\x12\x1b\n\tpage_size\x18\x03 \x01(\x03R\x08pageSize\x125\n\x08order_by\x18\x04 \x01(\x0e2\x1a.nebius.logging.v1.OrderByR\x07orderBy\x12\x16\n\x06region\x18\x05 \x01(\tR\x06region"\x7f\n\x1cListExportsAggregatedRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1d\n\npage_token\x18\x02 \x01(\tR\tpageToken\x12\x1b\n\tpage_size\x18\x03 \x01(\x03R\x08pageSize"x\n\x13ListExportsResponse\x129\n\x07exports\x18\x01 \x03(\x0b2\x1f.nebius.logging.v1.ExportStatusR\x07exports\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"^\n\x14GetExportInfoRequest\x12F\n\x13export_operation_id\x18\x01 \x01(\tB\x16\xbaH\x03\xc8\x01\x01\xe2J\r\n\x0boplogexportR\x11exportOperationId2\xf4\x03\n\x10LogExportService\x12O\n\nExportLogs\x12$.nebius.logging.v1.ExportLogsRequest\x1a\x1b.nebius.common.v1.Operation\x12Y\n\rGetExportInfo\x12\'.nebius.logging.v1.GetExportInfoRequest\x1a\x1f.nebius.logging.v1.ExportStatus\x12\\\n\x0bListExports\x12%.nebius.logging.v1.ListExportsRequest\x1a&.nebius.logging.v1.ListExportsResponse\x12p\n\x15ListExportsAggregated\x12/.nebius.logging.v1.ListExportsAggregatedRequest\x1a&.nebius.logging.v1.ListExportsResponse\x12V\n\x10CancelExportLogs\x12*.nebius.logging.v1.CancelExportLogsRequest\x1a\x16.google.protobuf.Empty\x1a\x0c\xbaJ\tcpl.teploBd\n\x18ai.nebius.pub.logging.v1B\x15LogExportServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/logging/v1b\x06proto3',
 )
 _register_file(
     "nebius/common/v1/metadata.proto",
-    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xa4\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"X\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04nameBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
+    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xc3\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\x07R\x06region\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"p\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06regionBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
 )
 _register_file(
     "nebius/logging/v1/stream.proto",
@@ -206,11 +206,12 @@ ExportParams.__module__ = __name__
 ExportLogsRequest = _message_class(
     "nebius.logging.v1.ExportLogsRequest",
     "ExportLogsRequest",
-    {"params": "params", "parent_id": "parent_id"},
+    {"params": "params", "parent_id": "parent_id", "region": "region"},
     {},
     {
         "params": "What to export and where to write it.",
         "parent_id": "Project ID whose logs are exported. Also used as the default owner of the destination bucket when the bucket is\nresolved by name and ``--bucket-parent-id`` is not set.",
+        "region": "Region whose logs are exported, for example ``eu-north1``. The default is the region of the project.",
     },
     {},
     message_deprecation_details="",
@@ -235,10 +236,34 @@ CancelExportLogsRequest.__module__ = __name__
 ListExportsRequest = _message_class(
     "nebius.logging.v1.ListExportsRequest",
     "ListExportsRequest",
-    {"order_by": "order_by", "page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {
+        "order_by": "order_by",
+        "page_size": "page_size",
+        "page_token": "page_token",
+        "parent_id": "parent_id",
+        "region": "region",
+    },
     {},
     {
         "order_by": "Sort order for the returned export operations by creation time (ascending or descending).",
+        "page_size": "Maximum number of export operations to return in a single response page.",
+        "page_token": "Listing continuation token. Pass an empty string to start listing from the first page.",
+        "parent_id": "Project ID whose export operations are listed.",
+        "region": "The region in which to list log exports.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListExportsRequest.__module__ = __name__
+
+ListExportsAggregatedRequest = _message_class(
+    "nebius.logging.v1.ListExportsAggregatedRequest",
+    "ListExportsAggregatedRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {},
+    {
         "page_size": "Maximum number of export operations to return in a single response page.",
         "page_token": "Listing continuation token. Pass an empty string to start listing from the first page.",
         "parent_id": "Project ID whose export operations are listed.",
@@ -248,7 +273,7 @@ ListExportsRequest = _message_class(
     field_deprecation_details={},
     enum_value_deprecations={},
 )
-ListExportsRequest.__module__ = __name__
+ListExportsAggregatedRequest.__module__ = __name__
 
 ListExportsResponse = _message_class(
     "nebius.logging.v1.ListExportsResponse",
@@ -595,6 +620,14 @@ class LogExportServiceClient(_ClientWithOperations):
             "ListExports", request, _REGISTRY.message_class("nebius.logging.v1.ListExportsResponse"), **kwargs
         )
 
+    def list_exports_aggregated(
+        self, request: ListExportsAggregatedRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListExportsAggregatedRequest, ListExportsResponse]:
+        "Lists export operations within the specified parent across available regions.\nThe newest operations come first.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListExportsAggregated", request, _REGISTRY.message_class("nebius.logging.v1.ListExportsResponse"), **kwargs
+        )
+
     def cancel_export_logs(
         self, request: CancelExportLogsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[CancelExportLogsRequest, _REGISTRY.message_class("google.protobuf.Empty")]:
@@ -750,6 +783,7 @@ __all__ = [
     "ExportStatus",
     "GetExportInfoRequest",
     "GetStreamRequest",
+    "ListExportsAggregatedRequest",
     "ListExportsRequest",
     "ListExportsResponse",
     "ListStreamsRequest",

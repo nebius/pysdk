@@ -462,6 +462,14 @@ class ListDisksRequest(_Message):
     def filter(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``filter`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -470,6 +478,37 @@ class ListDisksRequest(_Message):
         page_size: _builtins.int | None | _UnsetType = ...,
         page_token: _builtins.str | None | _UnsetType = ...,
         filter: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedDisksRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str: ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int: ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str: ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -717,6 +756,47 @@ class GetDiskSnapshotRequest(_Message):
         ...
 
 class ListDiskSnapshotsRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str:
+        """Identifier of the parent resource"""
+        ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int: ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str: ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedDiskSnapshotsRequest(_Message):
     @property
     def parent_id(self) -> _builtins.str:
         """Identifier of the parent resource"""
@@ -1134,6 +1214,14 @@ class ListFilesystemsRequest(_Message):
     def filter(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``filter`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -1142,6 +1230,37 @@ class ListFilesystemsRequest(_Message):
         page_size: _builtins.int | None | _UnsetType = ...,
         page_token: _builtins.str | None | _UnsetType = ...,
         filter: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedFilesystemsRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str: ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int: ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str: ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -1399,6 +1518,14 @@ class ListGpuClustersRequest(_Message):
     def filter(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``filter`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -1407,6 +1534,37 @@ class ListGpuClustersRequest(_Message):
         page_size: _builtins.int | None | _UnsetType = ...,
         page_token: _builtins.str | None | _UnsetType = ...,
         filter: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedGpuClustersRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str: ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int: ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str: ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -1873,6 +2031,14 @@ class ListImagesRequest(_Message):
     def filter(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``filter`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -1881,6 +2047,37 @@ class ListImagesRequest(_Message):
         page_size: _builtins.int | None | _UnsetType = ...,
         page_token: _builtins.str | None | _UnsetType = ...,
         filter: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedImagesRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str: ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int: ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str: ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -2787,6 +2984,45 @@ class ListInstancesRequest(_Message):
     def page_token(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``page_token`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedInstancesRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str: ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int: ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str: ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -3157,6 +3393,47 @@ class GetMaintenanceEventByInstanceRequest(_Message):
         ...
 
 class ListMaintenanceEventsRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str:
+        """Parent ID of maintenance events."""
+        ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int: ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str: ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListActiveAggregatedMaintenanceEventsRequest(_Message):
     @property
     def parent_id(self) -> _builtins.str:
         """Parent ID of maintenance events."""
@@ -3824,6 +4101,47 @@ class ListNVLInstanceGroupsRequest(_Message):
     def page_token(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``page_token`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedNVLInstanceGroupsRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str:
+        """Identifier of the parent project for the NVL InstanceGroup."""
+        ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int: ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str: ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -4085,6 +4403,47 @@ class ListPlatformsRequest(_Message):
     def parent_id(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``parent_id`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedPlatformsRequest(_Message):
+    @property
+    def page_size(self) -> _builtins.int: ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str: ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
+    def parent_id(self) -> _builtins.str:
+        """ID of the parent project for the platform request."""
+        ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -4136,6 +4495,11 @@ class DiskServiceClient(
     ) -> _Request[ListDisksRequest, ListDisksResponse]:
         """Lists all disks within the specified parent.\n\nThe request object is returned without starting the RPC."""
         ...
+    def list_aggregated(
+        self, request: ListAggregatedDisksRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedDisksRequest, ListDisksResponse]:
+        """Lists disks within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."""
+        ...
     def create(
         self, request: CreateDiskRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[CreateDiskRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
@@ -4175,6 +4539,11 @@ class DiskSnapshotServiceClient(
         self, request: ListDiskSnapshotsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListDiskSnapshotsRequest, ListDiskSnapshotsResponse]:
         """Lists all snapshots within the specified parent.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def list_aggregated(
+        self, request: ListAggregatedDiskSnapshotsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedDiskSnapshotsRequest, ListDiskSnapshotsResponse]:
+        """Lists disk snapshots within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."""
         ...
     def list_by_disk(
         self, request: ListDiskSnapshotsByDiskRequest, **kwargs: _Unpack[_RequestKwargs]
@@ -4216,6 +4585,11 @@ class FilesystemServiceClient(
     ) -> _Request[ListFilesystemsRequest, ListFilesystemsResponse]:
         """Lists all filesystems within the specified parent.\n\nThe request object is returned without starting the RPC."""
         ...
+    def list_aggregated(
+        self, request: ListAggregatedFilesystemsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedFilesystemsRequest, ListFilesystemsResponse]:
+        """Lists filesystems within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."""
+        ...
     def create(
         self, request: CreateFilesystemRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[CreateFilesystemRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
@@ -4255,6 +4629,11 @@ class GpuClusterServiceClient(
         self, request: ListGpuClustersRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListGpuClustersRequest, ListGpuClustersResponse]:
         """Lists GPU clusters within the specified parent.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def list_aggregated(
+        self, request: ListAggregatedGpuClustersRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedGpuClustersRequest, ListGpuClustersResponse]:
+        """Lists GPU clusters within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."""
         ...
     def create(
         self, request: CreateGpuClusterRequest, **kwargs: _Unpack[_RequestKwargs]
@@ -4298,6 +4677,11 @@ class ImageServiceClient(
         self, request: ListImagesRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListImagesRequest, ListImagesResponse]:
         """Lists all images within the specified parent.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def list_aggregated(
+        self, request: ListAggregatedImagesRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedImagesRequest, ListImagesResponse]:
+        """Lists images within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."""
         ...
     def create(
         self, request: CreateImageRequest, **kwargs: _Unpack[_RequestKwargs]
@@ -4349,6 +4733,11 @@ class InstanceServiceClient(
     ) -> _Request[ListInstancesRequest, ListInstancesResponse]:
         """Lists all VM instances within the specified parent.\n\nThe request object is returned without starting the RPC."""
         ...
+    def list_aggregated(
+        self, request: ListAggregatedInstancesRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedInstancesRequest, ListInstancesResponse]:
+        """Lists all VM instances within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."""
+        ...
     def list_instances_by_nvl_instance_group(
         self, request: ListInstancesByNVLInstanceGroupRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListInstancesByNVLInstanceGroupRequest, ListInstancesResponse]:
@@ -4397,6 +4786,11 @@ class MaintenanceServiceClient(_Client):
     ) -> _Request[ListMaintenanceEventsRequest, ListMaintenanceEventsResponse]:
         """Lists all unfinished maintenance events within the specified parent.\n\nThe request object is returned without starting the RPC."""
         ...
+    def list_active_aggregated(
+        self, request: ListActiveAggregatedMaintenanceEventsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListActiveAggregatedMaintenanceEventsRequest, ListMaintenanceEventsResponse]:
+        """Lists unfinished maintenance events within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."""
+        ...
 
 class NodeServiceClient(_Client):
     """This class provides client methods for the ``nebius.compute.v1.NodeService`` service."""
@@ -4430,6 +4824,11 @@ class NVLInstanceGroupServiceClient(
     ) -> _Request[ListNVLInstanceGroupsRequest, ListNVLInstanceGroupsResponse]:
         """Lists all NVL InstanceGroups within the specified parent.\n\nThe request object is returned without starting the RPC."""
         ...
+    def list_aggregated(
+        self, request: ListAggregatedNVLInstanceGroupsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedNVLInstanceGroupsRequest, ListNVLInstanceGroupsResponse]:
+        """Lists all NVL InstanceGroups within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."""
+        ...
     def update(
         self, request: UpdateNVLInstanceGroupRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[UpdateNVLInstanceGroupRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
@@ -4452,6 +4851,11 @@ class PlatformServiceClient(_Client):
         self, request: ListPlatformsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListPlatformsRequest, ListPlatformsResponse]:
         """Lists all compute platforms within the specified parent.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def list_aggregated(
+        self, request: ListAggregatedPlatformsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedPlatformsRequest, ListPlatformsResponse]:
+        """Lists compute platforms within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."""
         ...
 
 __all__ = [
@@ -4520,6 +4924,15 @@ __all__ = [
     "InstanceSpec",
     "InstanceStatus",
     "InstanceStatusInfinibandTopologyPath",
+    "ListActiveAggregatedMaintenanceEventsRequest",
+    "ListAggregatedDiskSnapshotsRequest",
+    "ListAggregatedDisksRequest",
+    "ListAggregatedFilesystemsRequest",
+    "ListAggregatedGpuClustersRequest",
+    "ListAggregatedImagesRequest",
+    "ListAggregatedInstancesRequest",
+    "ListAggregatedNVLInstanceGroupsRequest",
+    "ListAggregatedPlatformsRequest",
     "ListDiskSnapshotsByDiskRequest",
     "ListDiskSnapshotsByDiskResponse",
     "ListDiskSnapshotsRequest",

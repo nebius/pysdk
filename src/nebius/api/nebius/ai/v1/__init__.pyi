@@ -958,6 +958,61 @@ class ListDevlabsRequest(_Message):
         """Set or clear the generated ``page_token`` field."""
         ...
     @property
+    def region(self) -> _builtins.str:
+        """Region in which to list Devlabs, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the project's region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    @property
+    def filter(self) -> _builtins.str:
+        """Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = \"training\".\nThe name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.\nResults can contain multiple resources with the same name.\nKeep the filter unchanged across pages."""
+        ...
+    @filter.setter
+    def filter(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``filter`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+        filter: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedDevlabsRequest(_Message):
+    """A request to list Devlabs across a project's available regions."""
+    @property
+    def parent_id(self) -> _builtins.str:
+        """The ID of the project that contains the Devlabs."""
+        ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int:
+        """The maximum number of Devlabs to return."""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str:
+        """The next\\_page\\_token from the previous response. Use an empty string for the first page."""
+        ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
     def filter(self) -> _builtins.str:
         """Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = \"training\".\nThe name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.\nResults can contain multiple resources with the same name.\nKeep the filter unchanged across pages."""
         ...
@@ -2010,17 +2065,74 @@ class GetEndpointByNameRequest(_Message):
     def name(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``name`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to search for the resource, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the project's region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
         *,
         parent_id: _builtins.str | None | _UnsetType = ...,
         name: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
 
 class ListEndpointsRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str: ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int: ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str: ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list endpoints, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the project's region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    @property
+    def filter(self) -> _builtins.str:
+        """Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = \"training\".\nThe name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.\nResults can contain multiple resources with the same name.\nKeep the filter unchanged across pages."""
+        ...
+    @filter.setter
+    def filter(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``filter`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+        filter: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedEndpointsRequest(_Message):
     @property
     def parent_id(self) -> _builtins.str: ...
     @parent_id.setter
@@ -3246,17 +3358,74 @@ class GetJobByNameRequest(_Message):
     def name(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``name`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to search for the resource, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the project's region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
         *,
         parent_id: _builtins.str | None | _UnsetType = ...,
         name: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
 
 class ListJobsRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str: ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int: ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str: ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list jobs, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the project's region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    @property
+    def filter(self) -> _builtins.str:
+        """Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = \"training\".\nThe name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.\nResults can contain multiple resources with the same name.\nKeep the filter unchanged across pages."""
+        ...
+    @filter.setter
+    def filter(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``filter`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+        filter: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedJobsRequest(_Message):
     @property
     def parent_id(self) -> _builtins.str: ...
     @parent_id.setter
@@ -3505,6 +3674,11 @@ class DevlabServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation
     ) -> _Request[ListDevlabsRequest, ListDevlabsResponse]:
         """Lists Devlabs.\n\nThe request object is returned without starting the RPC."""
         ...
+    def list_aggregated(
+        self, request: ListAggregatedDevlabsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedDevlabsRequest, ListDevlabsResponse]:
+        """Lists Devlabs across the project's available regions.\n\nThe request object is returned without starting the RPC."""
+        ...
     def create(
         self, request: CreateDevlabRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[CreateDevlabRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
@@ -3542,6 +3716,11 @@ class EndpointServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operati
         self, request: ListEndpointsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListEndpointsRequest, ListEndpointsResponse]:
         """Lists endpoints.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def list_aggregated(
+        self, request: ListAggregatedEndpointsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedEndpointsRequest, ListEndpointsResponse]:
+        """Lists endpoints across the project's available regions.\n\nThe request object is returned without starting the RPC."""
         ...
     def create(
         self, request: CreateEndpointRequest, **kwargs: _Unpack[_RequestKwargs]
@@ -3591,6 +3770,11 @@ class JobServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation, _
         self, request: ListJobsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListJobsRequest, ListJobsResponse]:
         """Lists jobs.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def list_aggregated(
+        self, request: ListAggregatedJobsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedJobsRequest, ListJobsResponse]:
+        """Lists jobs across the project's available regions.\n\nThe request object is returned without starting the RPC."""
         ...
     def create(
         self, request: CreateJobRequest, **kwargs: _Unpack[_RequestKwargs]
@@ -3647,6 +3831,9 @@ __all__ = [
     "JobSpec",
     "JobStateDetails",
     "JobStatus",
+    "ListAggregatedDevlabsRequest",
+    "ListAggregatedEndpointsRequest",
+    "ListAggregatedJobsRequest",
     "ListDevlabsRequest",
     "ListDevlabsResponse",
     "ListEndpointsRequest",

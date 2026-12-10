@@ -404,17 +404,80 @@ class GetAsymmetricKeyByNameRequest(_Message):
     def name(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``name`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to search for the asymmetric KMS key, such as ``eu-north1`` or\n\\ ``us-central1``."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
         *,
         parent_id: _builtins.str | None | _UnsetType = ...,
         name: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
 
 class ListAsymmetricKeysRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str:
+        """ID of the container to list asymmetric KMS keys in."""
+        ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int:
+        """The maximum number of results per page to return. If the number of available\nresults is larger than [page\\_size], the service returns a [ListAsymmetricKeysResponse.next\\_page\\_token]\nthat can be used to get the next page of results in subsequent list requests.\nDefault value: 100."""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str:
+        """Page token. To get the next page of results, set [page\\_token] to the\n[ListAsymmetricKeysResponse.next\\_page\\_token] returned by a previous list request."""
+        ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
+    def show_scheduled_for_deletion(self) -> _builtins.bool:
+        """By default, List operation doesn't include resources that are scheduled for deletion.\nIf show\\_scheduled\\_for\\_deletion = true, the listing includes resources that are scheduled for deletion."""
+        ...
+    @show_scheduled_for_deletion.setter
+    def show_scheduled_for_deletion(self, value: _builtins.bool | None) -> None:
+        """Set or clear the generated ``show_scheduled_for_deletion`` field."""
+        ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list asymmetric keys, such as ``eu-north1`` or ``us-central1``."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        show_scheduled_for_deletion: _builtins.bool | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedAsymmetricKeysRequest(_Message):
     @property
     def parent_id(self) -> _builtins.str:
         """ID of the container to list asymmetric KMS keys in."""
@@ -1215,17 +1278,78 @@ class GetSymmetricKeyByNameRequest(_Message):
     def name(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``name`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to search for the symmetric KMS key, such as ``eu-north1`` or\n\\ ``us-central1``."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
         *,
         parent_id: _builtins.str | None | _UnsetType = ...,
         name: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
 
 class ListSymmetricKeysRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str: ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int:
+        """The maximum number of results per page to return. If the number of available\nresults is larger than [page\\_size], the service returns a [ListSymmetricKeysResponse.next\\_page\\_token]\nthat can be used to get the next page of results in subsequent list requests.\nDefault value: 100."""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str:
+        """Page token. To get the next page of results, set [page\\_token] to the\n[ListSymmetricKeysResponse.next\\_page\\_token] returned by a previous list request."""
+        ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
+    def show_scheduled_for_deletion(self) -> _builtins.bool:
+        """By default, List operation doesn't include resources that are scheduled for deletion.\nIf show\\_scheduled\\_for\\_deletion = true, the listing includes resources that are scheduled for deletion."""
+        ...
+    @show_scheduled_for_deletion.setter
+    def show_scheduled_for_deletion(self, value: _builtins.bool | None) -> None:
+        """Set or clear the generated ``show_scheduled_for_deletion`` field."""
+        ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list symmetric keys, such as ``eu-north1`` or ``us-central1``."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        show_scheduled_for_deletion: _builtins.bool | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedSymmetricKeysRequest(_Message):
     @property
     def parent_id(self) -> _builtins.str: ...
     @parent_id.setter
@@ -1531,6 +1655,11 @@ class AsymmetricKeyServiceClient(_ClientWithOperations[_type_nebius_common_v1_Op
     ) -> _Request[ListAsymmetricKeysRequest, ListAsymmetricKeysResponse]:
         """Lists asymmetric KMS keys within the specified parent.\n\nThe request object is returned without starting the RPC."""
         ...
+    def list_aggregated(
+        self, request: ListAggregatedAsymmetricKeysRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedAsymmetricKeysRequest, ListAsymmetricKeysResponse]:
+        """Lists asymmetric KMS keys within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."""
+        ...
     def delete(
         self, request: DeleteAsymmetricKeyRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[DeleteAsymmetricKeyRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
@@ -1612,6 +1741,11 @@ class SymmetricKeyServiceClient(_ClientWithOperations[_type_nebius_common_v1_Ope
     ) -> _Request[ListSymmetricKeysRequest, ListSymmetricKeysResponse]:
         """Lists symmetric KMS keys within the specified parent.\n\nThe request object is returned without starting the RPC."""
         ...
+    def list_aggregated(
+        self, request: ListAggregatedSymmetricKeysRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedSymmetricKeysRequest, ListSymmetricKeysResponse]:
+        """Lists symmetric KMS keys within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."""
+        ...
     def delete(
         self, request: DeleteSymmetricKeyRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[DeleteSymmetricKeyRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
@@ -1663,6 +1797,8 @@ __all__ = [
     "IssueSymmetricKeyImportParametersRequest",
     "KeyMaterialProvisioning",
     "KeyState",
+    "ListAggregatedAsymmetricKeysRequest",
+    "ListAggregatedSymmetricKeysRequest",
     "ListAsymmetricKeysRequest",
     "ListAsymmetricKeysResponse",
     "ListSymmetricKeysRequest",

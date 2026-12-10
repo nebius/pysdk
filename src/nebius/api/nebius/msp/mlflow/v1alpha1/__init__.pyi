@@ -276,12 +276,21 @@ class GetClusterByNameRequest(_Message):
     def name(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``name`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to search for the resource, such as ``eu-north1`` or\n\\ ``us-central1``.\nIf omitted, the project's region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
         *,
         parent_id: _builtins.str | None | _UnsetType = ...,
         name: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -306,6 +315,51 @@ class ListClustersRequest(_Message):
     @property
     def page_token(self) -> _builtins.str:
         """Token for pagination, allowing the retrieval of the next set of results."""
+        ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the project's region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedClustersRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str:
+        """ID of the IAM container whose regions to list."""
+        ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int:
+        """Maximum number of clusters to return in the response."""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str:
+        """Token for the next page of aggregated results."""
         ...
     @page_token.setter
     def page_token(self, value: _builtins.str | None) -> None:
@@ -434,6 +488,11 @@ class ClusterServiceClient(_ClientWithOperations[_type_nebius_common_v1alpha1_Op
     ) -> _Request[ListClustersRequest, ListClustersResponse]:
         """Lists clusters.\n\nThe request object is returned without starting the RPC."""
         ...
+    def list_aggregated(
+        self, request: ListAggregatedClustersRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedClustersRequest, ListClustersResponse]:
+        """Lists clusters within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."""
+        ...
     def create(
         self, request: CreateClusterRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[CreateClusterRequest, _AsyncOperation[_type_nebius_common_v1alpha1_Operation]]:
@@ -464,6 +523,7 @@ __all__ = [
     "Endpoints",
     "GetClusterByNameRequest",
     "GetClusterRequest",
+    "ListAggregatedClustersRequest",
     "ListClustersRequest",
     "ListClustersResponse",
     "MlflowClusterStatus",

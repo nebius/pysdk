@@ -591,6 +591,52 @@ class ListZonesRequest(_Message):
     def page_token(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``page_token`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list DNS zones, such as ``eu-north1`` or ``us-central1``."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedZonesRequest(_Message):
+    """Request to aggregated list DNS zones in the specified parent IAM container"""
+    @property
+    def parent_id(self) -> _builtins.str:
+        """Parent IAM container ID"""
+        ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int:
+        """Page size\nIf not specified or set to ``0``, a default page size of ``100`` will be used"""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str:
+        """An opaque listing continuation token\n\n* If not specified or empty, the first page of results will be returned\n* If specified, the next page of results (as identified by the token) will be returned"""
+        ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -796,6 +842,11 @@ class ZoneServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation, 
     ) -> _Request[ListZonesRequest, ListZonesResponse]:
         """Lists DNS zones within the specified parent.\n\nThe request object is returned without starting the RPC."""
         ...
+    def list_aggregated(
+        self, request: ListAggregatedZonesRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedZonesRequest, ListZonesResponse]:
+        """Lists DNS zones within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."""
+        ...
     def list_by_network(
         self, request: ListZonesByNetworkRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListZonesByNetworkRequest, ListZonesResponse]:
@@ -824,6 +875,7 @@ __all__ = [
     "DeleteZoneRequest",
     "GetRecordRequest",
     "GetZoneRequest",
+    "ListAggregatedZonesRequest",
     "ListRecordsRequest",
     "ListRecordsResponse",
     "ListZonesByNetworkRequest",

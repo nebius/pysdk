@@ -87,18 +87,18 @@ class CallbackHandler:
         await self._set_code(code, state)
 
         if self._code and state == self._state:
-            message = "Login is successful, you may close the browser tab and go to the console"
-            status = 200
-        else:
-            message = "Login is not successful, you may close the browser tab and try again"
-            status = 400
+            raise web.HTTPFound(
+                location="https://auth.nebius.com/ui/success",
+                headers={"Referrer-Policy": "no-referrer"},
+            )
+
         return web.Response(
-            status=status,
+            status=400,
             content_type="text/html",
-            text=f"""<!doctype html>
+            text="""<!doctype html>
 <html>
 <body>
-<p>{message}</p>
+<p>Login is not successful, you may close the browser tab and try again</p>
 <script>setTimeout(() => window.close(), 10000);</script>
 </body>
 </html>

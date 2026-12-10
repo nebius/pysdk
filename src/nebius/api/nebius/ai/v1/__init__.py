@@ -53,7 +53,7 @@ _register_file(
 )
 _register_file(
     "nebius/common/v1/metadata.proto",
-    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xa4\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"X\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04nameBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
+    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xc3\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\x07R\x06region\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"p\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06regionBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
 )
 _register_file(
     "nebius/compute/v1/disk.proto",
@@ -89,7 +89,7 @@ _register_file(
 )
 _register_file(
     "nebius/ai/v1/devlab_service.proto",
-    b'\n!nebius/ai/v1/devlab_service.proto\x12\x0cnebius.ai.v1\x1a\x1bbuf/validate/validate.proto\x1a\x19nebius/ai/v1/devlab.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto"\xa2\x01\n\x10GetDevlabRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06devlabR\x02id\x12A\n\x04view\x18e \x01(\x0e2#.nebius.ai.v1.GetDevlabRequest.ViewB\x08\xbaH\x05\x82\x01\x02\x10\x01R\x04view"(\n\x04View\x12\x14\n\x10VIEW_UNSPECIFIED\x10\x00\x12\n\n\x06SECRET\x10\x01"\x99\x01\n\x12ListDevlabsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06filter\x18\x05 \x01(\tR\x06filter"\xb4\x04\n\x13CreateDevlabRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x124\n\x04spec\x18\x02 \x01(\x0b2\x18.nebius.ai.v1.DevlabSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x17\n\x07dry_run\x18\x03 \x01(\x08R\x06dryRun:\xf9\x02\xbaH\xf5\x02\x1a\xdc\x01\n\x1bselector_hardware_exclusive\x129Devlabs cannot combine gpu or cpu with platform or preset\x1a\x81\x01!has(this.spec) || (size(this.spec.gpu) == 0 && size(this.spec.cpu) == 0) || (this.spec.platform == \'\' && this.spec.preset == \'\')\x1a\x93\x01\n\x1einjected_file_content_required\x12\'injected file content must not be empty\x1aH!has(this.spec) || this.spec.injected_files.all(f, f.content.size() > 0)"8\n\x13DeleteDevlabRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06devlabR\x02id"9\n\x14RestartDevlabRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06devlabR\x02id"6\n\x11StopDevlabRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06devlabR\x02id"i\n\x13ListDevlabsResponse\x12*\n\x05items\x18\x01 \x03(\x0b2\x14.nebius.ai.v1.DevlabR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xd1\x05\n\rDevlabService\x12;\n\x03Get\x12\x1e.nebius.ai.v1.GetDevlabRequest\x1a\x14.nebius.ai.v1.Devlab\x12\x82\x02\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x14.nebius.ai.v1.Devlab"\xba\x01\xd2J\xb3\x01\n\n2027-02-01\x12\xa4\x01Use List with filter = \'metadata.name = "name"\'. In the CLI, use list --filter. Matching is exact and case-sensitive; duplicate names can return multiple resources.\x88\x02\x01\x12K\n\x04List\x12 .nebius.ai.v1.ListDevlabsRequest\x1a!.nebius.ai.v1.ListDevlabsResponse\x12H\n\x06Create\x12!.nebius.ai.v1.CreateDevlabRequest\x1a\x1b.nebius.common.v1.Operation\x12H\n\x06Delete\x12!.nebius.ai.v1.DeleteDevlabRequest\x1a\x1b.nebius.common.v1.Operation\x12J\n\x07Restart\x12".nebius.ai.v1.RestartDevlabRequest\x1a\x1b.nebius.common.v1.Operation\x12D\n\x04Stop\x12\x1f.nebius.ai.v1.StopDevlabRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x0b\xbaJ\x08apps.mspBW\n\x13ai.nebius.pub.ai.v1B\x12DevlabServiceProtoP\x01Z*github.com/nebius/gosdk/proto/nebius/ai/v1b\x06proto3',
+    b'\n!nebius/ai/v1/devlab_service.proto\x12\x0cnebius.ai.v1\x1a\x1bbuf/validate/validate.proto\x1a\x19nebius/ai/v1/devlab.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto"\xa2\x01\n\x10GetDevlabRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06devlabR\x02id\x12A\n\x04view\x18e \x01(\x0e2#.nebius.ai.v1.GetDevlabRequest.ViewB\x08\xbaH\x05\x82\x01\x02\x10\x01R\x04view"(\n\x04View\x12\x14\n\x10VIEW_UNSPECIFIED\x10\x00\x12\n\n\x06SECRET\x10\x01"\xb1\x01\n\x12ListDevlabsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06region\x18\x04 \x01(\tR\x06region\x12\x16\n\x06filter\x18\x05 \x01(\tR\x06filter"\xa3\x01\n\x1cListAggregatedDevlabsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06filter\x18\x04 \x01(\tR\x06filter"\xb4\x04\n\x13CreateDevlabRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x124\n\x04spec\x18\x02 \x01(\x0b2\x18.nebius.ai.v1.DevlabSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x17\n\x07dry_run\x18\x03 \x01(\x08R\x06dryRun:\xf9\x02\xbaH\xf5\x02\x1a\xdc\x01\n\x1bselector_hardware_exclusive\x129Devlabs cannot combine gpu or cpu with platform or preset\x1a\x81\x01!has(this.spec) || (size(this.spec.gpu) == 0 && size(this.spec.cpu) == 0) || (this.spec.platform == \'\' && this.spec.preset == \'\')\x1a\x93\x01\n\x1einjected_file_content_required\x12\'injected file content must not be empty\x1aH!has(this.spec) || this.spec.injected_files.all(f, f.content.size() > 0)"8\n\x13DeleteDevlabRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06devlabR\x02id"9\n\x14RestartDevlabRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06devlabR\x02id"6\n\x11StopDevlabRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06devlabR\x02id"i\n\x13ListDevlabsResponse\x12*\n\x05items\x18\x01 \x03(\x0b2\x14.nebius.ai.v1.DevlabR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xb2\x06\n\rDevlabService\x12;\n\x03Get\x12\x1e.nebius.ai.v1.GetDevlabRequest\x1a\x14.nebius.ai.v1.Devlab\x12\x82\x02\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x14.nebius.ai.v1.Devlab"\xba\x01\xd2J\xb3\x01\n\n2027-02-01\x12\xa4\x01Use List with filter = \'metadata.name = "name"\'. In the CLI, use list --filter. Matching is exact and case-sensitive; duplicate names can return multiple resources.\x88\x02\x01\x12K\n\x04List\x12 .nebius.ai.v1.ListDevlabsRequest\x1a!.nebius.ai.v1.ListDevlabsResponse\x12_\n\x0eListAggregated\x12*.nebius.ai.v1.ListAggregatedDevlabsRequest\x1a!.nebius.ai.v1.ListDevlabsResponse\x12H\n\x06Create\x12!.nebius.ai.v1.CreateDevlabRequest\x1a\x1b.nebius.common.v1.Operation\x12H\n\x06Delete\x12!.nebius.ai.v1.DeleteDevlabRequest\x1a\x1b.nebius.common.v1.Operation\x12J\n\x07Restart\x12".nebius.ai.v1.RestartDevlabRequest\x1a\x1b.nebius.common.v1.Operation\x12D\n\x04Stop\x12\x1f.nebius.ai.v1.StopDevlabRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x0b\xbaJ\x08apps.mspBW\n\x13ai.nebius.pub.ai.v1B\x12DevlabServiceProtoP\x01Z*github.com/nebius/gosdk/proto/nebius/ai/v1b\x06proto3',
 )
 _register_file(
     "nebius/ai/v1/pricing.proto",
@@ -101,7 +101,7 @@ _register_file(
 )
 _register_file(
     "nebius/ai/v1/endpoint_service.proto",
-    b'\n#nebius/ai/v1/endpoint_service.proto\x12\x0cnebius.ai.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1bnebius/ai/v1/endpoint.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto"\xaa\x01\n\x12GetEndpointRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\naiendpointR\x02id\x12C\n\x04view\x18e \x01(\x0e2%.nebius.ai.v1.GetEndpointRequest.ViewB\x08\xbaH\x05\x82\x01\x02\x10\x01R\x04view"(\n\x04View\x12\x14\n\x10VIEW_UNSPECIFIED\x10\x00\x12\n\n\x06SECRET\x10\x01"g\n\x18GetEndpointByNameRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name"\x9b\x01\n\x14ListEndpointsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06filter\x18\x05 \x01(\tR\x06filter"\xa4\x03\n\x15CreateEndpointRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x126\n\x04spec\x18\x02 \x01(\x0b2\x1a.nebius.ai.v1.EndpointSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x17\n\x07dry_run\x18\x03 \x01(\x08R\x06dryRun:\xe5\x01\xbaH\xe1\x01\x1a\xde\x01\n\x1bselector_hardware_exclusive\x12;Endpoints cannot combine gpu or cpu with platform or preset\x1a\x81\x01!has(this.spec) || (size(this.spec.gpu) == 0 && size(this.spec.cpu) == 0) || (this.spec.platform == \'\' && this.spec.preset == \'\')">\n\x15DeleteEndpointRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\naiendpointR\x02id"=\n\x14StartEndpointRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\naiendpointR\x02id"?\n\x16RestartEndpointRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\naiendpointR\x02id"<\n\x13StopEndpointRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\naiendpointR\x02id"m\n\x15ListEndpointsResponse\x12,\n\x05items\x18\x01 \x03(\x0b2\x16.nebius.ai.v1.EndpointR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xb3\x06\n\x0fEndpointService\x12?\n\x03Get\x12 .nebius.ai.v1.GetEndpointRequest\x1a\x16.nebius.ai.v1.Endpoint\x12\x88\x02\n\tGetByName\x12&.nebius.ai.v1.GetEndpointByNameRequest\x1a\x16.nebius.ai.v1.Endpoint"\xba\x01\xd2J\xb3\x01\n\n2027-02-01\x12\xa4\x01Use List with filter = \'metadata.name = "name"\'. In the CLI, use list --filter. Matching is exact and case-sensitive; duplicate names can return multiple resources.\x88\x02\x01\x12O\n\x04List\x12".nebius.ai.v1.ListEndpointsRequest\x1a#.nebius.ai.v1.ListEndpointsResponse\x12J\n\x06Create\x12#.nebius.ai.v1.CreateEndpointRequest\x1a\x1b.nebius.common.v1.Operation\x12J\n\x06Delete\x12#.nebius.ai.v1.DeleteEndpointRequest\x1a\x1b.nebius.common.v1.Operation\x12H\n\x05Start\x12".nebius.ai.v1.StartEndpointRequest\x1a\x1b.nebius.common.v1.Operation\x12L\n\x07Restart\x12$.nebius.ai.v1.RestartEndpointRequest\x1a\x1b.nebius.common.v1.Operation\x12F\n\x04Stop\x12!.nebius.ai.v1.StopEndpointRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x0b\xbaJ\x08apps.mspBY\n\x13ai.nebius.pub.ai.v1B\x14EndpointServiceProtoP\x01Z*github.com/nebius/gosdk/proto/nebius/ai/v1b\x06proto3',
+    b'\n#nebius/ai/v1/endpoint_service.proto\x12\x0cnebius.ai.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1bnebius/ai/v1/endpoint.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto"\xaa\x01\n\x12GetEndpointRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\naiendpointR\x02id\x12C\n\x04view\x18e \x01(\x0e2%.nebius.ai.v1.GetEndpointRequest.ViewB\x08\xbaH\x05\x82\x01\x02\x10\x01R\x04view"(\n\x04View\x12\x14\n\x10VIEW_UNSPECIFIED\x10\x00\x12\n\n\x06SECRET\x10\x01"\x7f\n\x18GetEndpointByNameRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06region"\xb3\x01\n\x14ListEndpointsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06region\x18\x04 \x01(\tR\x06region\x12\x16\n\x06filter\x18\x05 \x01(\tR\x06filter"\xa5\x01\n\x1eListAggregatedEndpointsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06filter\x18\x04 \x01(\tR\x06filter"\xa4\x03\n\x15CreateEndpointRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x126\n\x04spec\x18\x02 \x01(\x0b2\x1a.nebius.ai.v1.EndpointSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x17\n\x07dry_run\x18\x03 \x01(\x08R\x06dryRun:\xe5\x01\xbaH\xe1\x01\x1a\xde\x01\n\x1bselector_hardware_exclusive\x12;Endpoints cannot combine gpu or cpu with platform or preset\x1a\x81\x01!has(this.spec) || (size(this.spec.gpu) == 0 && size(this.spec.cpu) == 0) || (this.spec.platform == \'\' && this.spec.preset == \'\')">\n\x15DeleteEndpointRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\naiendpointR\x02id"=\n\x14StartEndpointRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\naiendpointR\x02id"?\n\x16RestartEndpointRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\naiendpointR\x02id"<\n\x13StopEndpointRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\naiendpointR\x02id"m\n\x15ListEndpointsResponse\x12,\n\x05items\x18\x01 \x03(\x0b2\x16.nebius.ai.v1.EndpointR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x98\x07\n\x0fEndpointService\x12?\n\x03Get\x12 .nebius.ai.v1.GetEndpointRequest\x1a\x16.nebius.ai.v1.Endpoint\x12\x88\x02\n\tGetByName\x12&.nebius.ai.v1.GetEndpointByNameRequest\x1a\x16.nebius.ai.v1.Endpoint"\xba\x01\xd2J\xb3\x01\n\n2027-02-01\x12\xa4\x01Use List with filter = \'metadata.name = "name"\'. In the CLI, use list --filter. Matching is exact and case-sensitive; duplicate names can return multiple resources.\x88\x02\x01\x12O\n\x04List\x12".nebius.ai.v1.ListEndpointsRequest\x1a#.nebius.ai.v1.ListEndpointsResponse\x12c\n\x0eListAggregated\x12,.nebius.ai.v1.ListAggregatedEndpointsRequest\x1a#.nebius.ai.v1.ListEndpointsResponse\x12J\n\x06Create\x12#.nebius.ai.v1.CreateEndpointRequest\x1a\x1b.nebius.common.v1.Operation\x12J\n\x06Delete\x12#.nebius.ai.v1.DeleteEndpointRequest\x1a\x1b.nebius.common.v1.Operation\x12H\n\x05Start\x12".nebius.ai.v1.StartEndpointRequest\x1a\x1b.nebius.common.v1.Operation\x12L\n\x07Restart\x12$.nebius.ai.v1.RestartEndpointRequest\x1a\x1b.nebius.common.v1.Operation\x12F\n\x04Stop\x12!.nebius.ai.v1.StopEndpointRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x0b\xbaJ\x08apps.mspBY\n\x13ai.nebius.pub.ai.v1B\x14EndpointServiceProtoP\x01Z*github.com/nebius/gosdk/proto/nebius/ai/v1b\x06proto3',
 )
 _register_file(
     "nebius/ai/v1/hardware_service.proto",
@@ -113,7 +113,7 @@ _register_file(
 )
 _register_file(
     "nebius/ai/v1/job_service.proto",
-    b'\n\x1enebius/ai/v1/job_service.proto\x12\x0cnebius.ai.v1\x1a\x1bbuf/validate/validate.proto\x1a\x16nebius/ai/v1/job.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto"\x9b\x01\n\rGetJobRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xbaH\x03\xc8\x01\x01\xe2J\x07\n\x05aijobR\x02id\x12>\n\x04view\x18e \x01(\x0e2 .nebius.ai.v1.GetJobRequest.ViewB\x08\xbaH\x05\x82\x01\x02\x10\x01R\x04view"(\n\x04View\x12\x14\n\x10VIEW_UNSPECIFIED\x10\x00\x12\n\n\x06SECRET\x10\x01"b\n\x13GetJobByNameRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name"\x96\x01\n\x0fListJobsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06filter\x18\x05 \x01(\tR\x06filter"\x95\x03\n\x10CreateJobRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x121\n\x04spec\x18\x02 \x01(\x0b2\x15.nebius.ai.v1.JobSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x17\n\x07dry_run\x18\x03 \x01(\x08R\x06dryRun:\xe0\x01\xbaH\xdc\x01\x1a\xd9\x01\n\x1bselector_hardware_exclusive\x126Jobs cannot combine gpu or cpu with platform or preset\x1a\x81\x01!has(this.spec) || (size(this.spec.gpu) == 0 && size(this.spec.cpu) == 0) || (this.spec.platform == \'\' && this.spec.preset == \'\')"4\n\x10DeleteJobRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xbaH\x03\xc8\x01\x01\xe2J\x07\n\x05aijobR\x02id"4\n\x10CancelJobRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xbaH\x03\xc8\x01\x01\xe2J\x07\n\x05aijobR\x02id"5\n\x11RestartJobRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xbaH\x03\xc8\x01\x01\xe2J\x07\n\x05aijobR\x02id"c\n\x10ListJobsResponse\x12\'\n\x05items\x18\x01 \x03(\x0b2\x11.nebius.ai.v1.JobR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xb6\x05\n\nJobService\x125\n\x03Get\x12\x1b.nebius.ai.v1.GetJobRequest\x1a\x11.nebius.ai.v1.Job\x12\xfe\x01\n\tGetByName\x12!.nebius.ai.v1.GetJobByNameRequest\x1a\x11.nebius.ai.v1.Job"\xba\x01\xd2J\xb3\x01\n\n2027-02-01\x12\xa4\x01Use List with filter = \'metadata.name = "name"\'. In the CLI, use list --filter. Matching is exact and case-sensitive; duplicate names can return multiple resources.\x88\x02\x01\x12E\n\x04List\x12\x1d.nebius.ai.v1.ListJobsRequest\x1a\x1e.nebius.ai.v1.ListJobsResponse\x12E\n\x06Create\x12\x1e.nebius.ai.v1.CreateJobRequest\x1a\x1b.nebius.common.v1.Operation\x12E\n\x06Delete\x12\x1e.nebius.ai.v1.DeleteJobRequest\x1a\x1b.nebius.common.v1.Operation\x12E\n\x06Cancel\x12\x1e.nebius.ai.v1.CancelJobRequest\x1a\x1b.nebius.common.v1.Operation\x12G\n\x07Restart\x12\x1f.nebius.ai.v1.RestartJobRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x0b\xbaJ\x08apps.mspBT\n\x13ai.nebius.pub.ai.v1B\x0fJobServiceProtoP\x01Z*github.com/nebius/gosdk/proto/nebius/ai/v1b\x06proto3',
+    b'\n\x1enebius/ai/v1/job_service.proto\x12\x0cnebius.ai.v1\x1a\x1bbuf/validate/validate.proto\x1a\x16nebius/ai/v1/job.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto"\x9b\x01\n\rGetJobRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xbaH\x03\xc8\x01\x01\xe2J\x07\n\x05aijobR\x02id\x12>\n\x04view\x18e \x01(\x0e2 .nebius.ai.v1.GetJobRequest.ViewB\x08\xbaH\x05\x82\x01\x02\x10\x01R\x04view"(\n\x04View\x12\x14\n\x10VIEW_UNSPECIFIED\x10\x00\x12\n\n\x06SECRET\x10\x01"z\n\x13GetJobByNameRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06region"\xae\x01\n\x0fListJobsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06region\x18\x04 \x01(\tR\x06region\x12\x16\n\x06filter\x18\x05 \x01(\tR\x06filter"\xa0\x01\n\x19ListAggregatedJobsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06filter\x18\x04 \x01(\tR\x06filter"\x95\x03\n\x10CreateJobRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x121\n\x04spec\x18\x02 \x01(\x0b2\x15.nebius.ai.v1.JobSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x17\n\x07dry_run\x18\x03 \x01(\x08R\x06dryRun:\xe0\x01\xbaH\xdc\x01\x1a\xd9\x01\n\x1bselector_hardware_exclusive\x126Jobs cannot combine gpu or cpu with platform or preset\x1a\x81\x01!has(this.spec) || (size(this.spec.gpu) == 0 && size(this.spec.cpu) == 0) || (this.spec.platform == \'\' && this.spec.preset == \'\')"4\n\x10DeleteJobRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xbaH\x03\xc8\x01\x01\xe2J\x07\n\x05aijobR\x02id"4\n\x10CancelJobRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xbaH\x03\xc8\x01\x01\xe2J\x07\n\x05aijobR\x02id"5\n\x11RestartJobRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xbaH\x03\xc8\x01\x01\xe2J\x07\n\x05aijobR\x02id"c\n\x10ListJobsResponse\x12\'\n\x05items\x18\x01 \x03(\x0b2\x11.nebius.ai.v1.JobR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x91\x06\n\nJobService\x125\n\x03Get\x12\x1b.nebius.ai.v1.GetJobRequest\x1a\x11.nebius.ai.v1.Job\x12\xfe\x01\n\tGetByName\x12!.nebius.ai.v1.GetJobByNameRequest\x1a\x11.nebius.ai.v1.Job"\xba\x01\xd2J\xb3\x01\n\n2027-02-01\x12\xa4\x01Use List with filter = \'metadata.name = "name"\'. In the CLI, use list --filter. Matching is exact and case-sensitive; duplicate names can return multiple resources.\x88\x02\x01\x12E\n\x04List\x12\x1d.nebius.ai.v1.ListJobsRequest\x1a\x1e.nebius.ai.v1.ListJobsResponse\x12Y\n\x0eListAggregated\x12\'.nebius.ai.v1.ListAggregatedJobsRequest\x1a\x1e.nebius.ai.v1.ListJobsResponse\x12E\n\x06Create\x12\x1e.nebius.ai.v1.CreateJobRequest\x1a\x1b.nebius.common.v1.Operation\x12E\n\x06Delete\x12\x1e.nebius.ai.v1.DeleteJobRequest\x1a\x1b.nebius.common.v1.Operation\x12E\n\x06Cancel\x12\x1e.nebius.ai.v1.CancelJobRequest\x1a\x1b.nebius.common.v1.Operation\x12G\n\x07Restart\x12\x1f.nebius.ai.v1.RestartJobRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x0b\xbaJ\x08apps.mspBT\n\x13ai.nebius.pub.ai.v1B\x0fJobServiceProtoP\x01Z*github.com/nebius/gosdk/proto/nebius/ai/v1b\x06proto3',
 )
 
 Devlab = _message_class(
@@ -590,13 +590,20 @@ setattr(GetDevlabRequest, "View", GetDevlabRequest__View)
 ListDevlabsRequest = _message_class(
     "nebius.ai.v1.ListDevlabsRequest",
     "ListDevlabsRequest",
-    {"filter": "filter", "page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {
+        "filter": "filter",
+        "page_size": "page_size",
+        "page_token": "page_token",
+        "parent_id": "parent_id",
+        "region": "region",
+    },
     {},
     {
         "filter": 'Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = "training".\nThe name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.\nResults can contain multiple resources with the same name.\nKeep the filter unchanged across pages.',
         "page_size": "The maximum number of Devlabs to return. The default and maximum are 100.\nValues outside the range 1 to 100 use the default.",
         "page_token": "The next\\_page\\_token from the previous response. Use an empty string for the first page.\nKeep parent\\_id unchanged when you request the next page.",
         "parent_id": "The ID of the project that contains the Devlabs.",
+        "region": "Region in which to list Devlabs, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the project's region is used.",
     },
     {},
     message_deprecation_details="",
@@ -606,6 +613,26 @@ ListDevlabsRequest = _message_class(
 ListDevlabsRequest.__module__ = __name__
 
 ListDevlabsRequest.__doc__ = "A request to list the Devlabs in a project."
+
+ListAggregatedDevlabsRequest = _message_class(
+    "nebius.ai.v1.ListAggregatedDevlabsRequest",
+    "ListAggregatedDevlabsRequest",
+    {"filter": "filter", "page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {},
+    {
+        "filter": 'Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = "training".\nThe name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.\nResults can contain multiple resources with the same name.\nKeep the filter unchanged across pages.',
+        "page_size": "The maximum number of Devlabs to return.",
+        "page_token": "The next\\_page\\_token from the previous response. Use an empty string for the first page.",
+        "parent_id": "The ID of the project that contains the Devlabs.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListAggregatedDevlabsRequest.__module__ = __name__
+
+ListAggregatedDevlabsRequest.__doc__ = "A request to list Devlabs across a project's available regions."
 
 CreateDevlabRequest = _message_class(
     "nebius.ai.v1.CreateDevlabRequest",
@@ -1137,9 +1164,11 @@ setattr(GetEndpointRequest, "View", GetEndpointRequest__View)
 GetEndpointByNameRequest = _message_class(
     "nebius.ai.v1.GetEndpointByNameRequest",
     "GetEndpointByNameRequest",
-    {"name": "name", "parent_id": "parent_id"},
+    {"name": "name", "parent_id": "parent_id", "region": "region"},
     {},
-    {},
+    {
+        "region": "Region in which to search for the resource, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the project's region is used."
+    },
     {},
     message_deprecation_details="",
     field_deprecation_details={},
@@ -1150,6 +1179,28 @@ GetEndpointByNameRequest.__module__ = __name__
 ListEndpointsRequest = _message_class(
     "nebius.ai.v1.ListEndpointsRequest",
     "ListEndpointsRequest",
+    {
+        "filter": "filter",
+        "page_size": "page_size",
+        "page_token": "page_token",
+        "parent_id": "parent_id",
+        "region": "region",
+    },
+    {},
+    {
+        "filter": 'Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = "training".\nThe name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.\nResults can contain multiple resources with the same name.\nKeep the filter unchanged across pages.',
+        "region": "Region in which to list endpoints, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the project's region is used.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListEndpointsRequest.__module__ = __name__
+
+ListAggregatedEndpointsRequest = _message_class(
+    "nebius.ai.v1.ListAggregatedEndpointsRequest",
+    "ListAggregatedEndpointsRequest",
     {"filter": "filter", "page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
     {},
     {
@@ -1160,7 +1211,7 @@ ListEndpointsRequest = _message_class(
     field_deprecation_details={},
     enum_value_deprecations={},
 )
-ListEndpointsRequest.__module__ = __name__
+ListAggregatedEndpointsRequest.__module__ = __name__
 
 CreateEndpointRequest = _message_class(
     "nebius.ai.v1.CreateEndpointRequest",
@@ -1763,9 +1814,11 @@ setattr(GetJobRequest, "View", GetJobRequest__View)
 GetJobByNameRequest = _message_class(
     "nebius.ai.v1.GetJobByNameRequest",
     "GetJobByNameRequest",
-    {"name": "name", "parent_id": "parent_id"},
+    {"name": "name", "parent_id": "parent_id", "region": "region"},
     {},
-    {},
+    {
+        "region": "Region in which to search for the resource, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the project's region is used."
+    },
     {},
     message_deprecation_details="",
     field_deprecation_details={},
@@ -1776,6 +1829,28 @@ GetJobByNameRequest.__module__ = __name__
 ListJobsRequest = _message_class(
     "nebius.ai.v1.ListJobsRequest",
     "ListJobsRequest",
+    {
+        "filter": "filter",
+        "page_size": "page_size",
+        "page_token": "page_token",
+        "parent_id": "parent_id",
+        "region": "region",
+    },
+    {},
+    {
+        "filter": 'Filters results by exact, case-sensitive metadata.name equality. For example: metadata.name = "training".\nThe name is a JSON string. Escape double quotes and backslashes with a backslash. Other expressions are invalid.\nResults can contain multiple resources with the same name.\nKeep the filter unchanged across pages.',
+        "region": "Region in which to list jobs, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the project's region is used.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListJobsRequest.__module__ = __name__
+
+ListAggregatedJobsRequest = _message_class(
+    "nebius.ai.v1.ListAggregatedJobsRequest",
+    "ListAggregatedJobsRequest",
     {"filter": "filter", "page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
     {},
     {
@@ -1786,7 +1861,7 @@ ListJobsRequest = _message_class(
     field_deprecation_details={},
     enum_value_deprecations={},
 )
-ListJobsRequest.__module__ = __name__
+ListAggregatedJobsRequest.__module__ = __name__
 
 CreateJobRequest = _message_class(
     "nebius.ai.v1.CreateJobRequest",
@@ -1989,6 +2064,14 @@ class DevlabServiceClient(_ClientWithOperations):
         "Lists Devlabs.\n\nThe request object is returned without starting the RPC."
         return super().request("List", request, _REGISTRY.message_class("nebius.ai.v1.ListDevlabsResponse"), **kwargs)
 
+    def list_aggregated(
+        self, request: ListAggregatedDevlabsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedDevlabsRequest, ListDevlabsResponse]:
+        "Lists Devlabs across the project's available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated", request, _REGISTRY.message_class("nebius.ai.v1.ListDevlabsResponse"), **kwargs
+        )
+
     def create(
         self, request: CreateDevlabRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[CreateDevlabRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
@@ -2146,6 +2229,14 @@ class EndpointServiceClient(_ClientWithOperations):
     ) -> _Request[ListEndpointsRequest, ListEndpointsResponse]:
         "Lists endpoints.\n\nThe request object is returned without starting the RPC."
         return super().request("List", request, _REGISTRY.message_class("nebius.ai.v1.ListEndpointsResponse"), **kwargs)
+
+    def list_aggregated(
+        self, request: ListAggregatedEndpointsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedEndpointsRequest, ListEndpointsResponse]:
+        "Lists endpoints across the project's available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated", request, _REGISTRY.message_class("nebius.ai.v1.ListEndpointsResponse"), **kwargs
+        )
 
     def create(
         self, request: CreateEndpointRequest, **kwargs: _Unpack[_RequestKwargs]
@@ -2365,6 +2456,14 @@ class JobServiceClient(_ClientWithOperations):
         "Lists jobs.\n\nThe request object is returned without starting the RPC."
         return super().request("List", request, _REGISTRY.message_class("nebius.ai.v1.ListJobsResponse"), **kwargs)
 
+    def list_aggregated(
+        self, request: ListAggregatedJobsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedJobsRequest, ListJobsResponse]:
+        "Lists jobs across the project's available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated", request, _REGISTRY.message_class("nebius.ai.v1.ListJobsResponse"), **kwargs
+        )
+
     def create(
         self, request: CreateJobRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[CreateJobRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
@@ -2474,6 +2573,9 @@ __all__ = [
     "JobSpec",
     "JobStateDetails",
     "JobStatus",
+    "ListAggregatedDevlabsRequest",
+    "ListAggregatedEndpointsRequest",
+    "ListAggregatedJobsRequest",
     "ListDevlabsRequest",
     "ListDevlabsResponse",
     "ListEndpointsRequest",

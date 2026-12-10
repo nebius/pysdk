@@ -450,16 +450,18 @@ profiles:
                         if m:
                             url = m.group(0)
                             async with aiohttp.ClientSession() as session:
-                                try:
-                                    await session.get(url, allow_redirects=True)
-                                except Exception:
-                                    pass
+                                async with session.get(url, allow_redirects=False) as authorize:
+                                    assert authorize.status == 302
+                                    callback_url = authorize.headers["Location"]
+                                async with session.get(callback_url, allow_redirects=False) as callback:
+                                    assert callback.status == 302
+                                    assert callback.headers["Location"] == ("https://auth.nebius.com/ui/success")
+                                    assert callback.headers["Referrer-Policy"] == "no-referrer"
                             return
                         await asyncio.sleep(0.05)
+                    pytest.fail("The SDK did not print an authorization URL.")
 
-                task = asyncio.create_task(follow_link())
-                await client.list(V1List())
-                await task
+                await asyncio.gather(client.list(V1List()), follow_link())
             finally:
                 await sdk.close()
         finally:

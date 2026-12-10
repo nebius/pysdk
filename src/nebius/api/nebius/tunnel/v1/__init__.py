@@ -45,7 +45,7 @@ _register_file(
 )
 _register_file(
     "nebius/common/v1/metadata.proto",
-    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xa4\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"X\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04nameBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
+    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xc3\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\x07R\x06region\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"p\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06regionBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
 )
 _register_file(
     "nebius/tunnel/v1/tunnel.proto",
@@ -69,7 +69,7 @@ _register_file(
 )
 _register_file(
     "nebius/tunnel/v1/tunnel_service.proto",
-    b'\n%nebius/tunnel/v1/tunnel_service.proto\x12\x10nebius.tunnel.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a\x1dnebius/tunnel/v1/tunnel.proto"@\n\x10GetTunnelRequest\x12,\n\x02id\x18\x01 \x01(\tB\x1c\xbaH\x03\xc8\x01\x01\xe2J\x13\n\x11applicationtunnelR\x02id"\x98\x01\n\x11ListTunnelRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06filter\x18\x04 \x01(\tR\x06filter"m\n\x13ListTunnelsResponse\x12.\n\x05items\x18\x01 \x03(\x0b2\x18.nebius.tunnel.v1.TunnelR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\x95\x01\n\x13CreateTunnelRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x120\n\x04spec\x18\x02 \x01(\x0b2\x1c.nebius.tunnel.v1.TunnelSpecR\x04spec"\xa3\x01\n\x13UpdateTunnelRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x128\n\x04spec\x18\x02 \x01(\x0b2\x1c.nebius.tunnel.v1.TunnelSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"C\n\x13DeleteTunnelRequest\x12,\n\x02id\x18\x01 \x01(\tB\x1c\xbaH\x03\xc8\x01\x01\xe2J\x13\n\x11applicationtunnelR\x02id2\xac\x03\n\rTunnelService\x12C\n\x03Get\x12".nebius.tunnel.v1.GetTunnelRequest\x1a\x18.nebius.tunnel.v1.Tunnel\x12R\n\x04List\x12#.nebius.tunnel.v1.ListTunnelRequest\x1a%.nebius.tunnel.v1.ListTunnelsResponse\x12L\n\x06Create\x12%.nebius.tunnel.v1.CreateTunnelRequest\x1a\x1b.nebius.common.v1.Operation\x12L\n\x06Update\x12%.nebius.tunnel.v1.UpdateTunnelRequest\x1a\x1b.nebius.common.v1.Operation\x12L\n\x06Delete\x12%.nebius.tunnel.v1.DeleteTunnelRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x18\xbaJ\x15applicationtunnel.mktB_\n\x17ai.nebius.pub.tunnel.v1B\x12TunnelServiceProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/tunnel/v1b\x06proto3',
+    b'\n%nebius/tunnel/v1/tunnel_service.proto\x12\x10nebius.tunnel.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a\x1dnebius/tunnel/v1/tunnel.proto"@\n\x10GetTunnelRequest\x12,\n\x02id\x18\x01 \x01(\tB\x1c\xbaH\x03\xc8\x01\x01\xe2J\x13\n\x11applicationtunnelR\x02id"\xb0\x01\n\x11ListTunnelRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06filter\x18\x04 \x01(\tR\x06filter\x12\x16\n\x06region\x18\x05 \x01(\tR\x06region"\xa3\x01\n\x1cListAggregatedTunnelsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06filter\x18\x04 \x01(\tR\x06filter"m\n\x13ListTunnelsResponse\x12.\n\x05items\x18\x01 \x03(\x0b2\x18.nebius.tunnel.v1.TunnelR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\x95\x01\n\x13CreateTunnelRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x120\n\x04spec\x18\x02 \x01(\x0b2\x1c.nebius.tunnel.v1.TunnelSpecR\x04spec"\xa3\x01\n\x13UpdateTunnelRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x128\n\x04spec\x18\x02 \x01(\x0b2\x1c.nebius.tunnel.v1.TunnelSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"C\n\x13DeleteTunnelRequest\x12,\n\x02id\x18\x01 \x01(\tB\x1c\xbaH\x03\xc8\x01\x01\xe2J\x13\n\x11applicationtunnelR\x02id2\x95\x04\n\rTunnelService\x12C\n\x03Get\x12".nebius.tunnel.v1.GetTunnelRequest\x1a\x18.nebius.tunnel.v1.Tunnel\x12R\n\x04List\x12#.nebius.tunnel.v1.ListTunnelRequest\x1a%.nebius.tunnel.v1.ListTunnelsResponse\x12g\n\x0eListAggregated\x12..nebius.tunnel.v1.ListAggregatedTunnelsRequest\x1a%.nebius.tunnel.v1.ListTunnelsResponse\x12L\n\x06Create\x12%.nebius.tunnel.v1.CreateTunnelRequest\x1a\x1b.nebius.common.v1.Operation\x12L\n\x06Update\x12%.nebius.tunnel.v1.UpdateTunnelRequest\x1a\x1b.nebius.common.v1.Operation\x12L\n\x06Delete\x12%.nebius.tunnel.v1.DeleteTunnelRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x18\xbaJ\x15applicationtunnel.mktB_\n\x17ai.nebius.pub.tunnel.v1B\x12TunnelServiceProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/tunnel/v1b\x06proto3',
 )
 
 ConnectionState = _enum_class(
@@ -181,6 +181,33 @@ GetTunnelRequest.__doc__ = "Request to get a tunnel by its identifier."
 ListTunnelRequest = _message_class(
     "nebius.tunnel.v1.ListTunnelRequest",
     "ListTunnelRequest",
+    {
+        "filter": "filter",
+        "page_size": "page_size",
+        "page_token": "page_token",
+        "parent_id": "parent_id",
+        "region": "region",
+    },
+    {},
+    {
+        "filter": "Filter expression for narrowing results.",
+        "page_size": "Maximum number of items to return per page.",
+        "page_token": "Token for retrieving the next page of results.",
+        "parent_id": "Identifier of the parent resource.",
+        "region": "The region to which the API routes the request.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListTunnelRequest.__module__ = __name__
+
+ListTunnelRequest.__doc__ = "Request to list tunnels within a parent resource."
+
+ListAggregatedTunnelsRequest = _message_class(
+    "nebius.tunnel.v1.ListAggregatedTunnelsRequest",
+    "ListAggregatedTunnelsRequest",
     {"filter": "filter", "page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
     {},
     {
@@ -194,9 +221,9 @@ ListTunnelRequest = _message_class(
     field_deprecation_details={},
     enum_value_deprecations={},
 )
-ListTunnelRequest.__module__ = __name__
+ListAggregatedTunnelsRequest.__module__ = __name__
 
-ListTunnelRequest.__doc__ = "Request to list tunnels within a parent resource."
+ListAggregatedTunnelsRequest.__doc__ = "Request to list tunnels within a parent across all its regions."
 
 ListTunnelsResponse = _message_class(
     "nebius.tunnel.v1.ListTunnelsResponse",
@@ -327,6 +354,14 @@ class TunnelServiceClient(_ClientWithOperations):
             "List", request, _REGISTRY.message_class("nebius.tunnel.v1.ListTunnelsResponse"), **kwargs
         )
 
+    def list_aggregated(
+        self, request: ListAggregatedTunnelsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedTunnelsRequest, ListTunnelsResponse]:
+        "Lists tunnels within a parent across available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated", request, _REGISTRY.message_class("nebius.tunnel.v1.ListTunnelsResponse"), **kwargs
+        )
+
     def create(
         self, request: CreateTunnelRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[CreateTunnelRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
@@ -399,6 +434,7 @@ __all__ = [
     "CreateTunnelRequest",
     "DeleteTunnelRequest",
     "GetTunnelRequest",
+    "ListAggregatedTunnelsRequest",
     "ListTunnelRequest",
     "ListTunnelsResponse",
     "ServiceStatus",
