@@ -318,12 +318,21 @@ class ExportLogsRequest(_Message):
     def parent_id(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``parent_id`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region whose logs are exported, for example ``eu-north1``. The default is the region of the project."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
         *,
         params: ExportParams | None | _UnsetType = ...,
         parent_id: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -379,6 +388,14 @@ class ListExportsRequest(_Message):
     def order_by(self, value: OrderBy | None) -> None:
         """Set or clear the generated ``order_by`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """The region in which to list log exports."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -387,6 +404,43 @@ class ListExportsRequest(_Message):
         page_token: _builtins.str | None | _UnsetType = ...,
         page_size: _builtins.int | None | _UnsetType = ...,
         order_by: OrderBy | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListExportsAggregatedRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str:
+        """Project ID whose export operations are listed."""
+        ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str:
+        """Listing continuation token. Pass an empty string to start listing from the first page."""
+        ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int:
+        """Maximum number of export operations to return in a single response page."""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -865,6 +919,11 @@ class LogExportServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operat
     ) -> _Request[ListExportsRequest, ListExportsResponse]:
         """Lists export operations within the specified parent.\n\nThe request object is returned without starting the RPC."""
         ...
+    def list_exports_aggregated(
+        self, request: ListExportsAggregatedRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListExportsAggregatedRequest, ListExportsResponse]:
+        """Lists export operations within the specified parent across available regions.\nThe newest operations come first.\n\nThe request object is returned without starting the RPC."""
+        ...
     def cancel_export_logs(
         self, request: CancelExportLogsRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[CancelExportLogsRequest, _type_google_protobuf_Empty]:
@@ -912,6 +971,7 @@ __all__ = [
     "ExportStatus",
     "GetExportInfoRequest",
     "GetStreamRequest",
+    "ListExportsAggregatedRequest",
     "ListExportsRequest",
     "ListExportsResponse",
     "ListStreamsRequest",

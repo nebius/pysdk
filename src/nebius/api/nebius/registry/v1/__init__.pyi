@@ -351,6 +351,52 @@ class ListRegistriesRequest(_Message):
     def filter(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``filter`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        filter: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedRegistriesRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str: ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int: ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str: ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
+    def filter(self) -> _builtins.str: ...
+    @filter.setter
+    def filter(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``filter`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -490,6 +536,11 @@ class RegistryServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operati
     ) -> _Request[ListRegistriesRequest, ListRegistriesResponse]:
         """The request object is returned without starting the RPC."""
         ...
+    def list_aggregated(
+        self, request: ListAggregatedRegistriesRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedRegistriesRequest, ListRegistriesResponse]:
+        """Lists registries within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."""
+        ...
     def create(
         self, request: CreateRegistryRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[CreateRegistryRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
@@ -514,6 +565,7 @@ __all__ = [
     "DeleteRegistryRequest",
     "GetArtifactRequest",
     "GetRegistryRequest",
+    "ListAggregatedRegistriesRequest",
     "ListArtifactsRequest",
     "ListArtifactsResponse",
     "ListRegistriesRequest",

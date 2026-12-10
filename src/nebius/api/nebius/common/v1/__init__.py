@@ -49,7 +49,7 @@ _register_file(
 )
 _register_file(
     "nebius/common/v1/metadata.proto",
-    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xa4\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"X\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04nameBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
+    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xc3\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\x07R\x06region\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"p\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06regionBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
 )
 _register_file(
     "google/protobuf/any.proto",
@@ -404,6 +404,7 @@ ResourceMetadata = _message_class(
         "labels": "labels",
         "name": "name",
         "parent_id": "parent_id",
+        "region": "region",
         "resource_version": "resource_version",
         "updated_at": "updated_at",
     },
@@ -414,6 +415,7 @@ ResourceMetadata = _message_class(
         "labels": "Labels associated with the resource.",
         "name": "Human-readable name for the resource.",
         "parent_id": "Identifier of the parent resource to which the resource belongs.",
+        "region": "Resource region, such as ``eu-north1`` or ``us-central1``.\nApplicable when ``parent_id`` is a project ID.\nIf omitted, the project's default region is used.",
         "resource_version": "Version of the resource for safe concurrent modifications and consistent reads.\nPositive and monotonically increases on each resource spec change (but *not* on each change of the\nresource's container(s) or status).\nService allows zero value or current.",
         "updated_at": "Timestamp indicating when the resource was last updated.",
     },
@@ -421,6 +423,7 @@ ResourceMetadata = _message_class(
     message_deprecation_details="",
     field_deprecation_details={},
     enum_value_deprecations={},
+    immutable_fields=["region"],
 )
 ResourceMetadata.__module__ = __name__
 
@@ -429,9 +432,11 @@ ResourceMetadata.__doc__ = "Common resource metadata."
 GetByNameRequest = _message_class(
     "nebius.common.v1.GetByNameRequest",
     "GetByNameRequest",
-    {"name": "name", "parent_id": "parent_id"},
+    {"name": "name", "parent_id": "parent_id", "region": "region"},
     {},
-    {},
+    {
+        "region": "Region in which to search for the resource, such as ``eu-north1`` or ``us-central1``.\nApplicable when ``parent_id`` is a project ID.\nIf omitted, the project's region is used."
+    },
     {},
     message_deprecation_details="",
     field_deprecation_details={},
@@ -439,7 +444,7 @@ GetByNameRequest = _message_class(
 )
 GetByNameRequest.__module__ = __name__
 
-GetByNameRequest.__doc__ = "This message is used as the request for the ``GetByName`` method in services supporting uniqueness\nof ``ResourceMetadata.name`` within tuple (scope) <resource\\_type, ``parent_id``>."
+GetByNameRequest.__doc__ = "This message is used as the request for the ``GetByName`` method in services supporting uniqueness\nof ``ResourceMetadata.name`` within tuple (scope) <resource\\_type, ``parent_id``, 'region'>.\n``region`` is applicable when ``parent_id`` is a project ID."
 
 Operation = _message_class(
     "nebius.common.v1.Operation",

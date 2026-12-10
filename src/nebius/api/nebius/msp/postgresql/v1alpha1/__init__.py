@@ -61,11 +61,11 @@ _register_file(
 )
 _register_file(
     "nebius/msp/postgresql/v1alpha1/backup_service.proto",
-    b'\n3nebius/msp/postgresql/v1alpha1/backup_service.proto\x12\x1enebius.msp.postgresql.v1alpha1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a&nebius/common/v1alpha1/operation.proto\x1a+nebius/msp/postgresql/v1alpha1/backup.proto"m\n\x10GetBackupRequest\x124\n\ncluster_id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\tclusterId\x12#\n\tbackup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08backupId"\x8a\x01\n\x12ListBackupsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12$\n\tpage_size\x18\x02 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x98\x01\n\x1bListBackupsByClusterRequest\x124\n\ncluster_id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\tclusterId\x12$\n\tpage_size\x18\x02 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x7f\n\x13ListBackupsResponse\x12@\n\x07backups\x18\x01 \x03(\x0b2&.nebius.msp.postgresql.v1alpha1.BackupR\x07backups\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"K\n\x13CreateBackupRequest\x124\n\ncluster_id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\tclusterId"p\n\x13DeleteBackupRequest\x124\n\ncluster_id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\tclusterId\x12#\n\tbackup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08backupId2\xc2\x04\n\rBackupService\x12_\n\x03Get\x120.nebius.msp.postgresql.v1alpha1.GetBackupRequest\x1a&.nebius.msp.postgresql.v1alpha1.Backup\x12o\n\x04List\x122.nebius.msp.postgresql.v1alpha1.ListBackupsRequest\x1a3.nebius.msp.postgresql.v1alpha1.ListBackupsResponse\x12\x87\x01\n\rListByCluster\x12;.nebius.msp.postgresql.v1alpha1.ListBackupsByClusterRequest\x1a3.nebius.msp.postgresql.v1alpha1.ListBackupsResponse"\x04\xeaJ\x01\x03\x12`\n\x06Create\x123.nebius.msp.postgresql.v1alpha1.CreateBackupRequest\x1a!.nebius.common.v1alpha1.Operation\x12`\n\x06Delete\x123.nebius.msp.postgresql.v1alpha1.DeleteBackupRequest\x1a!.nebius.common.v1alpha1.Operation\x1a\x11\xbaJ\x0epostgresql.mspB{\n%ai.nebius.pub.msp.postgresql.v1alpha1B\x12BackupServiceProtoP\x01Z<github.com/nebius/gosdk/proto/nebius/msp/postgresql/v1alpha1b\x06proto3',
+    b'\n3nebius/msp/postgresql/v1alpha1/backup_service.proto\x12\x1enebius.msp.postgresql.v1alpha1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a&nebius/common/v1alpha1/operation.proto\x1a+nebius/msp/postgresql/v1alpha1/backup.proto"m\n\x10GetBackupRequest\x124\n\ncluster_id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\tclusterId\x12#\n\tbackup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08backupId"\xa2\x01\n\x12ListBackupsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12$\n\tpage_size\x18\x02 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06region\x18\x04 \x01(\tR\x06region"\x94\x01\n\x1cListAggregatedBackupsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12$\n\tpage_size\x18\x02 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x98\x01\n\x1bListBackupsByClusterRequest\x124\n\ncluster_id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\tclusterId\x12$\n\tpage_size\x18\x02 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x7f\n\x13ListBackupsResponse\x12@\n\x07backups\x18\x01 \x03(\x0b2&.nebius.msp.postgresql.v1alpha1.BackupR\x07backups\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"K\n\x13CreateBackupRequest\x124\n\ncluster_id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\tclusterId"p\n\x13DeleteBackupRequest\x124\n\ncluster_id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\tclusterId\x12#\n\tbackup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08backupId2\xc8\x05\n\rBackupService\x12_\n\x03Get\x120.nebius.msp.postgresql.v1alpha1.GetBackupRequest\x1a&.nebius.msp.postgresql.v1alpha1.Backup\x12o\n\x04List\x122.nebius.msp.postgresql.v1alpha1.ListBackupsRequest\x1a3.nebius.msp.postgresql.v1alpha1.ListBackupsResponse\x12\x83\x01\n\x0eListAggregated\x12<.nebius.msp.postgresql.v1alpha1.ListAggregatedBackupsRequest\x1a3.nebius.msp.postgresql.v1alpha1.ListBackupsResponse\x12\x87\x01\n\rListByCluster\x12;.nebius.msp.postgresql.v1alpha1.ListBackupsByClusterRequest\x1a3.nebius.msp.postgresql.v1alpha1.ListBackupsResponse"\x04\xeaJ\x01\x03\x12`\n\x06Create\x123.nebius.msp.postgresql.v1alpha1.CreateBackupRequest\x1a!.nebius.common.v1alpha1.Operation\x12`\n\x06Delete\x123.nebius.msp.postgresql.v1alpha1.DeleteBackupRequest\x1a!.nebius.common.v1alpha1.Operation\x1a\x11\xbaJ\x0epostgresql.mspB{\n%ai.nebius.pub.msp.postgresql.v1alpha1B\x12BackupServiceProtoP\x01Z<github.com/nebius/gosdk/proto/nebius/msp/postgresql/v1alpha1b\x06proto3',
 )
 _register_file(
     "nebius/common/v1/metadata.proto",
-    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xa4\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"X\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04nameBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
+    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xc3\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\x07R\x06region\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"p\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06regionBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
 )
 _register_file(
     "nebius/msp/postgresql/v1alpha1/config/postgresql.proto",
@@ -89,7 +89,7 @@ _register_file(
 )
 _register_file(
     "nebius/msp/postgresql/v1alpha1/cluster_service.proto",
-    b'\n4nebius/msp/postgresql/v1alpha1/cluster_service.proto\x12\x1enebius.msp.postgresql.v1alpha1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a&nebius/common/v1alpha1/operation.proto\x1a,nebius/msp/postgresql/v1alpha1/cluster.proto":\n\x11GetClusterRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\x02id"h\n\x1aGetClusterForBackupRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\x02id\x12#\n\tbackup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08backupId"\x82\x01\n\x13ListClustersRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x83\x01\n\x14ListClustersResponse\x12C\n\x08clusters\x18\x01 \x03(\x0b2\'.nebius.msp.postgresql.v1alpha1.ClusterR\x08clusters\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\xb3\x01\n\x14CreateClusterRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12G\n\x04spec\x18\x02 \x01(\x0b2+.nebius.msp.postgresql.v1alpha1.ClusterSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"\xdd\x02\n\x15RestoreClusterRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12G\n\x04spec\x18\x02 \x01(\x0b2+.nebius.msp.postgresql.v1alpha1.ClusterSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12#\n\tbackup_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08backupId\x12A\n\x11source_cluster_id\x18\x04 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\x0fsourceClusterId\x12?\n\rrecovery_time\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampR\x0crecoveryTime"7\n\x14DeleteClusterRequest\x12\x1f\n\x02id\x18\x01 \x01(\tB\x0f\xe2J\x0c\n\npostgresqlR\x02id"\x9f\x01\n\x14UpdateClusterRequest\x12F\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x06\xbaH\x03\xc8\x01\x01R\x08metadata\x12?\n\x04spec\x18\x02 \x01(\x0b2+.nebius.msp.postgresql.v1alpha1.ClusterSpecR\x04spec";\n\x12StopClusterRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\x02id"<\n\x13StartClusterRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\x02id2\x96\x08\n\x0eClusterService\x12a\n\x03Get\x121.nebius.msp.postgresql.v1alpha1.GetClusterRequest\x1a\'.nebius.msp.postgresql.v1alpha1.Cluster\x12X\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\'.nebius.msp.postgresql.v1alpha1.Cluster\x12s\n\x0cGetForBackup\x12:.nebius.msp.postgresql.v1alpha1.GetClusterForBackupRequest\x1a\'.nebius.msp.postgresql.v1alpha1.Cluster\x12q\n\x04List\x123.nebius.msp.postgresql.v1alpha1.ListClustersRequest\x1a4.nebius.msp.postgresql.v1alpha1.ListClustersResponse\x12a\n\x06Create\x124.nebius.msp.postgresql.v1alpha1.CreateClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12a\n\x06Delete\x124.nebius.msp.postgresql.v1alpha1.DeleteClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12a\n\x06Update\x124.nebius.msp.postgresql.v1alpha1.UpdateClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12c\n\x07Restore\x125.nebius.msp.postgresql.v1alpha1.RestoreClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12]\n\x04Stop\x122.nebius.msp.postgresql.v1alpha1.StopClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12_\n\x05Start\x123.nebius.msp.postgresql.v1alpha1.StartClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x1a\x11\xbaJ\x0epostgresql.mspB|\n%ai.nebius.pub.msp.postgresql.v1alpha1B\x13ClusterServiceProtoP\x01Z<github.com/nebius/gosdk/proto/nebius/msp/postgresql/v1alpha1b\x06proto3',
+    b'\n4nebius/msp/postgresql/v1alpha1/cluster_service.proto\x12\x1enebius.msp.postgresql.v1alpha1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a&nebius/common/v1alpha1/operation.proto\x1a,nebius/msp/postgresql/v1alpha1/cluster.proto":\n\x11GetClusterRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\x02id"h\n\x1aGetClusterForBackupRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\x02id\x12#\n\tbackup_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08backupId"\x9a\x01\n\x13ListClustersRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06region\x18\x04 \x01(\tR\x06region"\x8c\x01\n\x1dListAggregatedClustersRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x83\x01\n\x14ListClustersResponse\x12C\n\x08clusters\x18\x01 \x03(\x0b2\'.nebius.msp.postgresql.v1alpha1.ClusterR\x08clusters\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\xb3\x01\n\x14CreateClusterRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12G\n\x04spec\x18\x02 \x01(\x0b2+.nebius.msp.postgresql.v1alpha1.ClusterSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"\xdd\x02\n\x15RestoreClusterRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12G\n\x04spec\x18\x02 \x01(\x0b2+.nebius.msp.postgresql.v1alpha1.ClusterSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12#\n\tbackup_id\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08backupId\x12A\n\x11source_cluster_id\x18\x04 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\x0fsourceClusterId\x12?\n\rrecovery_time\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampR\x0crecoveryTime"7\n\x14DeleteClusterRequest\x12\x1f\n\x02id\x18\x01 \x01(\tB\x0f\xe2J\x0c\n\npostgresqlR\x02id"\x9f\x01\n\x14UpdateClusterRequest\x12F\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x06\xbaH\x03\xc8\x01\x01R\x08metadata\x12?\n\x04spec\x18\x02 \x01(\x0b2+.nebius.msp.postgresql.v1alpha1.ClusterSpecR\x04spec";\n\x12StopClusterRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\x02id"<\n\x13StartClusterRequest\x12%\n\x02id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\npostgresqlR\x02id2\x9e\t\n\x0eClusterService\x12a\n\x03Get\x121.nebius.msp.postgresql.v1alpha1.GetClusterRequest\x1a\'.nebius.msp.postgresql.v1alpha1.Cluster\x12X\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\'.nebius.msp.postgresql.v1alpha1.Cluster\x12s\n\x0cGetForBackup\x12:.nebius.msp.postgresql.v1alpha1.GetClusterForBackupRequest\x1a\'.nebius.msp.postgresql.v1alpha1.Cluster\x12q\n\x04List\x123.nebius.msp.postgresql.v1alpha1.ListClustersRequest\x1a4.nebius.msp.postgresql.v1alpha1.ListClustersResponse\x12\x85\x01\n\x0eListAggregated\x12=.nebius.msp.postgresql.v1alpha1.ListAggregatedClustersRequest\x1a4.nebius.msp.postgresql.v1alpha1.ListClustersResponse\x12a\n\x06Create\x124.nebius.msp.postgresql.v1alpha1.CreateClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12a\n\x06Delete\x124.nebius.msp.postgresql.v1alpha1.DeleteClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12a\n\x06Update\x124.nebius.msp.postgresql.v1alpha1.UpdateClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12c\n\x07Restore\x125.nebius.msp.postgresql.v1alpha1.RestoreClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12]\n\x04Stop\x122.nebius.msp.postgresql.v1alpha1.StopClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12_\n\x05Start\x123.nebius.msp.postgresql.v1alpha1.StartClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x1a\x11\xbaJ\x0epostgresql.mspB|\n%ai.nebius.pub.msp.postgresql.v1alpha1B\x13ClusterServiceProtoP\x01Z<github.com/nebius/gosdk/proto/nebius/msp/postgresql/v1alpha1b\x06proto3',
 )
 
 Backup = _message_class(
@@ -139,12 +139,13 @@ GetBackupRequest.__module__ = __name__
 ListBackupsRequest = _message_class(
     "nebius.msp.postgresql.v1alpha1.ListBackupsRequest",
     "ListBackupsRequest",
-    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id", "region": "region"},
     {},
     {
         "page_size": "Maximum number of backups to return. Defaults to 100. Values above 1000 are reduced to 1000.",
         "page_token": "Token from the previous response. Keep the project and region unchanged when continuing.",
         "parent_id": "Identifier of IAM container to list backups from.",
+        "region": "Region in which to list backups, such as ``eu-north1`` or ``us-central1``.",
     },
     {},
     message_deprecation_details="",
@@ -152,6 +153,23 @@ ListBackupsRequest = _message_class(
     enum_value_deprecations={},
 )
 ListBackupsRequest.__module__ = __name__
+
+ListAggregatedBackupsRequest = _message_class(
+    "nebius.msp.postgresql.v1alpha1.ListAggregatedBackupsRequest",
+    "ListAggregatedBackupsRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {},
+    {
+        "page_size": "Maximum number of backups to return in the response.",
+        "page_token": "Token for the next page of aggregated results.",
+        "parent_id": "ID of the IAM container whose backups to list.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListAggregatedBackupsRequest.__module__ = __name__
 
 ListBackupsByClusterRequest = _message_class(
     "nebius.msp.postgresql.v1alpha1.ListBackupsByClusterRequest",
@@ -438,12 +456,13 @@ GetClusterForBackupRequest.__module__ = __name__
 ListClustersRequest = _message_class(
     "nebius.msp.postgresql.v1alpha1.ListClustersRequest",
     "ListClustersRequest",
-    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id", "region": "region"},
     {},
     {
         "page_size": "Specifies the maximum number of items to return in the response.",
         "page_token": "Token for pagination, allowing the retrieval of the next set of results.",
         "parent_id": "Identifier of IAM container to list clusters from.",
+        "region": "Region in which to list clusters, such as ``eu-north1`` or ``us-central1``.",
     },
     {},
     message_deprecation_details="",
@@ -451,6 +470,23 @@ ListClustersRequest = _message_class(
     enum_value_deprecations={},
 )
 ListClustersRequest.__module__ = __name__
+
+ListAggregatedClustersRequest = _message_class(
+    "nebius.msp.postgresql.v1alpha1.ListAggregatedClustersRequest",
+    "ListAggregatedClustersRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {},
+    {
+        "page_size": "Maximum number of clusters to return in the response.",
+        "page_token": "Token for the next page of aggregated results.",
+        "parent_id": "ID of the IAM container whose regions to list.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListAggregatedClustersRequest.__module__ = __name__
 
 ListClustersResponse = _message_class(
     "nebius.msp.postgresql.v1alpha1.ListClustersResponse",
@@ -645,6 +681,17 @@ class BackupServiceClient(_ClientWithOperations):
             "List", request, _REGISTRY.message_class("nebius.msp.postgresql.v1alpha1.ListBackupsResponse"), **kwargs
         )
 
+    def list_aggregated(
+        self, request: ListAggregatedBackupsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedBackupsRequest, ListBackupsResponse]:
+        "Lists backups across the project's available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated",
+            request,
+            _REGISTRY.message_class("nebius.msp.postgresql.v1alpha1.ListBackupsResponse"),
+            **kwargs,
+        )
+
     def list_by_cluster(
         self, request: ListBackupsByClusterRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListBackupsByClusterRequest, ListBackupsResponse]:
@@ -782,6 +829,17 @@ class ClusterServiceClient(_ClientWithOperations):
         "Lists PostgreSQL clusters within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.msp.postgresql.v1alpha1.ListClustersResponse"), **kwargs
+        )
+
+    def list_aggregated(
+        self, request: ListAggregatedClustersRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedClustersRequest, ListClustersResponse]:
+        "Lists PostgreSQL clusters within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated",
+            request,
+            _REGISTRY.message_class("nebius.msp.postgresql.v1alpha1.ListClustersResponse"),
+            **kwargs,
         )
 
     def create(
@@ -934,6 +992,8 @@ __all__ = [
     "GetBackupRequest",
     "GetClusterForBackupRequest",
     "GetClusterRequest",
+    "ListAggregatedBackupsRequest",
+    "ListAggregatedClustersRequest",
     "ListBackupsByClusterRequest",
     "ListBackupsRequest",
     "ListBackupsResponse",

@@ -172,6 +172,51 @@ class ListBackupsRequest(_Message):
     def page_token(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``page_token`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list backups, such as ``eu-north1`` or ``us-central1``."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedBackupsRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str:
+        """ID of the IAM container whose backups to list."""
+        ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int:
+        """Maximum number of backups to return in the response."""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str:
+        """Token for the next page of aggregated results."""
+        ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -743,6 +788,51 @@ class ListClustersRequest(_Message):
     def page_token(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``page_token`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list clusters, such as ``eu-north1`` or ``us-central1``."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedClustersRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str:
+        """ID of the IAM container whose regions to list."""
+        ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int:
+        """Maximum number of clusters to return in the response."""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str:
+        """Token for the next page of aggregated results."""
+        ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -976,6 +1066,11 @@ class BackupServiceClient(_ClientWithOperations[_type_nebius_common_v1alpha1_Ope
     ) -> _Request[ListBackupsRequest, ListBackupsResponse]:
         """Retrieves the list of PostgreSQL Cluster backups by project.\n\nThe request object is returned without starting the RPC."""
         ...
+    def list_aggregated(
+        self, request: ListAggregatedBackupsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedBackupsRequest, ListBackupsResponse]:
+        """Lists backups across the project's available regions.\n\nThe request object is returned without starting the RPC."""
+        ...
     def list_by_cluster(
         self, request: ListBackupsByClusterRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListBackupsByClusterRequest, ListBackupsResponse]:
@@ -1013,6 +1108,11 @@ class ClusterServiceClient(_ClientWithOperations[_type_nebius_common_v1alpha1_Op
         self, request: ListClustersRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListClustersRequest, ListClustersResponse]:
         """Lists PostgreSQL clusters within the specified parent.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def list_aggregated(
+        self, request: ListAggregatedClustersRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedClustersRequest, ListClustersResponse]:
+        """Lists PostgreSQL clusters within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."""
         ...
     def create(
         self, request: CreateClusterRequest, **kwargs: _Unpack[_RequestKwargs]
@@ -1065,6 +1165,8 @@ __all__ = [
     "GetBackupRequest",
     "GetClusterForBackupRequest",
     "GetClusterRequest",
+    "ListAggregatedBackupsRequest",
+    "ListAggregatedClustersRequest",
     "ListBackupsByClusterRequest",
     "ListBackupsRequest",
     "ListBackupsResponse",

@@ -755,6 +755,14 @@ class ResourceMetadata(_Message):
     def labels(self, value: _Mapping[_builtins.str, _builtins.str] | None) -> None:
         """Set or clear the generated ``labels`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Resource region, such as ``eu-north1`` or ``us-central1``.\nApplicable when ``parent_id`` is a project ID.\nIf omitted, the project's default region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -766,12 +774,13 @@ class ResourceMetadata(_Message):
         created_at: _datetime | _SerializableMessage | None | _UnsetType = ...,
         updated_at: _datetime | _SerializableMessage | None | _UnsetType = ...,
         labels: _Mapping[_builtins.str, _builtins.str] | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
 
 class GetByNameRequest(_Message):
-    """This message is used as the request for the ``GetByName`` method in services supporting uniqueness\nof ``ResourceMetadata.name`` within tuple (scope) <resource\\_type, ``parent_id``>."""
+    """This message is used as the request for the ``GetByName`` method in services supporting uniqueness\nof ``ResourceMetadata.name`` within tuple (scope) <resource\\_type, ``parent_id``, 'region'>.\n``region`` is applicable when ``parent_id`` is a project ID."""
     @property
     def parent_id(self) -> _builtins.str: ...
     @parent_id.setter
@@ -784,12 +793,21 @@ class GetByNameRequest(_Message):
     def name(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``name`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to search for the resource, such as ``eu-north1`` or ``us-central1``.\nApplicable when ``parent_id`` is a project ID.\nIf omitted, the project's region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
         *,
         parent_id: _builtins.str | None | _UnsetType = ...,
         name: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...

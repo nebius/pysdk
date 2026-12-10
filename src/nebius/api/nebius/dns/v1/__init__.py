@@ -45,7 +45,7 @@ _register_file(
 )
 _register_file(
     "nebius/common/v1/metadata.proto",
-    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xa4\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"X\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04nameBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
+    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xc3\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\x07R\x06region\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"p\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06regionBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
 )
 _register_file(
     "nebius/dns/v1/record.proto",
@@ -73,11 +73,11 @@ _register_file(
 )
 _register_file(
     "nebius/dns/v1/zone.proto",
-    b'\n\x18nebius/dns/v1/zone.proto\x12\rnebius.dns.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto"\xb4\x01\n\x04Zone\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x12+\n\x04spec\x18\x02 \x01(\x0b2\x17.nebius.dns.v1.ZoneSpecR\x04spec\x121\n\x06status\x18\x03 \x01(\x0b2\x19.nebius.dns.v1.ZoneStatusR\x06status"\xda\x02\n\x08ZoneSpec\x12\xd9\x01\n\x0bdomain_name\x18\x01 \x01(\tB\xb7\x01\xbaH\xaf\x01\xba\x01\xa8\x01\n\x12domain_name_format\x12Tdomain_name must be a fully-qualified domain name with \'.\' at the end, e.g. \'x.y.z.\'\x1a<size(this) < 253 && this.matches(\'^[a-z0-9][-a-z0-9.]*[.]$\')\xc8\x01\x01\xbaJ\x01\x02R\ndomainName\x12/\n\x03vpc\x18\x0c \x01(\x0b2\x1b.nebius.dns.v1.VpcZoneScopeH\x00R\x03vpc\x121\n\x08soa_spec\x18\x1e \x01(\x0b2\x16.nebius.dns.v1.SoaSpecR\x07soaSpecB\x0e\n\x05scope\x12\x05\xbaH\x02\x08\x01"W\n\x0cVpcZoneScope\x12G\n\x12primary_network_id\x18\x01 \x01(\tB\x19\xbaH\x03\xc8\x01\x01\xbaJ\x01\x02\xe2J\x0c\n\nvpcnetworkR\x10primaryNetworkId",\n\x07SoaSpec\x12!\n\x0cnegative_ttl\x18\x1e \x01(\x03R\x0bnegativeTtl"Q\n\nZoneStatus\x12!\n\x0crecord_count\x18\x14 \x01(\x03R\x0brecordCount\x12 \n\x0breconciling\x18d \x01(\x08R\x0breconciling"h\n\x0eGetZoneRequest\x12"\n\x02id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07dnszoneR\x02id\x122\n\x10resource_version\x18\x02 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion"\x7f\n\x10ListZonesRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"f\n\x11ListZonesResponse\x12)\n\x05items\x18\x01 \x03(\x0b2\x13.nebius.dns.v1.ZoneR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\x95\x03\n\x11CreateZoneRequest\x12\xca\x02\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x89\x02\xbaH\xf9\x01\xba\x01\xf2\x01\n\rmetadata_name\x12\xa2\x01metadata.name must start and end with a letter a-z or a digit 0-9, contain only letters a-z, digits 0-9 and hyphens, and have a length between 1 and 63 characters\x1a<this.name.matches(\'^|[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$\')\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x123\n\x04spec\x18\x02 \x01(\x0b2\x17.nebius.dns.v1.ZoneSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"\x8a\x03\n\x11UpdateZoneRequest\x12\xc7\x02\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x86\x02\xbaH\xf6\x01\xba\x01\xf2\x01\n\rmetadata_name\x12\xa2\x01metadata.name must start and end with a letter a-z or a digit 0-9, contain only letters a-z, digits 0-9 and hyphens, and have a length between 1 and 63 characters\x1a<this.name.matches(\'^|[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$\')\xe2J\t\x12\x07projectR\x08metadata\x12+\n\x04spec\x18\x02 \x01(\x0b2\x17.nebius.dns.v1.ZoneSpecR\x04spec"k\n\x11DeleteZoneRequest\x12"\n\x02id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07dnszoneR\x02id\x122\n\x10resource_version\x18\x02 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersionBP\n\x14ai.nebius.pub.dns.v1B\tZoneProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/dns/v1b\x06proto3',
+    b'\n\x18nebius/dns/v1/zone.proto\x12\rnebius.dns.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto"\xb4\x01\n\x04Zone\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x12+\n\x04spec\x18\x02 \x01(\x0b2\x17.nebius.dns.v1.ZoneSpecR\x04spec\x121\n\x06status\x18\x03 \x01(\x0b2\x19.nebius.dns.v1.ZoneStatusR\x06status"\xda\x02\n\x08ZoneSpec\x12\xd9\x01\n\x0bdomain_name\x18\x01 \x01(\tB\xb7\x01\xbaH\xaf\x01\xba\x01\xa8\x01\n\x12domain_name_format\x12Tdomain_name must be a fully-qualified domain name with \'.\' at the end, e.g. \'x.y.z.\'\x1a<size(this) < 253 && this.matches(\'^[a-z0-9][-a-z0-9.]*[.]$\')\xc8\x01\x01\xbaJ\x01\x02R\ndomainName\x12/\n\x03vpc\x18\x0c \x01(\x0b2\x1b.nebius.dns.v1.VpcZoneScopeH\x00R\x03vpc\x121\n\x08soa_spec\x18\x1e \x01(\x0b2\x16.nebius.dns.v1.SoaSpecR\x07soaSpecB\x0e\n\x05scope\x12\x05\xbaH\x02\x08\x01"W\n\x0cVpcZoneScope\x12G\n\x12primary_network_id\x18\x01 \x01(\tB\x19\xbaH\x03\xc8\x01\x01\xbaJ\x01\x02\xe2J\x0c\n\nvpcnetworkR\x10primaryNetworkId",\n\x07SoaSpec\x12!\n\x0cnegative_ttl\x18\x1e \x01(\x03R\x0bnegativeTtl"Q\n\nZoneStatus\x12!\n\x0crecord_count\x18\x14 \x01(\x03R\x0brecordCount\x12 \n\x0breconciling\x18d \x01(\x08R\x0breconciling"h\n\x0eGetZoneRequest\x12"\n\x02id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07dnszoneR\x02id\x122\n\x10resource_version\x18\x02 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion"\x97\x01\n\x10ListZonesRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06region\x18\x04 \x01(\tR\x06region"\x89\x01\n\x1aListAggregatedZonesRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"f\n\x11ListZonesResponse\x12)\n\x05items\x18\x01 \x03(\x0b2\x13.nebius.dns.v1.ZoneR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\x95\x03\n\x11CreateZoneRequest\x12\xca\x02\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x89\x02\xbaH\xf9\x01\xba\x01\xf2\x01\n\rmetadata_name\x12\xa2\x01metadata.name must start and end with a letter a-z or a digit 0-9, contain only letters a-z, digits 0-9 and hyphens, and have a length between 1 and 63 characters\x1a<this.name.matches(\'^|[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$\')\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x123\n\x04spec\x18\x02 \x01(\x0b2\x17.nebius.dns.v1.ZoneSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"\x8a\x03\n\x11UpdateZoneRequest\x12\xc7\x02\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x86\x02\xbaH\xf6\x01\xba\x01\xf2\x01\n\rmetadata_name\x12\xa2\x01metadata.name must start and end with a letter a-z or a digit 0-9, contain only letters a-z, digits 0-9 and hyphens, and have a length between 1 and 63 characters\x1a<this.name.matches(\'^|[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$\')\xe2J\t\x12\x07projectR\x08metadata\x12+\n\x04spec\x18\x02 \x01(\x0b2\x17.nebius.dns.v1.ZoneSpecR\x04spec"k\n\x11DeleteZoneRequest\x12"\n\x02id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07dnszoneR\x02id\x122\n\x10resource_version\x18\x02 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersionBP\n\x14ai.nebius.pub.dns.v1B\tZoneProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/dns/v1b\x06proto3',
 )
 _register_file(
     "nebius/dns/v1/zone_service.proto",
-    b'\n nebius/dns/v1/zone_service.proto\x12\rnebius.dns.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a\x18nebius/dns/v1/zone.proto"\x8d\x01\n\x19ListZonesByNetworkRequest\x124\n\nnetwork_id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\nvpcnetworkR\tnetworkId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken2\x9f\x04\n\x0bZoneService\x129\n\x03Get\x12\x1d.nebius.dns.v1.GetZoneRequest\x1a\x13.nebius.dns.v1.Zone\x12D\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x13.nebius.dns.v1.Zone\x12I\n\x04List\x12\x1f.nebius.dns.v1.ListZonesRequest\x1a .nebius.dns.v1.ListZonesResponse\x12a\n\rListByNetwork\x12(.nebius.dns.v1.ListZonesByNetworkRequest\x1a .nebius.dns.v1.ListZonesResponse"\x04\xeaJ\x01\x03\x12G\n\x06Create\x12 .nebius.dns.v1.CreateZoneRequest\x1a\x1b.nebius.common.v1.Operation\x12G\n\x06Update\x12 .nebius.dns.v1.UpdateZoneRequest\x1a\x1b.nebius.common.v1.Operation\x12G\n\x06Delete\x12 .nebius.dns.v1.DeleteZoneRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x06\xbaJ\x03dnsBW\n\x14ai.nebius.pub.dns.v1B\x10ZoneServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/dns/v1b\x06proto3',
+    b'\n nebius/dns/v1/zone_service.proto\x12\rnebius.dns.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a\x18nebius/dns/v1/zone.proto"\x8d\x01\n\x19ListZonesByNetworkRequest\x124\n\nnetwork_id\x18\x01 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\nvpcnetworkR\tnetworkId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken2\xfe\x04\n\x0bZoneService\x129\n\x03Get\x12\x1d.nebius.dns.v1.GetZoneRequest\x1a\x13.nebius.dns.v1.Zone\x12D\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x13.nebius.dns.v1.Zone\x12I\n\x04List\x12\x1f.nebius.dns.v1.ListZonesRequest\x1a .nebius.dns.v1.ListZonesResponse\x12]\n\x0eListAggregated\x12).nebius.dns.v1.ListAggregatedZonesRequest\x1a .nebius.dns.v1.ListZonesResponse\x12a\n\rListByNetwork\x12(.nebius.dns.v1.ListZonesByNetworkRequest\x1a .nebius.dns.v1.ListZonesResponse"\x04\xeaJ\x01\x03\x12G\n\x06Create\x12 .nebius.dns.v1.CreateZoneRequest\x1a\x1b.nebius.common.v1.Operation\x12G\n\x06Update\x12 .nebius.dns.v1.UpdateZoneRequest\x1a\x1b.nebius.common.v1.Operation\x12G\n\x06Delete\x12 .nebius.dns.v1.DeleteZoneRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x06\xbaJ\x03dnsBW\n\x14ai.nebius.pub.dns.v1B\x10ZoneServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/dns/v1b\x06proto3',
 )
 
 Record = _message_class(
@@ -395,6 +395,26 @@ GetZoneRequest.__doc__ = "Request to get the DNS zone by its ID and, optionally,
 ListZonesRequest = _message_class(
     "nebius.dns.v1.ListZonesRequest",
     "ListZonesRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id", "region": "region"},
+    {},
+    {
+        "page_size": "Page size\nIf not specified or set to ``0``, a default page size of ``100`` will be used",
+        "page_token": "An opaque listing continuation token\n\n* If not specified or empty, the first page of results will be returned\n* If specified, the next page of results (as identified by the token) will be returned",
+        "parent_id": "Parent IAM container ID",
+        "region": "Region in which to list DNS zones, such as ``eu-north1`` or ``us-central1``.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListZonesRequest.__module__ = __name__
+
+ListZonesRequest.__doc__ = "Request to list DNS zones in the specified parent IAM container"
+
+ListAggregatedZonesRequest = _message_class(
+    "nebius.dns.v1.ListAggregatedZonesRequest",
+    "ListAggregatedZonesRequest",
     {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
     {},
     {
@@ -407,9 +427,9 @@ ListZonesRequest = _message_class(
     field_deprecation_details={},
     enum_value_deprecations={},
 )
-ListZonesRequest.__module__ = __name__
+ListAggregatedZonesRequest.__module__ = __name__
 
-ListZonesRequest.__doc__ = "Request to list DNS zones in the specified parent IAM container"
+ListAggregatedZonesRequest.__doc__ = "Request to aggregated list DNS zones in the specified parent IAM container"
 
 ListZonesResponse = _message_class(
     "nebius.dns.v1.ListZonesResponse",
@@ -689,6 +709,14 @@ class ZoneServiceClient(_ClientWithOperations):
         "Lists DNS zones within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request("List", request, _REGISTRY.message_class("nebius.dns.v1.ListZonesResponse"), **kwargs)
 
+    def list_aggregated(
+        self, request: ListAggregatedZonesRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedZonesRequest, ListZonesResponse]:
+        "Lists DNS zones within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated", request, _REGISTRY.message_class("nebius.dns.v1.ListZonesResponse"), **kwargs
+        )
+
     def list_by_network(
         self, request: ListZonesByNetworkRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListZonesByNetworkRequest, ListZonesResponse]:
@@ -762,6 +790,7 @@ __all__ = [
     "DeleteZoneRequest",
     "GetRecordRequest",
     "GetZoneRequest",
+    "ListAggregatedZonesRequest",
     "ListRecordsRequest",
     "ListRecordsResponse",
     "ListZonesByNetworkRequest",

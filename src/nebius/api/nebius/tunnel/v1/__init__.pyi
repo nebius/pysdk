@@ -233,6 +233,61 @@ class ListTunnelRequest(_Message):
     def filter(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``filter`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """The region to which the API routes the request."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        filter: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedTunnelsRequest(_Message):
+    """Request to list tunnels within a parent across all its regions."""
+    @property
+    def parent_id(self) -> _builtins.str:
+        """Identifier of the parent resource."""
+        ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int:
+        """Maximum number of items to return per page."""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str:
+        """Token for retrieving the next page of results."""
+        ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
+    def filter(self) -> _builtins.str:
+        """Filter expression for narrowing results."""
+        ...
+    @filter.setter
+    def filter(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``filter`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -355,6 +410,11 @@ class TunnelServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation
     ) -> _Request[ListTunnelRequest, ListTunnelsResponse]:
         """Lists all tunnels within a parent.\n\nThe request object is returned without starting the RPC."""
         ...
+    def list_aggregated(
+        self, request: ListAggregatedTunnelsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedTunnelsRequest, ListTunnelsResponse]:
+        """Lists tunnels within a parent across available regions.\n\nThe request object is returned without starting the RPC."""
+        ...
     def create(
         self, request: CreateTunnelRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[CreateTunnelRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
@@ -376,6 +436,7 @@ __all__ = [
     "CreateTunnelRequest",
     "DeleteTunnelRequest",
     "GetTunnelRequest",
+    "ListAggregatedTunnelsRequest",
     "ListTunnelRequest",
     "ListTunnelsResponse",
     "ServiceStatus",

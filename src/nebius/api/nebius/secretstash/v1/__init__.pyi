@@ -429,17 +429,80 @@ class GetSecretByNameRequest(_Message):
     def name(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``name`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to search for the secret, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
         *,
         parent_id: _builtins.str | None | _UnsetType = ...,
         name: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
 
 class ListSecretsRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str:
+        """ParentId of the secret to return."""
+        ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int:
+        """The maximum number of results per page to return. If the number of available\nresults is larger than [page\\_size], the service returns a [ListSecretsResponse.next\\_page\\_token]\nthat can be used to get the next page of results in subsequent list requests.\nDefault value: 100."""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str:
+        """Page token. To get the next page of results, set [page\\_token] to the\n[ListSecretsResponse.next\\_page\\_token] returned by a previous list request."""
+        ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
+    def show_scheduled_for_deletion(self) -> _builtins.bool:
+        """By default, List operation doesn't include resources that are scheduled for deletion.\nIf show\\_scheduled\\_for\\_deletion = true, the listing includes resources that are scheduled for deletion."""
+        ...
+    @show_scheduled_for_deletion.setter
+    def show_scheduled_for_deletion(self, value: _builtins.bool | None) -> None:
+        """Set or clear the generated ``show_scheduled_for_deletion`` field."""
+        ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list secrets, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        show_scheduled_for_deletion: _builtins.bool | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAggregatedSecretsRequest(_Message):
     @property
     def parent_id(self) -> _builtins.str:
         """ParentId of the secret to return."""
@@ -856,6 +919,11 @@ class SecretServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation
     ) -> _Request[ListSecretsRequest, ListSecretsResponse]:
         """Lists secrets in the specified parent. Excludes secret payloads.\n\nThe request object is returned without starting the RPC."""
         ...
+    def list_aggregated(
+        self, request: ListAggregatedSecretsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedSecretsRequest, ListSecretsResponse]:
+        """Lists secrets within the specified parent across available regions.\nExcludes secret payloads.\n\nThe request object is returned without starting the RPC."""
+        ...
     def delete(
         self, request: DeleteSecretRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[DeleteSecretRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
@@ -905,6 +973,7 @@ __all__ = [
     "GetSecretByNameRequest",
     "GetSecretRequest",
     "GetSecretVersionRequest",
+    "ListAggregatedSecretsRequest",
     "ListSecretVersionsRequest",
     "ListSecretVersionsResponse",
     "ListSecretsRequest",

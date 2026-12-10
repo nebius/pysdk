@@ -45,7 +45,7 @@ _register_file(
 )
 _register_file(
     "nebius/common/v1/metadata.proto",
-    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xa4\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"X\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04nameBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
+    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xc3\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\x07R\x06region\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"p\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06regionBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
 )
 _register_file(
     "nebius/msp/v1alpha1/cluster.proto",
@@ -69,7 +69,7 @@ _register_file(
 )
 _register_file(
     "nebius/msp/mlflow/v1alpha1/cluster_service.proto",
-    b'\n0nebius/msp/mlflow/v1alpha1/cluster_service.proto\x12\x1anebius.msp.mlflow.v1alpha1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a&nebius/common/v1alpha1/operation.proto\x1a(nebius/msp/mlflow/v1alpha1/cluster.proto"6\n\x11GetClusterRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06mlflowR\x02id"Z\n\x17GetClusterByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name"v\n\x13ListClustersRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x81\x01\n\x14ListClustersResponse\x12A\n\x05items\x18\x01 \x03(\x0b2#.nebius.msp.mlflow.v1alpha1.ClusterB\x06\xbaH\x03\xc8\x01\x01R\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\xd3\x02\n\x14CreateClusterRequest\x12F\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x06\xbaH\x03\xc8\x01\x01R\x08metadata\x12C\n\x04spec\x18\x02 \x01(\x0b2\'.nebius.msp.mlflow.v1alpha1.ClusterSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec:\xad\x01\xbaH\xa9\x01\x1aZ\n\x12metadata.parent_id\x12&metadata.parent_id should not be empty\x1a\x1chas(this.metadata.parent_id)\x1aK\n\rmetadata.name\x12!metadata.name should not be empty\x1a\x17has(this.metadata.name)"9\n\x14DeleteClusterRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06mlflowR\x02id"7\n\x12StopClusterRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06mlflowR\x02id"8\n\x13StartClusterRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06mlflowR\x02id2\xc2\x05\n\x0eClusterService\x12Y\n\x03Get\x12-.nebius.msp.mlflow.v1alpha1.GetClusterRequest\x1a#.nebius.msp.mlflow.v1alpha1.Cluster\x12e\n\tGetByName\x123.nebius.msp.mlflow.v1alpha1.GetClusterByNameRequest\x1a#.nebius.msp.mlflow.v1alpha1.Cluster\x12i\n\x04List\x12/.nebius.msp.mlflow.v1alpha1.ListClustersRequest\x1a0.nebius.msp.mlflow.v1alpha1.ListClustersResponse\x12]\n\x06Create\x120.nebius.msp.mlflow.v1alpha1.CreateClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12]\n\x06Delete\x120.nebius.msp.mlflow.v1alpha1.DeleteClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12Y\n\x04Stop\x12..nebius.msp.mlflow.v1alpha1.StopClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12[\n\x05Start\x12/.nebius.msp.mlflow.v1alpha1.StartClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x1a\r\xbaJ\nmlflow.mspBt\n!ai.nebius.pub.msp.mlflow.v1alpha1B\x13ClusterServiceProtoP\x01Z8github.com/nebius/gosdk/proto/nebius/msp/mlflow/v1alpha1b\x06proto3',
+    b'\n0nebius/msp/mlflow/v1alpha1/cluster_service.proto\x12\x1anebius.msp.mlflow.v1alpha1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a&nebius/common/v1alpha1/operation.proto\x1a(nebius/msp/mlflow/v1alpha1/cluster.proto"6\n\x11GetClusterRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06mlflowR\x02id"r\n\x17GetClusterByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06region"\x8e\x01\n\x13ListClustersRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06region\x18\x04 \x01(\tR\x06region"\x80\x01\n\x1dListAggregatedClustersRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x81\x01\n\x14ListClustersResponse\x12A\n\x05items\x18\x01 \x03(\x0b2#.nebius.msp.mlflow.v1alpha1.ClusterB\x06\xbaH\x03\xc8\x01\x01R\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\xd3\x02\n\x14CreateClusterRequest\x12F\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x06\xbaH\x03\xc8\x01\x01R\x08metadata\x12C\n\x04spec\x18\x02 \x01(\x0b2\'.nebius.msp.mlflow.v1alpha1.ClusterSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec:\xad\x01\xbaH\xa9\x01\x1aZ\n\x12metadata.parent_id\x12&metadata.parent_id should not be empty\x1a\x1chas(this.metadata.parent_id)\x1aK\n\rmetadata.name\x12!metadata.name should not be empty\x1a\x17has(this.metadata.name)"9\n\x14DeleteClusterRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06mlflowR\x02id"7\n\x12StopClusterRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06mlflowR\x02id"8\n\x13StartClusterRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06mlflowR\x02id2\xc1\x06\n\x0eClusterService\x12Y\n\x03Get\x12-.nebius.msp.mlflow.v1alpha1.GetClusterRequest\x1a#.nebius.msp.mlflow.v1alpha1.Cluster\x12e\n\tGetByName\x123.nebius.msp.mlflow.v1alpha1.GetClusterByNameRequest\x1a#.nebius.msp.mlflow.v1alpha1.Cluster\x12i\n\x04List\x12/.nebius.msp.mlflow.v1alpha1.ListClustersRequest\x1a0.nebius.msp.mlflow.v1alpha1.ListClustersResponse\x12}\n\x0eListAggregated\x129.nebius.msp.mlflow.v1alpha1.ListAggregatedClustersRequest\x1a0.nebius.msp.mlflow.v1alpha1.ListClustersResponse\x12]\n\x06Create\x120.nebius.msp.mlflow.v1alpha1.CreateClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12]\n\x06Delete\x120.nebius.msp.mlflow.v1alpha1.DeleteClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12Y\n\x04Stop\x12..nebius.msp.mlflow.v1alpha1.StopClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x12[\n\x05Start\x12/.nebius.msp.mlflow.v1alpha1.StartClusterRequest\x1a!.nebius.common.v1alpha1.Operation\x1a\r\xbaJ\nmlflow.mspBt\n!ai.nebius.pub.msp.mlflow.v1alpha1B\x13ClusterServiceProtoP\x01Z8github.com/nebius/gosdk/proto/nebius/msp/mlflow/v1alpha1b\x06proto3',
 )
 
 Cluster = _message_class(
@@ -178,9 +178,13 @@ GetClusterRequest.__module__ = __name__
 GetClusterByNameRequest = _message_class(
     "nebius.msp.mlflow.v1alpha1.GetClusterByNameRequest",
     "GetClusterByNameRequest",
-    {"name": "name", "parent_id": "parent_id"},
+    {"name": "name", "parent_id": "parent_id", "region": "region"},
     {},
-    {"name": "Name of the cluster.", "parent_id": "Identifier of IAM container to get cluster from."},
+    {
+        "name": "Name of the cluster.",
+        "parent_id": "Identifier of IAM container to get cluster from.",
+        "region": "Region in which to search for the resource, such as ``eu-north1`` or\n\\ ``us-central1``.\nIf omitted, the project's region is used.",
+    },
     {},
     message_deprecation_details="",
     field_deprecation_details={},
@@ -191,12 +195,13 @@ GetClusterByNameRequest.__module__ = __name__
 ListClustersRequest = _message_class(
     "nebius.msp.mlflow.v1alpha1.ListClustersRequest",
     "ListClustersRequest",
-    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id", "region": "region"},
     {},
     {
         "page_size": "Specifies the maximum number of items to return in the response. Default value is 100.",
         "page_token": "Token for pagination, allowing the retrieval of the next set of results.",
         "parent_id": "Identifier of IAM container to list clusters from.",
+        "region": "Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the project's region is used.",
     },
     {},
     message_deprecation_details="",
@@ -204,6 +209,23 @@ ListClustersRequest = _message_class(
     enum_value_deprecations={},
 )
 ListClustersRequest.__module__ = __name__
+
+ListAggregatedClustersRequest = _message_class(
+    "nebius.msp.mlflow.v1alpha1.ListAggregatedClustersRequest",
+    "ListAggregatedClustersRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {},
+    {
+        "page_size": "Maximum number of clusters to return in the response.",
+        "page_token": "Token for the next page of aggregated results.",
+        "parent_id": "ID of the IAM container whose regions to list.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListAggregatedClustersRequest.__module__ = __name__
 
 ListClustersResponse = _message_class(
     "nebius.msp.mlflow.v1alpha1.ListClustersResponse",
@@ -349,6 +371,17 @@ class ClusterServiceClient(_ClientWithOperations):
             "List", request, _REGISTRY.message_class("nebius.msp.mlflow.v1alpha1.ListClustersResponse"), **kwargs
         )
 
+    def list_aggregated(
+        self, request: ListAggregatedClustersRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedClustersRequest, ListClustersResponse]:
+        "Lists clusters within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated",
+            request,
+            _REGISTRY.message_class("nebius.msp.mlflow.v1alpha1.ListClustersResponse"),
+            **kwargs,
+        )
+
     def create(
         self, request: CreateClusterRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[CreateClusterRequest, _Operation[_REGISTRY.message_class("nebius.common.v1alpha1.Operation")]]:
@@ -445,6 +478,7 @@ __all__ = [
     "Endpoints",
     "GetClusterByNameRequest",
     "GetClusterRequest",
+    "ListAggregatedClustersRequest",
     "ListClustersRequest",
     "ListClustersResponse",
     "MlflowClusterStatus",

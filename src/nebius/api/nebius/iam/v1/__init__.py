@@ -49,7 +49,7 @@ _register_file(
 )
 _register_file(
     "nebius/common/v1/metadata.proto",
-    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xa4\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"X\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04nameBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
+    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xc3\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\x07R\x06region\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"p\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06regionBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
 )
 _register_file(
     "nebius/iam/v1/access_key.proto",
@@ -177,7 +177,7 @@ _register_file(
 )
 _register_file(
     "nebius/iam/v1/project_service.proto",
-    b'\n#nebius/iam/v1/project_service.proto\x12\rnebius.iam.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a\x1dnebius/iam/v1/container.proto"\x88\x01\n\x14CreateProjectRequest\x12>\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataR\x08metadata\x120\n\x04spec\x18\x02 \x01(\x0b2\x1c.nebius.iam.v1.ContainerSpecR\x04spec"#\n\x11GetProjectRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id"Z\n\x17GetProjectByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name"\x86\x01\n\x13ListProjectsRequest\x12\x1b\n\tparent_id\x18\x01 \x01(\tR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06filter\x18\x04 \x01(\tR\x06filter"\x88\x01\n\x14UpdateProjectRequest\x12>\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataR\x08metadata\x120\n\x04spec\x18\x02 \x01(\x0b2\x1c.nebius.iam.v1.ContainerSpecR\x04spec"n\n\x14ListProjectsResponse\x12.\n\x05items\x18\x01 \x03(\x0b2\x18.nebius.iam.v1.ContainerR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x8e\x05\n\x0eProjectService\x12J\n\x06Create\x12#.nebius.iam.v1.CreateProjectRequest\x1a\x1b.nebius.common.v1.Operation\x12A\n\x03Get\x12 .nebius.iam.v1.GetProjectRequest\x1a\x18.nebius.iam.v1.Container\x12M\n\tGetByName\x12&.nebius.iam.v1.GetProjectByNameRequest\x1a\x18.nebius.iam.v1.Container\x12O\n\x04List\x12".nebius.iam.v1.ListProjectsRequest\x1a#.nebius.iam.v1.ListProjectsResponse\x12J\n\x06Update\x12#.nebius.iam.v1.UpdateProjectRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x80\x02\xbaJ\x07cpl.iam\xd2J\xef\x01\n\n2026-12-16\x12wProject service v1 API is deprecated. Please use the v2 API instead. All projects remain accessible through the v2 API.\x1ahPlease use the \'iam v2 project\' command instead. All projects remain accessible through the new command.\x88\x02\x01BZ\n\x14ai.nebius.pub.iam.v1B\x13ProjectServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/iam/v1b\x06proto3',
+    b'\n#nebius/iam/v1/project_service.proto\x12\rnebius.iam.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a\x1dnebius/iam/v1/container.proto"\x88\x01\n\x14CreateProjectRequest\x12>\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataR\x08metadata\x120\n\x04spec\x18\x02 \x01(\x0b2\x1c.nebius.iam.v1.ContainerSpecR\x04spec"#\n\x11GetProjectRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id"Z\n\x17GetProjectByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name"\x86\x01\n\x13ListProjectsRequest\x12\x1b\n\tparent_id\x18\x01 \x01(\tR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06filter\x18\x04 \x01(\tR\x06filter"\x88\x01\n\x14UpdateProjectRequest\x12>\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataR\x08metadata\x120\n\x04spec\x18\x02 \x01(\x0b2\x1c.nebius.iam.v1.ContainerSpecR\x04spec"n\n\x14ListProjectsResponse\x12.\n\x05items\x18\x01 \x03(\x0b2\x18.nebius.iam.v1.ContainerR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x8e\x05\n\x0eProjectService\x12J\n\x06Create\x12#.nebius.iam.v1.CreateProjectRequest\x1a\x1b.nebius.common.v1.Operation\x12A\n\x03Get\x12 .nebius.iam.v1.GetProjectRequest\x1a\x18.nebius.iam.v1.Container\x12M\n\tGetByName\x12&.nebius.iam.v1.GetProjectByNameRequest\x1a\x18.nebius.iam.v1.Container\x12O\n\x04List\x12".nebius.iam.v1.ListProjectsRequest\x1a#.nebius.iam.v1.ListProjectsResponse\x12J\n\x06Update\x12#.nebius.iam.v1.UpdateProjectRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x80\x02\xbaJ\x07cpl.iam\xd2J\xef\x01\n\n2027-03-31\x12wProject service v1 API is deprecated. Please use the v2 API instead. All projects remain accessible through the v2 API.\x1ahPlease use the \'iam v2 project\' command instead. All projects remain accessible through the new command.\x88\x02\x01BZ\n\x14ai.nebius.pub.iam.v1B\x13ProjectServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/iam/v1b\x06proto3',
 )
 _register_file(
     "nebius/iam/v1/service_account_service.proto",
@@ -197,7 +197,7 @@ _register_file(
 )
 _register_file(
     "nebius/iam/v1/tenant_service.proto",
-    b'\n"nebius/iam/v1/tenant_service.proto\x12\rnebius.iam.v1\x1a\x18nebius/annotations.proto\x1a\x1dnebius/iam/v1/container.proto""\n\x10GetTenantRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id"h\n\x12ListTenantsRequest\x12\x1b\n\tpage_size\x18\x01 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x02 \x01(\tR\tpageToken\x12\x16\n\x06filter\x18\x03 \x01(\tR\x06filter"m\n\x13ListTenantsResponse\x12.\n\x05items\x18\x01 \x03(\x0b2\x18.nebius.iam.v1.ContainerR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x9f\x03\n\rTenantService\x12@\n\x03Get\x12\x1f.nebius.iam.v1.GetTenantRequest\x1a\x18.nebius.iam.v1.Container\x12M\n\x04List\x12!.nebius.iam.v1.ListTenantsRequest\x1a".nebius.iam.v1.ListTenantsResponse\x1a\xfc\x01\xbaJ\x07cpl.iam\xd2J\xeb\x01\n\n2026-12-16\x12uTenant service v1 API is deprecated. Please use the v2 API instead. All tenants remain accessible through the v2 API.\x1afPlease use the \'iam v2 tenant\' command instead. All tenants remain accessible through the new command.\x88\x02\x01BY\n\x14ai.nebius.pub.iam.v1B\x12TenantServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/iam/v1b\x06proto3',
+    b'\n"nebius/iam/v1/tenant_service.proto\x12\rnebius.iam.v1\x1a\x18nebius/annotations.proto\x1a\x1dnebius/iam/v1/container.proto""\n\x10GetTenantRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id"h\n\x12ListTenantsRequest\x12\x1b\n\tpage_size\x18\x01 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x02 \x01(\tR\tpageToken\x12\x16\n\x06filter\x18\x03 \x01(\tR\x06filter"m\n\x13ListTenantsResponse\x12.\n\x05items\x18\x01 \x03(\x0b2\x18.nebius.iam.v1.ContainerR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x9f\x03\n\rTenantService\x12@\n\x03Get\x12\x1f.nebius.iam.v1.GetTenantRequest\x1a\x18.nebius.iam.v1.Container\x12M\n\x04List\x12!.nebius.iam.v1.ListTenantsRequest\x1a".nebius.iam.v1.ListTenantsResponse\x1a\xfc\x01\xbaJ\x07cpl.iam\xd2J\xeb\x01\n\n2027-03-31\x12uTenant service v1 API is deprecated. Please use the v2 API instead. All tenants remain accessible through the v2 API.\x1afPlease use the \'iam v2 tenant\' command instead. All tenants remain accessible through the new command.\x88\x02\x01BY\n\x14ai.nebius.pub.iam.v1B\x12TenantServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/iam/v1b\x06proto3',
 )
 _register_file(
     "nebius/iam/v1/tenant_user_account_service.proto",
@@ -4507,7 +4507,7 @@ from typing_extensions import Unpack as _Unpack
 
 
 class ProjectServiceClient(_ClientWithOperations):
-    "Supported until 12/16/26. Project service v1 API is deprecated. Please use the v2 API instead. All projects remain accessible through the v2 API.\n\nThis class provides client methods for the ``nebius.iam.v1.ProjectService`` service."
+    "Supported until 03/31/27. Project service v1 API is deprecated. Please use the v2 API instead. All projects remain accessible through the v2 API.\n\nThis class provides client methods for the ``nebius.iam.v1.ProjectService`` service."
 
     __service_name__ = "nebius.iam.v1.ProjectService"
     """Fully qualified protobuf service name for RPC routes."""
@@ -4515,7 +4515,7 @@ class ProjectServiceClient(_ClientWithOperations):
     """API gateway name for service routes."""
     __registry__ = _REGISTRY
     """Descriptor registry for request metadata."""
-    __service_deprecation_details__ = "Supported until 12/16/26. Project service v1 API is deprecated. Please use the v2 API instead. All projects remain accessible through the v2 API."
+    __service_deprecation_details__ = "Supported until 03/31/27. Project service v1 API is deprecated. Please use the v2 API instead. All projects remain accessible through the v2 API."
     __PB2_DESCRIPTOR__ = _REGISTRY.service_descriptor("nebius.iam.v1.ProjectService")
     """Alias for code that expects a protobuf service descriptor."""
 
@@ -4933,7 +4933,7 @@ from typing_extensions import Unpack as _Unpack
 
 
 class TenantServiceClient(_Client):
-    "Supported until 12/16/26. Tenant service v1 API is deprecated. Please use the v2 API instead. All tenants remain accessible through the v2 API.\n\nThis class provides client methods for the ``nebius.iam.v1.TenantService`` service."
+    "Supported until 03/31/27. Tenant service v1 API is deprecated. Please use the v2 API instead. All tenants remain accessible through the v2 API.\n\nThis class provides client methods for the ``nebius.iam.v1.TenantService`` service."
 
     __service_name__ = "nebius.iam.v1.TenantService"
     """Fully qualified protobuf service name for RPC routes."""
@@ -4941,7 +4941,7 @@ class TenantServiceClient(_Client):
     """API gateway name for service routes."""
     __registry__ = _REGISTRY
     """Descriptor registry for request metadata."""
-    __service_deprecation_details__ = "Supported until 12/16/26. Tenant service v1 API is deprecated. Please use the v2 API instead. All tenants remain accessible through the v2 API."
+    __service_deprecation_details__ = "Supported until 03/31/27. Tenant service v1 API is deprecated. Please use the v2 API instead. All tenants remain accessible through the v2 API."
     __PB2_DESCRIPTOR__ = _REGISTRY.service_descriptor("nebius.iam.v1.TenantService")
     """Alias for code that expects a protobuf service descriptor."""
 

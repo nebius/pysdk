@@ -188,6 +188,12 @@ class ListK8sReleasesRequest(_Message):
     def cluster_id(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``cluster_id`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str: ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -197,6 +203,7 @@ class ListK8sReleasesRequest(_Message):
         page_token: _builtins.str | None | _UnsetType = ...,
         filter: _builtins.str | None | _UnsetType = ...,
         cluster_id: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...

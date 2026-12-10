@@ -45,7 +45,7 @@ _register_file(
 )
 _register_file(
     "nebius/common/v1/metadata.proto",
-    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xa4\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"X\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04nameBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
+    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xc3\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\x07R\x06region\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"p\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06regionBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
 )
 _register_file(
     "nebius/compute/v1/disk.proto",
@@ -77,7 +77,7 @@ _register_file(
 )
 _register_file(
     "nebius/compute/v1/disk_service.proto",
-    b'\n$nebius/compute/v1/disk_service.proto\x12\x11nebius.compute.v1\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a(nebius/common/v1/operation_service.proto\x1a\x1cnebius/compute/v1/disk.proto\x1a)nebius/compute/v1/operation_service.proto"2\n\x0eGetDiskRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xe2J\r\n\x0bcomputediskR\x02id"\xe3\x01\n\x10ListDisksRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12h\n\x06filter\x18\x04 \x01(\tBP\xd2JK\n\n2025-06-16\x12=it is not implemented, filtering could be done on client side\x18\x01R\x06filter"\x92\x01\n\x11CreateDiskRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x12/\n\x04spec\x18\x02 \x01(\x0b2\x1b.nebius.compute.v1.DiskSpecR\x04spec"\x92\x01\n\x11UpdateDiskRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x12/\n\x04spec\x18\x02 \x01(\x0b2\x1b.nebius.compute.v1.DiskSpecR\x04spec"5\n\x11DeleteDiskRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xe2J\r\n\x0bcomputediskR\x02id"j\n\x11ListDisksResponse\x12-\n\x05items\x18\x01 \x03(\x0b2\x17.nebius.compute.v1.DiskR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xec\x04\n\x0bDiskService\x12A\n\x03Get\x12!.nebius.compute.v1.GetDiskRequest\x1a\x17.nebius.compute.v1.Disk\x12H\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x17.nebius.compute.v1.Disk\x12Q\n\x04List\x12#.nebius.compute.v1.ListDisksRequest\x1a$.nebius.compute.v1.ListDisksResponse\x12K\n\x06Create\x12$.nebius.compute.v1.CreateDiskRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n\x06Update\x12$.nebius.compute.v1.UpdateDiskRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n\x06Delete\x12$.nebius.compute.v1.DeleteDiskRequest\x1a\x1b.nebius.common.v1.Operation\x12\x89\x01\n\x16ListOperationsByParent\x120.nebius.compute.v1.ListOperationsByParentRequest\x1a(.nebius.common.v1.ListOperationsResponse"\x13\xf2J\x10\n\tparent_id\x12\x03\n\x01*\x1a\n\xbaJ\x07computeB_\n\x18ai.nebius.pub.compute.v1B\x10DiskServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
+    b'\n$nebius/compute/v1/disk_service.proto\x12\x11nebius.compute.v1\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a(nebius/common/v1/operation_service.proto\x1a\x1cnebius/compute/v1/disk.proto\x1a)nebius/compute/v1/operation_service.proto"2\n\x0eGetDiskRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xe2J\r\n\x0bcomputediskR\x02id"\xfb\x01\n\x10ListDisksRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12h\n\x06filter\x18\x04 \x01(\tBP\xd2JK\n\n2025-06-16\x12=it is not implemented, filtering could be done on client side\x18\x01R\x06filter\x12\x16\n\x06region\x18\x05 \x01(\tR\x06region"\x83\x01\n\x1aListAggregatedDisksRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x92\x01\n\x11CreateDiskRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x12/\n\x04spec\x18\x02 \x01(\x0b2\x1b.nebius.compute.v1.DiskSpecR\x04spec"\x92\x01\n\x11UpdateDiskRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x12/\n\x04spec\x18\x02 \x01(\x0b2\x1b.nebius.compute.v1.DiskSpecR\x04spec"5\n\x11DeleteDiskRequest\x12 \n\x02id\x18\x01 \x01(\tB\x10\xe2J\r\n\x0bcomputediskR\x02id"j\n\x11ListDisksResponse\x12-\n\x05items\x18\x01 \x03(\x0b2\x17.nebius.compute.v1.DiskR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xd3\x05\n\x0bDiskService\x12A\n\x03Get\x12!.nebius.compute.v1.GetDiskRequest\x1a\x17.nebius.compute.v1.Disk\x12H\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x17.nebius.compute.v1.Disk\x12Q\n\x04List\x12#.nebius.compute.v1.ListDisksRequest\x1a$.nebius.compute.v1.ListDisksResponse\x12e\n\x0eListAggregated\x12-.nebius.compute.v1.ListAggregatedDisksRequest\x1a$.nebius.compute.v1.ListDisksResponse\x12K\n\x06Create\x12$.nebius.compute.v1.CreateDiskRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n\x06Update\x12$.nebius.compute.v1.UpdateDiskRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n\x06Delete\x12$.nebius.compute.v1.DeleteDiskRequest\x1a\x1b.nebius.common.v1.Operation\x12\x89\x01\n\x16ListOperationsByParent\x120.nebius.compute.v1.ListOperationsByParentRequest\x1a(.nebius.common.v1.ListOperationsResponse"\x13\xf2J\x10\n\tparent_id\x12\x03\n\x01*\x1a\n\xbaJ\x07computeB_\n\x18ai.nebius.pub.compute.v1B\x10DiskServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
 )
 _register_file(
     "nebius/compute/v1/disk_snapshot.proto",
@@ -85,7 +85,7 @@ _register_file(
 )
 _register_file(
     "nebius/compute/v1/disk_snapshot_service.proto",
-    b'\n-nebius/compute/v1/disk_snapshot_service.proto\x12\x11nebius.compute.v1\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a%nebius/compute/v1/disk_snapshot.proto"B\n\x16GetDiskSnapshotRequest\x12(\n\x02id\x18\x01 \x01(\tB\x18\xe2J\x15\n\x13computedisksnapshotR\x02id"\x89\x01\n\x18ListDiskSnapshotsRequest\x121\n\tparent_id\x18\x01 \x01(\tB\x14\xe2J\x11\n\x06tenant\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"z\n\x19ListDiskSnapshotsResponse\x125\n\x05items\x18\x01 \x03(\x0b2\x1f.nebius.compute.v1.DiskSnapshotR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\x87\x01\n\x1eListDiskSnapshotsByDiskRequest\x12)\n\x07disk_id\x18\x01 \x01(\tB\x10\xe2J\r\n\x0bcomputediskR\x06diskId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x80\x01\n\x1fListDiskSnapshotsByDiskResponse\x125\n\x05items\x18\x01 \x03(\x0b2\x1f.nebius.compute.v1.DiskSnapshotR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\xaa\x01\n\x19CreateDiskSnapshotRequest\x12T\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x14\xe2J\x11\x12\x06tenant\x12\x07projectR\x08metadata\x127\n\x04spec\x18\x02 \x01(\x0b2#.nebius.compute.v1.DiskSnapshotSpecR\x04spec"\xaa\x01\n\x19UpdateDiskSnapshotRequest\x12T\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x14\xe2J\x11\x12\x06tenant\x12\x07projectR\x08metadata\x127\n\x04spec\x18\x02 \x01(\x0b2#.nebius.compute.v1.DiskSnapshotSpecR\x04spec"E\n\x19DeleteDiskSnapshotRequest\x12(\n\x02id\x18\x01 \x01(\tB\x18\xe2J\x15\n\x13computedisksnapshotR\x02id2\x9d\x05\n\x13DiskSnapshotService\x12Q\n\x03Get\x12).nebius.compute.v1.GetDiskSnapshotRequest\x1a\x1f.nebius.compute.v1.DiskSnapshot\x12P\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x1f.nebius.compute.v1.DiskSnapshot\x12a\n\x04List\x12+.nebius.compute.v1.ListDiskSnapshotsRequest\x1a,.nebius.compute.v1.ListDiskSnapshotsResponse\x12s\n\nListByDisk\x121.nebius.compute.v1.ListDiskSnapshotsByDiskRequest\x1a2.nebius.compute.v1.ListDiskSnapshotsByDiskResponse\x12S\n\x06Create\x12,.nebius.compute.v1.CreateDiskSnapshotRequest\x1a\x1b.nebius.common.v1.Operation\x12S\n\x06Update\x12,.nebius.compute.v1.UpdateDiskSnapshotRequest\x1a\x1b.nebius.common.v1.Operation\x12S\n\x06Delete\x12,.nebius.compute.v1.DeleteDiskSnapshotRequest\x1a\x1b.nebius.common.v1.Operation\x1a\n\xbaJ\x07computeBg\n\x18ai.nebius.pub.compute.v1B\x18DiskSnapshotServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
+    b'\n-nebius/compute/v1/disk_snapshot_service.proto\x12\x11nebius.compute.v1\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a%nebius/compute/v1/disk_snapshot.proto"B\n\x16GetDiskSnapshotRequest\x12(\n\x02id\x18\x01 \x01(\tB\x18\xe2J\x15\n\x13computedisksnapshotR\x02id"\xa1\x01\n\x18ListDiskSnapshotsRequest\x121\n\tparent_id\x18\x01 \x01(\tB\x14\xe2J\x11\n\x06tenant\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06region\x18\x04 \x01(\tR\x06region"\x93\x01\n"ListAggregatedDiskSnapshotsRequest\x121\n\tparent_id\x18\x01 \x01(\tB\x14\xe2J\x11\n\x06tenant\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"z\n\x19ListDiskSnapshotsResponse\x125\n\x05items\x18\x01 \x03(\x0b2\x1f.nebius.compute.v1.DiskSnapshotR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\x87\x01\n\x1eListDiskSnapshotsByDiskRequest\x12)\n\x07disk_id\x18\x01 \x01(\tB\x10\xe2J\r\n\x0bcomputediskR\x06diskId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x80\x01\n\x1fListDiskSnapshotsByDiskResponse\x125\n\x05items\x18\x01 \x03(\x0b2\x1f.nebius.compute.v1.DiskSnapshotR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\xaa\x01\n\x19CreateDiskSnapshotRequest\x12T\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x14\xe2J\x11\x12\x06tenant\x12\x07projectR\x08metadata\x127\n\x04spec\x18\x02 \x01(\x0b2#.nebius.compute.v1.DiskSnapshotSpecR\x04spec"\xaa\x01\n\x19UpdateDiskSnapshotRequest\x12T\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x14\xe2J\x11\x12\x06tenant\x12\x07projectR\x08metadata\x127\n\x04spec\x18\x02 \x01(\x0b2#.nebius.compute.v1.DiskSnapshotSpecR\x04spec"E\n\x19DeleteDiskSnapshotRequest\x12(\n\x02id\x18\x01 \x01(\tB\x18\xe2J\x15\n\x13computedisksnapshotR\x02id2\x94\x06\n\x13DiskSnapshotService\x12Q\n\x03Get\x12).nebius.compute.v1.GetDiskSnapshotRequest\x1a\x1f.nebius.compute.v1.DiskSnapshot\x12P\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x1f.nebius.compute.v1.DiskSnapshot\x12a\n\x04List\x12+.nebius.compute.v1.ListDiskSnapshotsRequest\x1a,.nebius.compute.v1.ListDiskSnapshotsResponse\x12u\n\x0eListAggregated\x125.nebius.compute.v1.ListAggregatedDiskSnapshotsRequest\x1a,.nebius.compute.v1.ListDiskSnapshotsResponse\x12s\n\nListByDisk\x121.nebius.compute.v1.ListDiskSnapshotsByDiskRequest\x1a2.nebius.compute.v1.ListDiskSnapshotsByDiskResponse\x12S\n\x06Create\x12,.nebius.compute.v1.CreateDiskSnapshotRequest\x1a\x1b.nebius.common.v1.Operation\x12S\n\x06Update\x12,.nebius.compute.v1.UpdateDiskSnapshotRequest\x1a\x1b.nebius.common.v1.Operation\x12S\n\x06Delete\x12,.nebius.compute.v1.DeleteDiskSnapshotRequest\x1a\x1b.nebius.common.v1.Operation\x1a\n\xbaJ\x07computeBg\n\x18ai.nebius.pub.compute.v1B\x18DiskSnapshotServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
 )
 _register_file(
     "nebius/compute/v1/filesystem.proto",
@@ -93,7 +93,7 @@ _register_file(
 )
 _register_file(
     "nebius/compute/v1/filesystem_service.proto",
-    b'\n*nebius/compute/v1/filesystem_service.proto\x12\x11nebius.compute.v1\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a(nebius/common/v1/operation_service.proto\x1a"nebius/compute/v1/filesystem.proto\x1a)nebius/compute/v1/operation_service.proto">\n\x14GetFilesystemRequest\x12&\n\x02id\x18\x01 \x01(\tB\x16\xe2J\x13\n\x11computefilesystemR\x02id"\xe9\x01\n\x16ListFilesystemsRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12h\n\x06filter\x18\x04 \x01(\tBP\xd2JK\n\n2025-06-16\x12=it is not implemented, filtering could be done on client side\x18\x01R\x06filter"\x9e\x01\n\x17CreateFilesystemRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x125\n\x04spec\x18\x02 \x01(\x0b2!.nebius.compute.v1.FilesystemSpecR\x04spec"\x9e\x01\n\x17UpdateFilesystemRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x125\n\x04spec\x18\x02 \x01(\x0b2!.nebius.compute.v1.FilesystemSpecR\x04spec"A\n\x17DeleteFilesystemRequest\x12&\n\x02id\x18\x01 \x01(\tB\x16\xe2J\x13\n\x11computefilesystemR\x02id"v\n\x17ListFilesystemsResponse\x123\n\x05items\x18\x01 \x03(\x0b2\x1d.nebius.compute.v1.FilesystemR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xa2\x05\n\x11FilesystemService\x12M\n\x03Get\x12\'.nebius.compute.v1.GetFilesystemRequest\x1a\x1d.nebius.compute.v1.Filesystem\x12N\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x1d.nebius.compute.v1.Filesystem\x12]\n\x04List\x12).nebius.compute.v1.ListFilesystemsRequest\x1a*.nebius.compute.v1.ListFilesystemsResponse\x12Q\n\x06Create\x12*.nebius.compute.v1.CreateFilesystemRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n\x06Update\x12*.nebius.compute.v1.UpdateFilesystemRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n\x06Delete\x12*.nebius.compute.v1.DeleteFilesystemRequest\x1a\x1b.nebius.common.v1.Operation\x12\x89\x01\n\x16ListOperationsByParent\x120.nebius.compute.v1.ListOperationsByParentRequest\x1a(.nebius.common.v1.ListOperationsResponse"\x13\xf2J\x10\n\tparent_id\x12\x03\n\x01*\x1a\n\xbaJ\x07computeBe\n\x18ai.nebius.pub.compute.v1B\x16FilesystemServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
+    b'\n*nebius/compute/v1/filesystem_service.proto\x12\x11nebius.compute.v1\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a(nebius/common/v1/operation_service.proto\x1a"nebius/compute/v1/filesystem.proto\x1a)nebius/compute/v1/operation_service.proto">\n\x14GetFilesystemRequest\x12&\n\x02id\x18\x01 \x01(\tB\x16\xe2J\x13\n\x11computefilesystemR\x02id"\x81\x02\n\x16ListFilesystemsRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12h\n\x06filter\x18\x04 \x01(\tBP\xd2JK\n\n2025-06-16\x12=it is not implemented, filtering could be done on client side\x18\x01R\x06filter\x12\x16\n\x06region\x18\x05 \x01(\tR\x06region"\x89\x01\n ListAggregatedFilesystemsRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x9e\x01\n\x17CreateFilesystemRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x125\n\x04spec\x18\x02 \x01(\x0b2!.nebius.compute.v1.FilesystemSpecR\x04spec"\x9e\x01\n\x17UpdateFilesystemRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x125\n\x04spec\x18\x02 \x01(\x0b2!.nebius.compute.v1.FilesystemSpecR\x04spec"A\n\x17DeleteFilesystemRequest\x12&\n\x02id\x18\x01 \x01(\tB\x16\xe2J\x13\n\x11computefilesystemR\x02id"v\n\x17ListFilesystemsResponse\x123\n\x05items\x18\x01 \x03(\x0b2\x1d.nebius.compute.v1.FilesystemR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x95\x06\n\x11FilesystemService\x12M\n\x03Get\x12\'.nebius.compute.v1.GetFilesystemRequest\x1a\x1d.nebius.compute.v1.Filesystem\x12N\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x1d.nebius.compute.v1.Filesystem\x12]\n\x04List\x12).nebius.compute.v1.ListFilesystemsRequest\x1a*.nebius.compute.v1.ListFilesystemsResponse\x12q\n\x0eListAggregated\x123.nebius.compute.v1.ListAggregatedFilesystemsRequest\x1a*.nebius.compute.v1.ListFilesystemsResponse\x12Q\n\x06Create\x12*.nebius.compute.v1.CreateFilesystemRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n\x06Update\x12*.nebius.compute.v1.UpdateFilesystemRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n\x06Delete\x12*.nebius.compute.v1.DeleteFilesystemRequest\x1a\x1b.nebius.common.v1.Operation\x12\x89\x01\n\x16ListOperationsByParent\x120.nebius.compute.v1.ListOperationsByParentRequest\x1a(.nebius.common.v1.ListOperationsResponse"\x13\xf2J\x10\n\tparent_id\x12\x03\n\x01*\x1a\n\xbaJ\x07computeBe\n\x18ai.nebius.pub.compute.v1B\x16FilesystemServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
 )
 _register_file(
     "nebius/compute/v1/gpu_cluster.proto",
@@ -101,7 +101,7 @@ _register_file(
 )
 _register_file(
     "nebius/compute/v1/gpu_cluster_service.proto",
-    b'\n+nebius/compute/v1/gpu_cluster_service.proto\x12\x11nebius.compute.v1\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a(nebius/common/v1/operation_service.proto\x1a#nebius/compute/v1/gpu_cluster.proto\x1a)nebius/compute/v1/operation_service.proto">\n\x14GetGpuClusterRequest\x12&\n\x02id\x18\x01 \x01(\tB\x16\xe2J\x13\n\x11computegpuclusterR\x02id"\xe9\x01\n\x16ListGpuClustersRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12h\n\x06filter\x18\x04 \x01(\tBP\xd2JK\n\n2025-06-16\x12=it is not implemented, filtering could be done on client side\x18\x01R\x06filter"\x9e\x01\n\x17CreateGpuClusterRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x125\n\x04spec\x18\x02 \x01(\x0b2!.nebius.compute.v1.GpuClusterSpecR\x04spec"\x9e\x01\n\x17UpdateGpuClusterRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x125\n\x04spec\x18\x02 \x01(\x0b2!.nebius.compute.v1.GpuClusterSpecR\x04spec"A\n\x17DeleteGpuClusterRequest\x12&\n\x02id\x18\x01 \x01(\tB\x16\xe2J\x13\n\x11computegpuclusterR\x02id"v\n\x17ListGpuClustersResponse\x123\n\x05items\x18\x01 \x03(\x0b2\x1d.nebius.compute.v1.GpuClusterR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xa2\x05\n\x11GpuClusterService\x12M\n\x03Get\x12\'.nebius.compute.v1.GetGpuClusterRequest\x1a\x1d.nebius.compute.v1.GpuCluster\x12N\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x1d.nebius.compute.v1.GpuCluster\x12]\n\x04List\x12).nebius.compute.v1.ListGpuClustersRequest\x1a*.nebius.compute.v1.ListGpuClustersResponse\x12Q\n\x06Create\x12*.nebius.compute.v1.CreateGpuClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n\x06Update\x12*.nebius.compute.v1.UpdateGpuClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n\x06Delete\x12*.nebius.compute.v1.DeleteGpuClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12\x89\x01\n\x16ListOperationsByParent\x120.nebius.compute.v1.ListOperationsByParentRequest\x1a(.nebius.common.v1.ListOperationsResponse"\x13\xf2J\x10\n\tparent_id\x12\x03\n\x01*\x1a\n\xbaJ\x07computeBe\n\x18ai.nebius.pub.compute.v1B\x16GpuClusterServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
+    b'\n+nebius/compute/v1/gpu_cluster_service.proto\x12\x11nebius.compute.v1\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a(nebius/common/v1/operation_service.proto\x1a#nebius/compute/v1/gpu_cluster.proto\x1a)nebius/compute/v1/operation_service.proto">\n\x14GetGpuClusterRequest\x12&\n\x02id\x18\x01 \x01(\tB\x16\xe2J\x13\n\x11computegpuclusterR\x02id"\x81\x02\n\x16ListGpuClustersRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12h\n\x06filter\x18\x04 \x01(\tBP\xd2JK\n\n2025-06-16\x12=it is not implemented, filtering could be done on client side\x18\x01R\x06filter\x12\x16\n\x06region\x18\x05 \x01(\tR\x06region"\x89\x01\n ListAggregatedGpuClustersRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x9e\x01\n\x17CreateGpuClusterRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x125\n\x04spec\x18\x02 \x01(\x0b2!.nebius.compute.v1.GpuClusterSpecR\x04spec"\x9e\x01\n\x17UpdateGpuClusterRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x125\n\x04spec\x18\x02 \x01(\x0b2!.nebius.compute.v1.GpuClusterSpecR\x04spec"A\n\x17DeleteGpuClusterRequest\x12&\n\x02id\x18\x01 \x01(\tB\x16\xe2J\x13\n\x11computegpuclusterR\x02id"v\n\x17ListGpuClustersResponse\x123\n\x05items\x18\x01 \x03(\x0b2\x1d.nebius.compute.v1.GpuClusterR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x95\x06\n\x11GpuClusterService\x12M\n\x03Get\x12\'.nebius.compute.v1.GetGpuClusterRequest\x1a\x1d.nebius.compute.v1.GpuCluster\x12N\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x1d.nebius.compute.v1.GpuCluster\x12]\n\x04List\x12).nebius.compute.v1.ListGpuClustersRequest\x1a*.nebius.compute.v1.ListGpuClustersResponse\x12q\n\x0eListAggregated\x123.nebius.compute.v1.ListAggregatedGpuClustersRequest\x1a*.nebius.compute.v1.ListGpuClustersResponse\x12Q\n\x06Create\x12*.nebius.compute.v1.CreateGpuClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n\x06Update\x12*.nebius.compute.v1.UpdateGpuClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n\x06Delete\x12*.nebius.compute.v1.DeleteGpuClusterRequest\x1a\x1b.nebius.common.v1.Operation\x12\x89\x01\n\x16ListOperationsByParent\x120.nebius.compute.v1.ListOperationsByParentRequest\x1a(.nebius.common.v1.ListOperationsResponse"\x13\xf2J\x10\n\tparent_id\x12\x03\n\x01*\x1a\n\xbaJ\x07computeBe\n\x18ai.nebius.pub.compute.v1B\x16GpuClusterServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
 )
 _register_file(
     "nebius/compute/v1/image.proto",
@@ -109,7 +109,7 @@ _register_file(
 )
 _register_file(
     "nebius/compute/v1/image_service.proto",
-    b'\n%nebius/compute/v1/image_service.proto\x12\x11nebius.compute.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a(nebius/common/v1/operation_service.proto\x1a\x1dnebius/compute/v1/image.proto\x1a)nebius/compute/v1/operation_service.proto"4\n\x0fGetImageRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xe2J\x0e\n\x0ccomputeimageR\x02id"m\n\x1dGetImageLatestByFamilyRequest\x12!\n\x0cimage_family\x18\x01 \x01(\tR\x0bimageFamily\x12)\n\tparent_id\x18\x02 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId"\xe4\x01\n\x11ListImagesRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12h\n\x06filter\x18\x04 \x01(\tBP\xd2JK\n\n2025-06-16\x12=it is not implemented, filtering could be done on client side\x18\x01R\x06filter"\x94\x01\n\x12CreateImageRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x120\n\x04spec\x18\x02 \x01(\x0b2\x1c.nebius.compute.v1.ImageSpecR\x04spec"\x94\x01\n\x12UpdateImageRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x120\n\x04spec\x18\x02 \x01(\x0b2\x1c.nebius.compute.v1.ImageSpecR\x04spec"7\n\x12DeleteImageRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xe2J\x0e\n\x0ccomputeimageR\x02id"l\n\x12ListImagesResponse\x12.\n\x05items\x18\x01 \x03(\x0b2\x18.nebius.compute.v1.ImageR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"o\n\x11ListPublicRequest\x12\x1e\n\x06region\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06region\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken2\xb1\x06\n\x0cImageService\x12C\n\x03Get\x12".nebius.compute.v1.GetImageRequest\x1a\x18.nebius.compute.v1.Image\x12I\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x18.nebius.compute.v1.Image\x12_\n\x11GetLatestByFamily\x120.nebius.compute.v1.GetImageLatestByFamilyRequest\x1a\x18.nebius.compute.v1.Image\x12S\n\x04List\x12$.nebius.compute.v1.ListImagesRequest\x1a%.nebius.compute.v1.ListImagesResponse\x12L\n\x06Create\x12%.nebius.compute.v1.CreateImageRequest\x1a\x1b.nebius.common.v1.Operation\x12L\n\x06Update\x12%.nebius.compute.v1.UpdateImageRequest\x1a\x1b.nebius.common.v1.Operation\x12L\n\x06Delete\x12%.nebius.compute.v1.DeleteImageRequest\x1a\x1b.nebius.common.v1.Operation\x12\x89\x01\n\x16ListOperationsByParent\x120.nebius.compute.v1.ListOperationsByParentRequest\x1a(.nebius.common.v1.ListOperationsResponse"\x13\xf2J\x10\n\tparent_id\x12\x03\n\x01*\x12Y\n\nListPublic\x12$.nebius.compute.v1.ListPublicRequest\x1a%.nebius.compute.v1.ListImagesResponse\x1a\n\xbaJ\x07computeB`\n\x18ai.nebius.pub.compute.v1B\x11ImageServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
+    b'\n%nebius/compute/v1/image_service.proto\x12\x11nebius.compute.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a(nebius/common/v1/operation_service.proto\x1a\x1dnebius/compute/v1/image.proto\x1a)nebius/compute/v1/operation_service.proto"4\n\x0fGetImageRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xe2J\x0e\n\x0ccomputeimageR\x02id"m\n\x1dGetImageLatestByFamilyRequest\x12!\n\x0cimage_family\x18\x01 \x01(\tR\x0bimageFamily\x12)\n\tparent_id\x18\x02 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId"\xfc\x01\n\x11ListImagesRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12h\n\x06filter\x18\x04 \x01(\tBP\xd2JK\n\n2025-06-16\x12=it is not implemented, filtering could be done on client side\x18\x01R\x06filter\x12\x16\n\x06region\x18\x05 \x01(\tR\x06region"\x84\x01\n\x1bListAggregatedImagesRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x94\x01\n\x12CreateImageRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x120\n\x04spec\x18\x02 \x01(\x0b2\x1c.nebius.compute.v1.ImageSpecR\x04spec"\x94\x01\n\x12UpdateImageRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x120\n\x04spec\x18\x02 \x01(\x0b2\x1c.nebius.compute.v1.ImageSpecR\x04spec"7\n\x12DeleteImageRequest\x12!\n\x02id\x18\x01 \x01(\tB\x11\xe2J\x0e\n\x0ccomputeimageR\x02id"l\n\x12ListImagesResponse\x12.\n\x05items\x18\x01 \x03(\x0b2\x18.nebius.compute.v1.ImageR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"o\n\x11ListPublicRequest\x12\x1e\n\x06region\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06region\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken2\x9a\x07\n\x0cImageService\x12C\n\x03Get\x12".nebius.compute.v1.GetImageRequest\x1a\x18.nebius.compute.v1.Image\x12I\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x18.nebius.compute.v1.Image\x12_\n\x11GetLatestByFamily\x120.nebius.compute.v1.GetImageLatestByFamilyRequest\x1a\x18.nebius.compute.v1.Image\x12S\n\x04List\x12$.nebius.compute.v1.ListImagesRequest\x1a%.nebius.compute.v1.ListImagesResponse\x12g\n\x0eListAggregated\x12..nebius.compute.v1.ListAggregatedImagesRequest\x1a%.nebius.compute.v1.ListImagesResponse\x12L\n\x06Create\x12%.nebius.compute.v1.CreateImageRequest\x1a\x1b.nebius.common.v1.Operation\x12L\n\x06Update\x12%.nebius.compute.v1.UpdateImageRequest\x1a\x1b.nebius.common.v1.Operation\x12L\n\x06Delete\x12%.nebius.compute.v1.DeleteImageRequest\x1a\x1b.nebius.common.v1.Operation\x12\x89\x01\n\x16ListOperationsByParent\x120.nebius.compute.v1.ListOperationsByParentRequest\x1a(.nebius.common.v1.ListOperationsResponse"\x13\xf2J\x10\n\tparent_id\x12\x03\n\x01*\x12Y\n\nListPublic\x12$.nebius.compute.v1.ListPublicRequest\x1a%.nebius.compute.v1.ListImagesResponse\x1a\n\xbaJ\x07computeB`\n\x18ai.nebius.pub.compute.v1B\x11ImageServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
 )
 _register_file(
     "nebius/compute/v1/network_interface.proto",
@@ -121,7 +121,7 @@ _register_file(
 )
 _register_file(
     "nebius/compute/v1/instance_service.proto",
-    b'\n(nebius/compute/v1/instance_service.proto\x12\x11nebius.compute.v1\x1a\x1bbuf/validate/validate.proto\x1a\x17google/rpc/status.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a(nebius/common/v1/operation_service.proto\x1a nebius/compute/v1/instance.proto\x1a)nebius/compute/v1/operation_service.proto":\n\x12GetInstanceRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xe2J\x11\n\x0fcomputeinstanceR\x02id"}\n\x14ListInstancesRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x9a\x01\n\x15CreateInstanceRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x123\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.compute.v1.InstanceSpecR\x04spec"\x9a\x01\n\x15UpdateInstanceRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x123\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.compute.v1.InstanceSpecR\x04spec"=\n\x15DeleteInstanceRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xe2J\x11\n\x0fcomputeinstanceR\x02id"r\n\x15ListInstancesResponse\x121\n\x05items\x18\x01 \x03(\x0b2\x1b.nebius.compute.v1.InstanceR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"<\n\x14StartInstanceRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xe2J\x11\n\x0fcomputeinstanceR\x02id";\n\x13StopInstanceRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xe2J\x11\n\x0fcomputeinstanceR\x02id"\xbb\x01\n&ListInstancesByNVLInstanceGroupRequest\x12U\n\x15nvl_instance_group_id\x18\x01 \x01(\tB"\xbaH\x03\xc8\x01\x01\xe2J\x19\n\x17computenvlinstancegroupR\x12nvlInstanceGroupId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"V\n\x0fBatchGetRequest\x12C\n\x0cinstance_ids\x18\x01 \x03(\tB \xbaH\t\xc8\x01\x01\x92\x01\x03\x10\xe8\x07\xe2J\x11\n\x0fcomputeinstanceR\x0binstanceIds"\xca\x02\n\x10BatchGetResponse\x12D\n\x05items\x18\x01 \x03(\x0b2..nebius.compute.v1.BatchGetResponse.ItemsEntryR\x05items\x1a\x81\x01\n\x0eBatchGetResult\x129\n\x08instance\x18\x01 \x01(\x0b2\x1b.nebius.compute.v1.InstanceH\x00R\x08instance\x12*\n\x05error\x18\x02 \x01(\x0b2\x12.google.rpc.StatusH\x00R\x05errorB\x08\n\x06result\x1al\n\nItemsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12H\n\x05value\x18\x02 \x01(\x0b22.nebius.compute.v1.BatchGetResponse.BatchGetResultR\x05value:\x028\x012\x8a\x08\n\x0fInstanceService\x12I\n\x03Get\x12%.nebius.compute.v1.GetInstanceRequest\x1a\x1b.nebius.compute.v1.Instance\x12L\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x1b.nebius.compute.v1.Instance\x12S\n\x08BatchGet\x12".nebius.compute.v1.BatchGetRequest\x1a#.nebius.compute.v1.BatchGetResponse\x12Y\n\x04List\x12\'.nebius.compute.v1.ListInstancesRequest\x1a(.nebius.compute.v1.ListInstancesResponse\x12\x86\x01\n\x1fListInstancesByNVLInstanceGroup\x129.nebius.compute.v1.ListInstancesByNVLInstanceGroupRequest\x1a(.nebius.compute.v1.ListInstancesResponse\x12O\n\x06Create\x12(.nebius.compute.v1.CreateInstanceRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Update\x12(.nebius.compute.v1.UpdateInstanceRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Delete\x12(.nebius.compute.v1.DeleteInstanceRequest\x1a\x1b.nebius.common.v1.Operation\x12M\n\x05Start\x12\'.nebius.compute.v1.StartInstanceRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n\x04Stop\x12&.nebius.compute.v1.StopInstanceRequest\x1a\x1b.nebius.common.v1.Operation\x12\x89\x01\n\x16ListOperationsByParent\x120.nebius.compute.v1.ListOperationsByParentRequest\x1a(.nebius.common.v1.ListOperationsResponse"\x13\xf2J\x10\n\tparent_id\x12\x03\n\x01*\x1a\n\xbaJ\x07computeBc\n\x18ai.nebius.pub.compute.v1B\x14InstanceServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
+    b'\n(nebius/compute/v1/instance_service.proto\x12\x11nebius.compute.v1\x1a\x1bbuf/validate/validate.proto\x1a\x17google/rpc/status.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a(nebius/common/v1/operation_service.proto\x1a nebius/compute/v1/instance.proto\x1a)nebius/compute/v1/operation_service.proto":\n\x12GetInstanceRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xe2J\x11\n\x0fcomputeinstanceR\x02id"\x95\x01\n\x14ListInstancesRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06region\x18\x04 \x01(\tR\x06region"\x87\x01\n\x1eListAggregatedInstancesRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x9a\x01\n\x15CreateInstanceRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x123\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.compute.v1.InstanceSpecR\x04spec"\x9a\x01\n\x15UpdateInstanceRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x123\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.compute.v1.InstanceSpecR\x04spec"=\n\x15DeleteInstanceRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xe2J\x11\n\x0fcomputeinstanceR\x02id"r\n\x15ListInstancesResponse\x121\n\x05items\x18\x01 \x03(\x0b2\x1b.nebius.compute.v1.InstanceR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"<\n\x14StartInstanceRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xe2J\x11\n\x0fcomputeinstanceR\x02id";\n\x13StopInstanceRequest\x12$\n\x02id\x18\x01 \x01(\tB\x14\xe2J\x11\n\x0fcomputeinstanceR\x02id"\xbb\x01\n&ListInstancesByNVLInstanceGroupRequest\x12U\n\x15nvl_instance_group_id\x18\x01 \x01(\tB"\xbaH\x03\xc8\x01\x01\xe2J\x19\n\x17computenvlinstancegroupR\x12nvlInstanceGroupId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"V\n\x0fBatchGetRequest\x12C\n\x0cinstance_ids\x18\x01 \x03(\tB \xbaH\t\xc8\x01\x01\x92\x01\x03\x10\xe8\x07\xe2J\x11\n\x0fcomputeinstanceR\x0binstanceIds"\xca\x02\n\x10BatchGetResponse\x12D\n\x05items\x18\x01 \x03(\x0b2..nebius.compute.v1.BatchGetResponse.ItemsEntryR\x05items\x1a\x81\x01\n\x0eBatchGetResult\x129\n\x08instance\x18\x01 \x01(\x0b2\x1b.nebius.compute.v1.InstanceH\x00R\x08instance\x12*\n\x05error\x18\x02 \x01(\x0b2\x12.google.rpc.StatusH\x00R\x05errorB\x08\n\x06result\x1al\n\nItemsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12H\n\x05value\x18\x02 \x01(\x0b22.nebius.compute.v1.BatchGetResponse.BatchGetResultR\x05value:\x028\x012\xf9\x08\n\x0fInstanceService\x12I\n\x03Get\x12%.nebius.compute.v1.GetInstanceRequest\x1a\x1b.nebius.compute.v1.Instance\x12L\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x1b.nebius.compute.v1.Instance\x12S\n\x08BatchGet\x12".nebius.compute.v1.BatchGetRequest\x1a#.nebius.compute.v1.BatchGetResponse\x12Y\n\x04List\x12\'.nebius.compute.v1.ListInstancesRequest\x1a(.nebius.compute.v1.ListInstancesResponse\x12m\n\x0eListAggregated\x121.nebius.compute.v1.ListAggregatedInstancesRequest\x1a(.nebius.compute.v1.ListInstancesResponse\x12\x86\x01\n\x1fListInstancesByNVLInstanceGroup\x129.nebius.compute.v1.ListInstancesByNVLInstanceGroupRequest\x1a(.nebius.compute.v1.ListInstancesResponse\x12O\n\x06Create\x12(.nebius.compute.v1.CreateInstanceRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Update\x12(.nebius.compute.v1.UpdateInstanceRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Delete\x12(.nebius.compute.v1.DeleteInstanceRequest\x1a\x1b.nebius.common.v1.Operation\x12M\n\x05Start\x12\'.nebius.compute.v1.StartInstanceRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n\x04Stop\x12&.nebius.compute.v1.StopInstanceRequest\x1a\x1b.nebius.common.v1.Operation\x12\x89\x01\n\x16ListOperationsByParent\x120.nebius.compute.v1.ListOperationsByParentRequest\x1a(.nebius.common.v1.ListOperationsResponse"\x13\xf2J\x10\n\tparent_id\x12\x03\n\x01*\x1a\n\xbaJ\x07computeBc\n\x18ai.nebius.pub.compute.v1B\x14InstanceServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
 )
 _register_file(
     "nebius/compute/v1/maintenance_event.proto",
@@ -129,7 +129,7 @@ _register_file(
 )
 _register_file(
     "nebius/compute/v1/maintenance_service.proto",
-    b'\n+nebius/compute/v1/maintenance_service.proto\x12\x11nebius.compute.v1\x1a\x18nebius/annotations.proto\x1a)nebius/compute/v1/maintenance_event.proto"]\n$GetMaintenanceEventByInstanceRequest\x125\n\x0binstance_id\x18\x01 \x01(\tB\x14\xe2J\x11\n\x0fcomputeinstanceR\ninstanceId"\x85\x01\n\x1cListMaintenanceEventsRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x03 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x04 \x01(\tR\tpageToken"\x82\x01\n\x1dListMaintenanceEventsResponse\x129\n\x05items\x18\x01 \x03(\x0b2#.nebius.compute.v1.MaintenanceEventR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x80\x02\n\x12MaintenanceService\x12m\n\rGetByInstance\x127.nebius.compute.v1.GetMaintenanceEventByInstanceRequest\x1a#.nebius.compute.v1.MaintenanceEvent\x12o\n\nListActive\x12/.nebius.compute.v1.ListMaintenanceEventsRequest\x1a0.nebius.compute.v1.ListMaintenanceEventsResponse\x1a\n\xbaJ\x07computeBf\n\x18ai.nebius.pub.compute.v1B\x17MaintenanceServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
+    b'\n+nebius/compute/v1/maintenance_service.proto\x12\x11nebius.compute.v1\x1a\x18nebius/annotations.proto\x1a)nebius/compute/v1/maintenance_event.proto"]\n$GetMaintenanceEventByInstanceRequest\x125\n\x0binstance_id\x18\x01 \x01(\tB\x14\xe2J\x11\n\x0fcomputeinstanceR\ninstanceId"\x9d\x01\n\x1cListMaintenanceEventsRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x03 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x04 \x01(\tR\tpageToken\x12\x16\n\x06region\x18\x05 \x01(\tR\x06region"\x95\x01\n,ListActiveAggregatedMaintenanceEventsRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x03 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x04 \x01(\tR\tpageToken"\x82\x01\n\x1dListMaintenanceEventsResponse\x129\n\x05items\x18\x01 \x03(\x0b2#.nebius.compute.v1.MaintenanceEventR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x8c\x03\n\x12MaintenanceService\x12m\n\rGetByInstance\x127.nebius.compute.v1.GetMaintenanceEventByInstanceRequest\x1a#.nebius.compute.v1.MaintenanceEvent\x12o\n\nListActive\x12/.nebius.compute.v1.ListMaintenanceEventsRequest\x1a0.nebius.compute.v1.ListMaintenanceEventsResponse\x12\x89\x01\n\x14ListActiveAggregated\x12?.nebius.compute.v1.ListActiveAggregatedMaintenanceEventsRequest\x1a0.nebius.compute.v1.ListMaintenanceEventsResponse\x1a\n\xbaJ\x07computeBf\n\x18ai.nebius.pub.compute.v1B\x17MaintenanceServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
 )
 _register_file(
     "nebius/compute/v1/node_service.proto",
@@ -141,7 +141,7 @@ _register_file(
 )
 _register_file(
     "nebius/compute/v1/nvlinstancegroup_service.proto",
-    b'\n0nebius/compute/v1/nvlinstancegroup_service.proto\x12\x11nebius.compute.v1\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a(nebius/compute/v1/nvlinstancegroup.proto"\xaa\x01\n\x1dCreateNVLInstanceGroupRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x12;\n\x04spec\x18\x02 \x01(\x0b2\'.nebius.compute.v1.NVLInstanceGroupSpecR\x04spec"\xaa\x01\n\x1dUpdateNVLInstanceGroupRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x12;\n\x04spec\x18\x02 \x01(\x0b2\'.nebius.compute.v1.NVLInstanceGroupSpecR\x04spec"J\n\x1aGetNVLInstanceGroupRequest\x12,\n\x02id\x18\x01 \x01(\tB\x1c\xe2J\x19\n\x17computenvlinstancegroupR\x02id"\x85\x01\n\x1cListNVLInstanceGroupsRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x82\x01\n\x1dListNVLInstanceGroupsResponse\x129\n\x05items\x18\x01 \x03(\x0b2#.nebius.compute.v1.NVLInstanceGroupR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"M\n\x1dDeleteNVLInstanceGroupRequest\x12,\n\x02id\x18\x01 \x01(\tB\x1c\xe2J\x19\n\x17computenvlinstancegroupR\x02id2\xcc\x04\n\x17NVLInstanceGroupService\x12W\n\x06Create\x120.nebius.compute.v1.CreateNVLInstanceGroupRequest\x1a\x1b.nebius.common.v1.Operation\x12Y\n\x03Get\x12-.nebius.compute.v1.GetNVLInstanceGroupRequest\x1a#.nebius.compute.v1.NVLInstanceGroup\x12T\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a#.nebius.compute.v1.NVLInstanceGroup\x12i\n\x04List\x12/.nebius.compute.v1.ListNVLInstanceGroupsRequest\x1a0.nebius.compute.v1.ListNVLInstanceGroupsResponse\x12W\n\x06Update\x120.nebius.compute.v1.UpdateNVLInstanceGroupRequest\x1a\x1b.nebius.common.v1.Operation\x12W\n\x06Delete\x120.nebius.compute.v1.DeleteNVLInstanceGroupRequest\x1a\x1b.nebius.common.v1.Operation\x1a\n\xbaJ\x07computeBk\n\x18ai.nebius.pub.compute.v1B\x1cNvlinstancegroupServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
+    b'\n0nebius/compute/v1/nvlinstancegroup_service.proto\x12\x11nebius.compute.v1\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a(nebius/compute/v1/nvlinstancegroup.proto"\xaa\x01\n\x1dCreateNVLInstanceGroupRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x12;\n\x04spec\x18\x02 \x01(\x0b2\'.nebius.compute.v1.NVLInstanceGroupSpecR\x04spec"\xaa\x01\n\x1dUpdateNVLInstanceGroupRequest\x12L\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x0c\xe2J\t\x12\x07projectR\x08metadata\x12;\n\x04spec\x18\x02 \x01(\x0b2\'.nebius.compute.v1.NVLInstanceGroupSpecR\x04spec"J\n\x1aGetNVLInstanceGroupRequest\x12,\n\x02id\x18\x01 \x01(\tB\x1c\xe2J\x19\n\x17computenvlinstancegroupR\x02id"\x9d\x01\n\x1cListNVLInstanceGroupsRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06region\x18\x04 \x01(\tR\x06region"\x8f\x01\n&ListAggregatedNVLInstanceGroupsRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x82\x01\n\x1dListNVLInstanceGroupsResponse\x129\n\x05items\x18\x01 \x03(\x0b2#.nebius.compute.v1.NVLInstanceGroupR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"M\n\x1dDeleteNVLInstanceGroupRequest\x12,\n\x02id\x18\x01 \x01(\tB\x1c\xe2J\x19\n\x17computenvlinstancegroupR\x02id2\xcb\x05\n\x17NVLInstanceGroupService\x12W\n\x06Create\x120.nebius.compute.v1.CreateNVLInstanceGroupRequest\x1a\x1b.nebius.common.v1.Operation\x12Y\n\x03Get\x12-.nebius.compute.v1.GetNVLInstanceGroupRequest\x1a#.nebius.compute.v1.NVLInstanceGroup\x12T\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a#.nebius.compute.v1.NVLInstanceGroup\x12i\n\x04List\x12/.nebius.compute.v1.ListNVLInstanceGroupsRequest\x1a0.nebius.compute.v1.ListNVLInstanceGroupsResponse\x12}\n\x0eListAggregated\x129.nebius.compute.v1.ListAggregatedNVLInstanceGroupsRequest\x1a0.nebius.compute.v1.ListNVLInstanceGroupsResponse\x12W\n\x06Update\x120.nebius.compute.v1.UpdateNVLInstanceGroupRequest\x1a\x1b.nebius.common.v1.Operation\x12W\n\x06Delete\x120.nebius.compute.v1.DeleteNVLInstanceGroupRequest\x1a\x1b.nebius.common.v1.Operation\x1a\n\xbaJ\x07computeBk\n\x18ai.nebius.pub.compute.v1B\x1cNvlinstancegroupServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
 )
 _register_file(
     "nebius/compute/v1/platform.proto",
@@ -149,7 +149,7 @@ _register_file(
 )
 _register_file(
     "nebius/compute/v1/platform_service.proto",
-    b'\n(nebius/compute/v1/platform_service.proto\x12\x11nebius.compute.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/compute/v1/platform.proto"\x83\x01\n\x14ListPlatformsRequest\x12\x1b\n\tpage_size\x18\x01 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x02 \x01(\tR\tpageToken\x12/\n\tparent_id\x18\x03 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId"r\n\x15ListPlatformsResponse\x121\n\x05items\x18\x01 \x03(\x0b2\x1b.nebius.compute.v1.PlatformR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xc6\x01\n\x0fPlatformService\x12L\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x1b.nebius.compute.v1.Platform\x12Y\n\x04List\x12\'.nebius.compute.v1.ListPlatformsRequest\x1a(.nebius.compute.v1.ListPlatformsResponse\x1a\n\xbaJ\x07computeBc\n\x18ai.nebius.pub.compute.v1B\x14PlatformServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
+    b'\n(nebius/compute/v1/platform_service.proto\x12\x11nebius.compute.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/compute/v1/platform.proto"\x9b\x01\n\x14ListPlatformsRequest\x12\x1b\n\tpage_size\x18\x01 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x02 \x01(\tR\tpageToken\x12/\n\tparent_id\x18\x03 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x16\n\x06region\x18\x04 \x01(\tR\x06region"\x8d\x01\n\x1eListAggregatedPlatformsRequest\x12\x1b\n\tpage_size\x18\x01 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x02 \x01(\tR\tpageToken\x12/\n\tparent_id\x18\x03 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId"r\n\x15ListPlatformsResponse\x121\n\x05items\x18\x01 \x03(\x0b2\x1b.nebius.compute.v1.PlatformR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xb5\x02\n\x0fPlatformService\x12L\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x1b.nebius.compute.v1.Platform\x12Y\n\x04List\x12\'.nebius.compute.v1.ListPlatformsRequest\x1a(.nebius.compute.v1.ListPlatformsResponse\x12m\n\x0eListAggregated\x121.nebius.compute.v1.ListAggregatedPlatformsRequest\x1a(.nebius.compute.v1.ListPlatformsResponse\x1a\n\xbaJ\x07computeBc\n\x18ai.nebius.pub.compute.v1B\x14PlatformServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/compute/v1b\x06proto3',
 )
 
 Disk = _message_class(
@@ -329,9 +329,18 @@ GetDiskRequest.__module__ = __name__
 ListDisksRequest = _message_class(
     "nebius.compute.v1.ListDisksRequest",
     "ListDisksRequest",
-    {"filter": "filter", "page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {
+        "filter": "filter",
+        "page_size": "page_size",
+        "page_token": "page_token",
+        "parent_id": "parent_id",
+        "region": "region",
+    },
     {},
-    {"filter": "Supported until 06/16/25. It is not implemented, filtering could be done on client side."},
+    {
+        "filter": "Supported until 06/16/25. It is not implemented, filtering could be done on client side.",
+        "region": "Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used.",
+    },
     {},
     message_deprecation_details="",
     field_deprecation_details={
@@ -340,6 +349,19 @@ ListDisksRequest = _message_class(
     enum_value_deprecations={},
 )
 ListDisksRequest.__module__ = __name__
+
+ListAggregatedDisksRequest = _message_class(
+    "nebius.compute.v1.ListAggregatedDisksRequest",
+    "ListAggregatedDisksRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListAggregatedDisksRequest.__module__ = __name__
 
 CreateDiskRequest = _message_class(
     "nebius.compute.v1.CreateDiskRequest",
@@ -503,6 +525,22 @@ GetDiskSnapshotRequest.__module__ = __name__
 ListDiskSnapshotsRequest = _message_class(
     "nebius.compute.v1.ListDiskSnapshotsRequest",
     "ListDiskSnapshotsRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id", "region": "region"},
+    {},
+    {
+        "parent_id": "Identifier of the parent resource",
+        "region": "Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListDiskSnapshotsRequest.__module__ = __name__
+
+ListAggregatedDiskSnapshotsRequest = _message_class(
+    "nebius.compute.v1.ListAggregatedDiskSnapshotsRequest",
+    "ListAggregatedDiskSnapshotsRequest",
     {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
     {},
     {"parent_id": "Identifier of the parent resource"},
@@ -511,7 +549,7 @@ ListDiskSnapshotsRequest = _message_class(
     field_deprecation_details={},
     enum_value_deprecations={},
 )
-ListDiskSnapshotsRequest.__module__ = __name__
+ListAggregatedDiskSnapshotsRequest.__module__ = __name__
 
 ListDiskSnapshotsResponse = _message_class(
     "nebius.compute.v1.ListDiskSnapshotsResponse",
@@ -685,9 +723,18 @@ GetFilesystemRequest.__module__ = __name__
 ListFilesystemsRequest = _message_class(
     "nebius.compute.v1.ListFilesystemsRequest",
     "ListFilesystemsRequest",
-    {"filter": "filter", "page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {
+        "filter": "filter",
+        "page_size": "page_size",
+        "page_token": "page_token",
+        "parent_id": "parent_id",
+        "region": "region",
+    },
     {},
-    {"filter": "Supported until 06/16/25. It is not implemented, filtering could be done on client side."},
+    {
+        "filter": "Supported until 06/16/25. It is not implemented, filtering could be done on client side.",
+        "region": "Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used.",
+    },
     {},
     message_deprecation_details="",
     field_deprecation_details={
@@ -696,6 +743,19 @@ ListFilesystemsRequest = _message_class(
     enum_value_deprecations={},
 )
 ListFilesystemsRequest.__module__ = __name__
+
+ListAggregatedFilesystemsRequest = _message_class(
+    "nebius.compute.v1.ListAggregatedFilesystemsRequest",
+    "ListAggregatedFilesystemsRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListAggregatedFilesystemsRequest.__module__ = __name__
 
 CreateFilesystemRequest = _message_class(
     "nebius.compute.v1.CreateFilesystemRequest",
@@ -836,9 +896,18 @@ GetGpuClusterRequest.__module__ = __name__
 ListGpuClustersRequest = _message_class(
     "nebius.compute.v1.ListGpuClustersRequest",
     "ListGpuClustersRequest",
-    {"filter": "filter", "page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {
+        "filter": "filter",
+        "page_size": "page_size",
+        "page_token": "page_token",
+        "parent_id": "parent_id",
+        "region": "region",
+    },
     {},
-    {"filter": "Supported until 06/16/25. It is not implemented, filtering could be done on client side."},
+    {
+        "filter": "Supported until 06/16/25. It is not implemented, filtering could be done on client side.",
+        "region": "Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used.",
+    },
     {},
     message_deprecation_details="",
     field_deprecation_details={
@@ -847,6 +916,19 @@ ListGpuClustersRequest = _message_class(
     enum_value_deprecations={},
 )
 ListGpuClustersRequest.__module__ = __name__
+
+ListAggregatedGpuClustersRequest = _message_class(
+    "nebius.compute.v1.ListAggregatedGpuClustersRequest",
+    "ListAggregatedGpuClustersRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListAggregatedGpuClustersRequest.__module__ = __name__
 
 CreateGpuClusterRequest = _message_class(
     "nebius.compute.v1.CreateGpuClusterRequest",
@@ -1065,9 +1147,18 @@ GetImageLatestByFamilyRequest.__module__ = __name__
 ListImagesRequest = _message_class(
     "nebius.compute.v1.ListImagesRequest",
     "ListImagesRequest",
-    {"filter": "filter", "page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {
+        "filter": "filter",
+        "page_size": "page_size",
+        "page_token": "page_token",
+        "parent_id": "parent_id",
+        "region": "region",
+    },
     {},
-    {"filter": "Supported until 06/16/25. It is not implemented, filtering could be done on client side."},
+    {
+        "filter": "Supported until 06/16/25. It is not implemented, filtering could be done on client side.",
+        "region": "Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used.",
+    },
     {},
     message_deprecation_details="",
     field_deprecation_details={
@@ -1076,6 +1167,19 @@ ListImagesRequest = _message_class(
     enum_value_deprecations={},
 )
 ListImagesRequest.__module__ = __name__
+
+ListAggregatedImagesRequest = _message_class(
+    "nebius.compute.v1.ListAggregatedImagesRequest",
+    "ListAggregatedImagesRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListAggregatedImagesRequest.__module__ = __name__
 
 CreateImageRequest = _message_class(
     "nebius.compute.v1.CreateImageRequest",
@@ -1541,6 +1645,21 @@ GetInstanceRequest.__module__ = __name__
 ListInstancesRequest = _message_class(
     "nebius.compute.v1.ListInstancesRequest",
     "ListInstancesRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id", "region": "region"},
+    {},
+    {
+        "region": "Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListInstancesRequest.__module__ = __name__
+
+ListAggregatedInstancesRequest = _message_class(
+    "nebius.compute.v1.ListAggregatedInstancesRequest",
+    "ListAggregatedInstancesRequest",
     {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
     {},
     {},
@@ -1549,7 +1668,7 @@ ListInstancesRequest = _message_class(
     field_deprecation_details={},
     enum_value_deprecations={},
 )
-ListInstancesRequest.__module__ = __name__
+ListAggregatedInstancesRequest.__module__ = __name__
 
 CreateInstanceRequest = _message_class(
     "nebius.compute.v1.CreateInstanceRequest",
@@ -1759,6 +1878,22 @@ GetMaintenanceEventByInstanceRequest.__module__ = __name__
 ListMaintenanceEventsRequest = _message_class(
     "nebius.compute.v1.ListMaintenanceEventsRequest",
     "ListMaintenanceEventsRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id", "region": "region"},
+    {},
+    {
+        "parent_id": "Parent ID of maintenance events.",
+        "region": "Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListMaintenanceEventsRequest.__module__ = __name__
+
+ListActiveAggregatedMaintenanceEventsRequest = _message_class(
+    "nebius.compute.v1.ListActiveAggregatedMaintenanceEventsRequest",
+    "ListActiveAggregatedMaintenanceEventsRequest",
     {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
     {},
     {"parent_id": "Parent ID of maintenance events."},
@@ -1767,7 +1902,7 @@ ListMaintenanceEventsRequest = _message_class(
     field_deprecation_details={},
     enum_value_deprecations={},
 )
-ListMaintenanceEventsRequest.__module__ = __name__
+ListActiveAggregatedMaintenanceEventsRequest.__module__ = __name__
 
 ListMaintenanceEventsResponse = _message_class(
     "nebius.compute.v1.ListMaintenanceEventsResponse",
@@ -2121,6 +2256,22 @@ GetNVLInstanceGroupRequest.__module__ = __name__
 ListNVLInstanceGroupsRequest = _message_class(
     "nebius.compute.v1.ListNVLInstanceGroupsRequest",
     "ListNVLInstanceGroupsRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id", "region": "region"},
+    {},
+    {
+        "parent_id": "Identifier of the parent project for the NVL InstanceGroup.",
+        "region": "Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListNVLInstanceGroupsRequest.__module__ = __name__
+
+ListAggregatedNVLInstanceGroupsRequest = _message_class(
+    "nebius.compute.v1.ListAggregatedNVLInstanceGroupsRequest",
+    "ListAggregatedNVLInstanceGroupsRequest",
     {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
     {},
     {"parent_id": "Identifier of the parent project for the NVL InstanceGroup."},
@@ -2129,7 +2280,7 @@ ListNVLInstanceGroupsRequest = _message_class(
     field_deprecation_details={},
     enum_value_deprecations={},
 )
-ListNVLInstanceGroupsRequest.__module__ = __name__
+ListAggregatedNVLInstanceGroupsRequest.__module__ = __name__
 
 ListNVLInstanceGroupsResponse = _message_class(
     "nebius.compute.v1.ListNVLInstanceGroupsResponse",
@@ -2249,6 +2400,22 @@ PlatformStatus.__module__ = __name__
 ListPlatformsRequest = _message_class(
     "nebius.compute.v1.ListPlatformsRequest",
     "ListPlatformsRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id", "region": "region"},
+    {},
+    {
+        "parent_id": "ID of the parent project for the platform request.",
+        "region": "Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListPlatformsRequest.__module__ = __name__
+
+ListAggregatedPlatformsRequest = _message_class(
+    "nebius.compute.v1.ListAggregatedPlatformsRequest",
+    "ListAggregatedPlatformsRequest",
     {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
     {},
     {"parent_id": "ID of the parent project for the platform request."},
@@ -2257,7 +2424,7 @@ ListPlatformsRequest = _message_class(
     field_deprecation_details={},
     enum_value_deprecations={},
 )
-ListPlatformsRequest.__module__ = __name__
+ListAggregatedPlatformsRequest.__module__ = __name__
 
 ListPlatformsResponse = _message_class(
     "nebius.compute.v1.ListPlatformsResponse",
@@ -2339,6 +2506,14 @@ class DiskServiceClient(_ClientWithOperations):
         "Lists all disks within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.compute.v1.ListDisksResponse"), **kwargs
+        )
+
+    def list_aggregated(
+        self, request: ListAggregatedDisksRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedDisksRequest, ListDisksResponse]:
+        "Lists disks within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated", request, _REGISTRY.message_class("nebius.compute.v1.ListDisksResponse"), **kwargs
         )
 
     def create(
@@ -2492,6 +2667,14 @@ class DiskSnapshotServiceClient(_ClientWithOperations):
             "List", request, _REGISTRY.message_class("nebius.compute.v1.ListDiskSnapshotsResponse"), **kwargs
         )
 
+    def list_aggregated(
+        self, request: ListAggregatedDiskSnapshotsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedDiskSnapshotsRequest, ListDiskSnapshotsResponse]:
+        "Lists disk snapshots within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated", request, _REGISTRY.message_class("nebius.compute.v1.ListDiskSnapshotsResponse"), **kwargs
+        )
+
     def list_by_disk(
         self, request: ListDiskSnapshotsByDiskRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListDiskSnapshotsByDiskRequest, ListDiskSnapshotsByDiskResponse]:
@@ -2641,6 +2824,14 @@ class FilesystemServiceClient(_ClientWithOperations):
             "List", request, _REGISTRY.message_class("nebius.compute.v1.ListFilesystemsResponse"), **kwargs
         )
 
+    def list_aggregated(
+        self, request: ListAggregatedFilesystemsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedFilesystemsRequest, ListFilesystemsResponse]:
+        "Lists filesystems within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated", request, _REGISTRY.message_class("nebius.compute.v1.ListFilesystemsResponse"), **kwargs
+        )
+
     def create(
         self, request: CreateFilesystemRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[CreateFilesystemRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
@@ -2788,6 +2979,14 @@ class GpuClusterServiceClient(_ClientWithOperations):
         "Lists GPU clusters within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.compute.v1.ListGpuClustersResponse"), **kwargs
+        )
+
+    def list_aggregated(
+        self, request: ListAggregatedGpuClustersRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedGpuClustersRequest, ListGpuClustersResponse]:
+        "Lists GPU clusters within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated", request, _REGISTRY.message_class("nebius.compute.v1.ListGpuClustersResponse"), **kwargs
         )
 
     def create(
@@ -2943,6 +3142,14 @@ class ImageServiceClient(_ClientWithOperations):
         "Lists all images within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.compute.v1.ListImagesResponse"), **kwargs
+        )
+
+    def list_aggregated(
+        self, request: ListAggregatedImagesRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedImagesRequest, ListImagesResponse]:
+        "Lists images within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated", request, _REGISTRY.message_class("nebius.compute.v1.ListImagesResponse"), **kwargs
         )
 
     def create(
@@ -3108,6 +3315,14 @@ class InstanceServiceClient(_ClientWithOperations):
         "Lists all VM instances within the specified parent.\n\nThe request object is returned without starting the RPC."
         return super().request(
             "List", request, _REGISTRY.message_class("nebius.compute.v1.ListInstancesResponse"), **kwargs
+        )
+
+    def list_aggregated(
+        self, request: ListAggregatedInstancesRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedInstancesRequest, ListInstancesResponse]:
+        "Lists all VM instances within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated", request, _REGISTRY.message_class("nebius.compute.v1.ListInstancesResponse"), **kwargs
         )
 
     def list_instances_by_nvl_instance_group(
@@ -3286,6 +3501,17 @@ class MaintenanceServiceClient(_Client):
             "ListActive", request, _REGISTRY.message_class("nebius.compute.v1.ListMaintenanceEventsResponse"), **kwargs
         )
 
+    def list_active_aggregated(
+        self, request: ListActiveAggregatedMaintenanceEventsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListActiveAggregatedMaintenanceEventsRequest, ListMaintenanceEventsResponse]:
+        "Lists unfinished maintenance events within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListActiveAggregated",
+            request,
+            _REGISTRY.message_class("nebius.compute.v1.ListMaintenanceEventsResponse"),
+            **kwargs,
+        )
+
 
 _register_client("nebius.compute.v1.MaintenanceService", MaintenanceServiceClient)
 
@@ -3423,6 +3649,17 @@ class NVLInstanceGroupServiceClient(_ClientWithOperations):
             "List", request, _REGISTRY.message_class("nebius.compute.v1.ListNVLInstanceGroupsResponse"), **kwargs
         )
 
+    def list_aggregated(
+        self, request: ListAggregatedNVLInstanceGroupsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedNVLInstanceGroupsRequest, ListNVLInstanceGroupsResponse]:
+        "Lists all NVL InstanceGroups within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated",
+            request,
+            _REGISTRY.message_class("nebius.compute.v1.ListNVLInstanceGroupsResponse"),
+            **kwargs,
+        )
+
     def update(
         self, request: UpdateNVLInstanceGroupRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[UpdateNVLInstanceGroupRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
@@ -3512,6 +3749,14 @@ class PlatformServiceClient(_Client):
             "List", request, _REGISTRY.message_class("nebius.compute.v1.ListPlatformsResponse"), **kwargs
         )
 
+    def list_aggregated(
+        self, request: ListAggregatedPlatformsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedPlatformsRequest, ListPlatformsResponse]:
+        "Lists compute platforms within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated", request, _REGISTRY.message_class("nebius.compute.v1.ListPlatformsResponse"), **kwargs
+        )
+
 
 _register_client("nebius.compute.v1.PlatformService", PlatformServiceClient)
 
@@ -3581,6 +3826,15 @@ __all__ = [
     "InstanceSpec",
     "InstanceStatus",
     "InstanceStatusInfinibandTopologyPath",
+    "ListActiveAggregatedMaintenanceEventsRequest",
+    "ListAggregatedDiskSnapshotsRequest",
+    "ListAggregatedDisksRequest",
+    "ListAggregatedFilesystemsRequest",
+    "ListAggregatedGpuClustersRequest",
+    "ListAggregatedImagesRequest",
+    "ListAggregatedInstancesRequest",
+    "ListAggregatedNVLInstanceGroupsRequest",
+    "ListAggregatedPlatformsRequest",
     "ListDiskSnapshotsByDiskRequest",
     "ListDiskSnapshotsByDiskResponse",
     "ListDiskSnapshotsRequest",

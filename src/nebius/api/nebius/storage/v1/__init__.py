@@ -49,7 +49,7 @@ _register_file(
 )
 _register_file(
     "nebius/common/v1/metadata.proto",
-    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xa4\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"X\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04nameBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
+    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xc3\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\x07R\x06region\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"p\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06regionBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
 )
 _register_file(
     "nebius/storage/v1/bucket_counters.proto",
@@ -97,7 +97,7 @@ _register_file(
 )
 _register_file(
     "nebius/storage/v1/bucket_service.proto",
-    b'\n&nebius/storage/v1/bucket_service.proto\x12\x11nebius.storage.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a\x1enebius/storage/v1/bucket.proto"<\n\x10GetBucketRequest\x12(\n\x02id\x18\x01 \x01(\tB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\n\rstoragebucketR\x02id"_\n\x16GetBucketByNameRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name"\xa2\x01\n\x13CreateBucketRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x127\n\x04spec\x18\x02 \x01(\x0b2\x1d.nebius.storage.v1.BucketSpecB\x04\xbaJ\x01\x07R\x04spec"\x9c\x01\n\x13UpdateBucketRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x121\n\x04spec\x18\x02 \x01(\x0b2\x1d.nebius.storage.v1.BucketSpecR\x04spec"\xb0\x01\n\x13DeleteBucketRequest\x12(\n\x02id\x18\x01 \x01(\tB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\n\rstoragebucketR\x02id\x127\n\x08purge_at\x18\x03 \x01(\x0b2\x1a.google.protobuf.TimestampH\x00R\x07purgeAt\x12-\n\x03ttl\x18\x04 \x01(\x0b2\x19.google.protobuf.DurationH\x00R\x03ttlB\x07\n\x05purge">\n\x12PurgeBucketRequest\x12(\n\x02id\x18\x01 \x01(\tB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\n\rstoragebucketR\x02id"A\n\x15UndeleteBucketRequest\x12(\n\x02id\x18\x01 \x01(\tB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\n\rstoragebucketR\x02id"\x99\x01\n\x12ListBucketsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06filter\x18\x04 \x01(\tR\x06filter"n\n\x13ListBucketsResponse\x12/\n\x05items\x18\x01 \x03(\x0b2\x19.nebius.storage.v1.BucketR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\xf4\x02\n\x1cListBucketsWithFilterRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12Q\n\x07filters\x18\x04 \x01(\x0b27.nebius.storage.v1.ListBucketsWithFilterRequest.FiltersR\x07filters\x1a\x93\x01\n\x07Filters\x12K\n\x0bbucket_type\x18\x01 \x01(\x0e2*.nebius.storage.v1.BucketStatus.BucketTypeR\nbucketType\x12;\n\rfilesystem_id\x18\x02 \x01(\tB\x16\xe2J\x13\n\x11computefilesystemR\x0cfilesystemId"x\n\x1dListBucketsWithFilterResponse\x12/\n\x05items\x18\x01 \x03(\x0b2\x19.nebius.storage.v1.BucketR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x92\x06\n\rBucketService\x12E\n\x03Get\x12#.nebius.storage.v1.GetBucketRequest\x1a\x19.nebius.storage.v1.Bucket\x12Q\n\tGetByName\x12).nebius.storage.v1.GetBucketByNameRequest\x1a\x19.nebius.storage.v1.Bucket\x12U\n\x04List\x12%.nebius.storage.v1.ListBucketsRequest\x1a&.nebius.storage.v1.ListBucketsResponse\x12s\n\x0eListWithFilter\x12/.nebius.storage.v1.ListBucketsWithFilterRequest\x1a0.nebius.storage.v1.ListBucketsWithFilterResponse\x12M\n\x06Create\x12&.nebius.storage.v1.CreateBucketRequest\x1a\x1b.nebius.common.v1.Operation\x12M\n\x06Update\x12&.nebius.storage.v1.UpdateBucketRequest\x1a\x1b.nebius.common.v1.Operation\x12M\n\x06Delete\x12&.nebius.storage.v1.DeleteBucketRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n\x05Purge\x12%.nebius.storage.v1.PurgeBucketRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n\x08Undelete\x12(.nebius.storage.v1.UndeleteBucketRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x0e\xbaJ\x0bcpl.storageBa\n\x18ai.nebius.pub.storage.v1B\x12BucketServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/storage/v1b\x06proto3',
+    b'\n&nebius/storage/v1/bucket_service.proto\x12\x11nebius.storage.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a\x1enebius/storage/v1/bucket.proto"<\n\x10GetBucketRequest\x12(\n\x02id\x18\x01 \x01(\tB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\n\rstoragebucketR\x02id"w\n\x16GetBucketByNameRequest\x12)\n\tparent_id\x18\x01 \x01(\tB\x0c\xe2J\t\n\x07projectR\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\x12\x16\n\x06region\x18\x04 \x01(\tR\x06region"\xa2\x01\n\x13CreateBucketRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x127\n\x04spec\x18\x02 \x01(\x0b2\x1d.nebius.storage.v1.BucketSpecB\x04\xbaJ\x01\x07R\x04spec"\x9c\x01\n\x13UpdateBucketRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x121\n\x04spec\x18\x02 \x01(\x0b2\x1d.nebius.storage.v1.BucketSpecR\x04spec"\xb0\x01\n\x13DeleteBucketRequest\x12(\n\x02id\x18\x01 \x01(\tB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\n\rstoragebucketR\x02id\x127\n\x08purge_at\x18\x03 \x01(\x0b2\x1a.google.protobuf.TimestampH\x00R\x07purgeAt\x12-\n\x03ttl\x18\x04 \x01(\x0b2\x19.google.protobuf.DurationH\x00R\x03ttlB\x07\n\x05purge">\n\x12PurgeBucketRequest\x12(\n\x02id\x18\x01 \x01(\tB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\n\rstoragebucketR\x02id"A\n\x15UndeleteBucketRequest\x12(\n\x02id\x18\x01 \x01(\tB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\n\rstoragebucketR\x02id"\xb1\x01\n\x12ListBucketsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06filter\x18\x04 \x01(\tR\x06filter\x12\x16\n\x06region\x18\x06 \x01(\tR\x06region"\xa3\x01\n\x1cListAggregatedBucketsRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06filter\x18\x04 \x01(\tR\x06filter"n\n\x13ListBucketsResponse\x12/\n\x05items\x18\x01 \x03(\x0b2\x19.nebius.storage.v1.BucketR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\x8c\x03\n\x1cListBucketsWithFilterRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12Q\n\x07filters\x18\x04 \x01(\x0b27.nebius.storage.v1.ListBucketsWithFilterRequest.FiltersR\x07filters\x12\x16\n\x06region\x18\x05 \x01(\tR\x06region\x1a\x93\x01\n\x07Filters\x12K\n\x0bbucket_type\x18\x01 \x01(\x0e2*.nebius.storage.v1.BucketStatus.BucketTypeR\nbucketType\x12;\n\rfilesystem_id\x18\x02 \x01(\tB\x16\xe2J\x13\n\x11computefilesystemR\x0cfilesystemId"\xe8\x01\n&ListBucketsWithFilterAggregatedRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12Q\n\x07filters\x18\x04 \x01(\x0b27.nebius.storage.v1.ListBucketsWithFilterRequest.FiltersR\x07filters"x\n\x1dListBucketsWithFilterResponse\x12/\n\x05items\x18\x01 \x03(\x0b2\x19.nebius.storage.v1.BucketR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x87\x08\n\rBucketService\x12E\n\x03Get\x12#.nebius.storage.v1.GetBucketRequest\x1a\x19.nebius.storage.v1.Bucket\x12Q\n\tGetByName\x12).nebius.storage.v1.GetBucketByNameRequest\x1a\x19.nebius.storage.v1.Bucket\x12U\n\x04List\x12%.nebius.storage.v1.ListBucketsRequest\x1a&.nebius.storage.v1.ListBucketsResponse\x12i\n\x0eListAggregated\x12/.nebius.storage.v1.ListAggregatedBucketsRequest\x1a&.nebius.storage.v1.ListBucketsResponse\x12s\n\x0eListWithFilter\x12/.nebius.storage.v1.ListBucketsWithFilterRequest\x1a0.nebius.storage.v1.ListBucketsWithFilterResponse\x12\x87\x01\n\x18ListWithFilterAggregated\x129.nebius.storage.v1.ListBucketsWithFilterAggregatedRequest\x1a0.nebius.storage.v1.ListBucketsWithFilterResponse\x12M\n\x06Create\x12&.nebius.storage.v1.CreateBucketRequest\x1a\x1b.nebius.common.v1.Operation\x12M\n\x06Update\x12&.nebius.storage.v1.UpdateBucketRequest\x1a\x1b.nebius.common.v1.Operation\x12M\n\x06Delete\x12&.nebius.storage.v1.DeleteBucketRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n\x05Purge\x12%.nebius.storage.v1.PurgeBucketRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n\x08Undelete\x12(.nebius.storage.v1.UndeleteBucketRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x0e\xbaJ\x0bcpl.storageBa\n\x18ai.nebius.pub.storage.v1B\x12BucketServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/storage/v1b\x06proto3',
 )
 _register_file(
     "nebius/storage/v1/inventory.proto",
@@ -113,7 +113,7 @@ _register_file(
 )
 _register_file(
     "nebius/storage/v1/transfer_service.proto",
-    b'\n(nebius/storage/v1/transfer_service.proto\x12\x11nebius.storage.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a nebius/storage/v1/transfer.proto"@\n\x12GetTransferRequest\x12*\n\x02id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n\x0fstoragetransferR\x02id"\x83\x01\n\x14ListTransfersRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"r\n\x15ListTransfersResponse\x121\n\x05items\x18\x01 \x03(\x0b2\x1b.nebius.storage.v1.TransferR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\xa8\x01\n\x15CreateTransferRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12;\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.storage.v1.TransferSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"\x9c\x01\n\x15UpdateTransferRequest\x12F\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x06\xbaH\x03\xc8\x01\x01R\x08metadata\x12;\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.storage.v1.TransferSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"A\n\x13StopTransferRequest\x12*\n\x02id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n\x0fstoragetransferR\x02id"C\n\x15ResumeTransferRequest\x12*\n\x02id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n\x0fstoragetransferR\x02id"n\n\x15DeleteTransferRequest\x12*\n\x02id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n\x0fstoragetransferR\x02id\x12)\n\x10resource_version\x18\x02 \x01(\x03R\x0fresourceVersion"\x95\x01\n\x1aGetIterationHistoryRequest\x12;\n\x0btransfer_id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n\x0fstoragetransferR\ntransferId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x8b\x01\n\x1bGetIterationHistoryResponse\x12D\n\niterations\x18\x01 \x03(\x0b2$.nebius.storage.v1.TransferIterationR\niterations\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xa1\x06\n\x0fTransferService\x12I\n\x03Get\x12%.nebius.storage.v1.GetTransferRequest\x1a\x1b.nebius.storage.v1.Transfer\x12L\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x1b.nebius.storage.v1.Transfer\x12Y\n\x04List\x12\'.nebius.storage.v1.ListTransfersRequest\x1a(.nebius.storage.v1.ListTransfersResponse\x12O\n\x06Create\x12(.nebius.storage.v1.CreateTransferRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Update\x12(.nebius.storage.v1.UpdateTransferRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n\x04Stop\x12&.nebius.storage.v1.StopTransferRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Resume\x12(.nebius.storage.v1.ResumeTransferRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Delete\x12(.nebius.storage.v1.DeleteTransferRequest\x1a\x1b.nebius.common.v1.Operation\x12t\n\x13GetIterationHistory\x12-.nebius.storage.v1.GetIterationHistoryRequest\x1a..nebius.storage.v1.GetIterationHistoryResponse\x1a\x13\xbaJ\x10transfer.storageBc\n\x18ai.nebius.pub.storage.v1B\x14TransferServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/storage/v1b\x06proto3',
+    b'\n(nebius/storage/v1/transfer_service.proto\x12\x11nebius.storage.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a nebius/storage/v1/transfer.proto"@\n\x12GetTransferRequest\x12*\n\x02id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n\x0fstoragetransferR\x02id"\x9b\x01\n\x14ListTransfersRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x16\n\x06region\x18\x04 \x01(\tR\x06region"\x8d\x01\n\x1eListAggregatedTransfersRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"r\n\x15ListTransfersResponse\x121\n\x05items\x18\x01 \x03(\x0b2\x1b.nebius.storage.v1.TransferR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\xa8\x01\n\x15CreateTransferRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12;\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.storage.v1.TransferSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"\x9c\x01\n\x15UpdateTransferRequest\x12F\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x06\xbaH\x03\xc8\x01\x01R\x08metadata\x12;\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.storage.v1.TransferSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"A\n\x13StopTransferRequest\x12*\n\x02id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n\x0fstoragetransferR\x02id"C\n\x15ResumeTransferRequest\x12*\n\x02id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n\x0fstoragetransferR\x02id"n\n\x15DeleteTransferRequest\x12*\n\x02id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n\x0fstoragetransferR\x02id\x12)\n\x10resource_version\x18\x02 \x01(\x03R\x0fresourceVersion"\x95\x01\n\x1aGetIterationHistoryRequest\x12;\n\x0btransfer_id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n\x0fstoragetransferR\ntransferId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"\x8b\x01\n\x1bGetIterationHistoryResponse\x12D\n\niterations\x18\x01 \x03(\x0b2$.nebius.storage.v1.TransferIterationR\niterations\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\x90\x07\n\x0fTransferService\x12I\n\x03Get\x12%.nebius.storage.v1.GetTransferRequest\x1a\x1b.nebius.storage.v1.Transfer\x12L\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x1b.nebius.storage.v1.Transfer\x12Y\n\x04List\x12\'.nebius.storage.v1.ListTransfersRequest\x1a(.nebius.storage.v1.ListTransfersResponse\x12m\n\x0eListAggregated\x121.nebius.storage.v1.ListAggregatedTransfersRequest\x1a(.nebius.storage.v1.ListTransfersResponse\x12O\n\x06Create\x12(.nebius.storage.v1.CreateTransferRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Update\x12(.nebius.storage.v1.UpdateTransferRequest\x1a\x1b.nebius.common.v1.Operation\x12K\n\x04Stop\x12&.nebius.storage.v1.StopTransferRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Resume\x12(.nebius.storage.v1.ResumeTransferRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Delete\x12(.nebius.storage.v1.DeleteTransferRequest\x1a\x1b.nebius.common.v1.Operation\x12t\n\x13GetIterationHistory\x12-.nebius.storage.v1.GetIterationHistoryRequest\x1a..nebius.storage.v1.GetIterationHistoryResponse\x1a\x13\xbaJ\x10transfer.storageBc\n\x18ai.nebius.pub.storage.v1B\x14TransferServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/storage/v1b\x06proto3',
 )
 
 StorageClass = _enum_class(
@@ -455,9 +455,11 @@ GetBucketRequest.__module__ = __name__
 GetBucketByNameRequest = _message_class(
     "nebius.storage.v1.GetBucketByNameRequest",
     "GetBucketByNameRequest",
-    {"name": "name", "parent_id": "parent_id"},
+    {"name": "name", "parent_id": "parent_id", "region": "region"},
     {},
-    {},
+    {
+        "region": "Region in which to search for the bucket, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used."
+    },
     {},
     message_deprecation_details="",
     field_deprecation_details={},
@@ -538,10 +540,35 @@ UndeleteBucketRequest.__module__ = __name__
 ListBucketsRequest = _message_class(
     "nebius.storage.v1.ListBucketsRequest",
     "ListBucketsRequest",
-    {"filter": "filter", "page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {
+        "filter": "filter",
+        "page_size": "page_size",
+        "page_token": "page_token",
+        "parent_id": "parent_id",
+        "region": "region",
+    },
     {},
     {
         "filter": "A filter to narrow down the results based on specific criteria.",
+        "page_size": "Specifies the maximum number of items to return in the response.",
+        "page_token": "Token for pagination, allowing the retrieval of the next set of results.",
+        "parent_id": "Represents the container ID.",
+        "region": "Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListBucketsRequest.__module__ = __name__
+
+ListAggregatedBucketsRequest = _message_class(
+    "nebius.storage.v1.ListAggregatedBucketsRequest",
+    "ListAggregatedBucketsRequest",
+    {"filter": "filter", "page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {},
+    {
+        "filter": "Filters the buckets by the specified criteria.",
         "page_size": "Specifies the maximum number of items to return in the response.",
         "page_token": "Token for pagination, allowing the retrieval of the next set of results.",
         "parent_id": "Represents the container ID.",
@@ -551,7 +578,7 @@ ListBucketsRequest = _message_class(
     field_deprecation_details={},
     enum_value_deprecations={},
 )
-ListBucketsRequest.__module__ = __name__
+ListAggregatedBucketsRequest.__module__ = __name__
 
 ListBucketsResponse = _message_class(
     "nebius.storage.v1.ListBucketsResponse",
@@ -572,13 +599,20 @@ ListBucketsResponse.__module__ = __name__
 ListBucketsWithFilterRequest = _message_class(
     "nebius.storage.v1.ListBucketsWithFilterRequest",
     "ListBucketsWithFilterRequest",
-    {"filters": "filters", "page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {
+        "filters": "filters",
+        "page_size": "page_size",
+        "page_token": "page_token",
+        "parent_id": "parent_id",
+        "region": "region",
+    },
     {},
     {
         "filters": "Additional filters for buckets.",
         "page_size": "Specifies the maximum number of items to return in the response.",
         "page_token": "Token for pagination, allowing the retrieval of the next set of results.",
         "parent_id": "Represents the container ID.",
+        "region": "Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used.",
     },
     {},
     message_deprecation_details="",
@@ -604,6 +638,24 @@ ListBucketsWithFilterRequest__Filters = _message_class(
 ListBucketsWithFilterRequest__Filters.__module__ = __name__
 
 setattr(ListBucketsWithFilterRequest, "Filters", ListBucketsWithFilterRequest__Filters)
+ListBucketsWithFilterAggregatedRequest = _message_class(
+    "nebius.storage.v1.ListBucketsWithFilterAggregatedRequest",
+    "ListBucketsWithFilterAggregatedRequest",
+    {"filters": "filters", "page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {},
+    {
+        "filters": "Filters the buckets by type and filesystem.",
+        "page_size": "Specifies the maximum number of items to return in the response.",
+        "page_token": "Token for pagination, allowing the retrieval of the next set of results.",
+        "parent_id": "Represents the container ID.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListBucketsWithFilterAggregatedRequest.__module__ = __name__
+
 ListBucketsWithFilterResponse = _message_class(
     "nebius.storage.v1.ListBucketsWithFilterResponse",
     "ListBucketsWithFilterResponse",
@@ -1600,6 +1652,24 @@ GetTransferRequest.__module__ = __name__
 ListTransfersRequest = _message_class(
     "nebius.storage.v1.ListTransfersRequest",
     "ListTransfersRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id", "region": "region"},
+    {},
+    {
+        "page_size": "Specifies the maximum number of items to return in the response. Default: 10.",
+        "page_token": "Token for pagination, allowing the retrieval of the next set of results.",
+        "parent_id": "Represents the container ID.",
+        "region": "Region in which to list resources, such as ``eu-north1`` or ``us-central1``.\nIf omitted, the default resource region is used.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListTransfersRequest.__module__ = __name__
+
+ListAggregatedTransfersRequest = _message_class(
+    "nebius.storage.v1.ListAggregatedTransfersRequest",
+    "ListAggregatedTransfersRequest",
     {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
     {},
     {
@@ -1612,7 +1682,7 @@ ListTransfersRequest = _message_class(
     field_deprecation_details={},
     enum_value_deprecations={},
 )
-ListTransfersRequest.__module__ = __name__
+ListAggregatedTransfersRequest.__module__ = __name__
 
 ListTransfersResponse = _message_class(
     "nebius.storage.v1.ListTransfersResponse",
@@ -1799,12 +1869,31 @@ class BucketServiceClient(_ClientWithOperations):
             "List", request, _REGISTRY.message_class("nebius.storage.v1.ListBucketsResponse"), **kwargs
         )
 
+    def list_aggregated(
+        self, request: ListAggregatedBucketsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedBucketsRequest, ListBucketsResponse]:
+        "Lists buckets within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated", request, _REGISTRY.message_class("nebius.storage.v1.ListBucketsResponse"), **kwargs
+        )
+
     def list_with_filter(
         self, request: ListBucketsWithFilterRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[ListBucketsWithFilterRequest, ListBucketsWithFilterResponse]:
         "ListWithFilter lists only buckets with specified filters (e.g. bucket\\_type and filesystem\\_id).\n\nThe request object is returned without starting the RPC."
         return super().request(
             "ListWithFilter",
+            request,
+            _REGISTRY.message_class("nebius.storage.v1.ListBucketsWithFilterResponse"),
+            **kwargs,
+        )
+
+    def list_with_filter_aggregated(
+        self, request: ListBucketsWithFilterAggregatedRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListBucketsWithFilterAggregatedRequest, ListBucketsWithFilterResponse]:
+        "Lists buckets within the specified parent across available regions.\nApplies the specified filters.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListWithFilterAggregated",
             request,
             _REGISTRY.message_class("nebius.storage.v1.ListBucketsWithFilterResponse"),
             **kwargs,
@@ -2128,6 +2217,14 @@ class TransferServiceClient(_ClientWithOperations):
             "List", request, _REGISTRY.message_class("nebius.storage.v1.ListTransfersResponse"), **kwargs
         )
 
+    def list_aggregated(
+        self, request: ListAggregatedTransfersRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAggregatedTransfersRequest, ListTransfersResponse]:
+        "Lists transfers within the specified parent across available regions.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "ListAggregated", request, _REGISTRY.message_class("nebius.storage.v1.ListTransfersResponse"), **kwargs
+        )
+
     def create(
         self, request: CreateTransferRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[CreateTransferRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
@@ -2285,8 +2382,11 @@ __all__ = [
     "LifecycleNoncurrentVersionTransition",
     "LifecycleRule",
     "LifecycleTransition",
+    "ListAggregatedBucketsRequest",
+    "ListAggregatedTransfersRequest",
     "ListBucketsRequest",
     "ListBucketsResponse",
+    "ListBucketsWithFilterAggregatedRequest",
     "ListBucketsWithFilterRequest",
     "ListBucketsWithFilterResponse",
     "ListInventoriesRequest",
