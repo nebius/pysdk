@@ -584,7 +584,7 @@ class StreamStatus(_Message):
         ...
     @property
     def last_error_message(self) -> _builtins.str:
-        """last error message when state = ERROR"""
+        """last error message when state = ERROR. A stream disabled in state = ERROR keeps it."""
         ...
     @last_error_message.setter
     def last_error_message(self, value: _builtins.str | None) -> None:
@@ -592,7 +592,7 @@ class StreamStatus(_Message):
         ...
     @property
     def error_since(self) -> _datetime | None:
-        """time the stream entered state = ERROR; unset in other states"""
+        """time the stream entered state = ERROR. A stream disabled in state = ERROR keeps it. Unset in other states."""
         ...
     @error_since.setter
     def error_since(self, value: _datetime | _SerializableMessage | None) -> None:
