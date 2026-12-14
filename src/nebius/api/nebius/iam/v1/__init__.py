@@ -889,7 +889,7 @@ OidcCredentialsProvider = _message_class(
 )
 OidcCredentialsProvider.__module__ = __name__
 
-OidcCredentialsProvider.__doc__ = 'The OIDC provider does not have to be a full OIDC provider, but it must expose\nOIDC discovery metadata at the "/.well-known/openid-configuration" endpoint.\nThe discovery metadata must contain "jwks\\_uri", which points to the JSON Web\nKey Set (JWKS). The JWKS contains public keys used to verify JSON\nWeb Tokens (JWTs) issued by the identity provider.'
+OidcCredentialsProvider.__doc__ = 'The OIDC provider does not have to be a full OIDC provider, but it must expose\nOIDC discovery metadata at the "/.well-known/openid-configuration" endpoint.\nThe discovery metadata must contain "jwks\\_uri", which points to the JSON Web\nKey Set (JWKS). The JWKS contains public keys used to verify JSON\nWeb Tokens (JWTs) issued by the identity provider.\n\nJWKS limits depend on how the keys are provided:\n\n* Fetched from jwks\\_uri: responses must not exceed 1 MB.\n  The service retains the first 100 keys and discards the rest.\n* Supplied in jwk\\_set\\_json: the JSON must not exceed 1 MB\n  or contain more than 20 keys.\n\nFor either source, the service verifies JWT signatures using only\nRS256 with RSA keys at least 2048 bits.'
 
 FederatedCredentialsStatus = _message_class(
     "nebius.iam.v1.FederatedCredentialsStatus",
@@ -3460,7 +3460,7 @@ from typing_extensions import Unpack as _Unpack
 
 
 class FederatedCredentialsServiceClient(_ClientWithOperations):
-    "[PUBLIC PREVIEW]\nThe federated credentials feature is currently fully available with Nebius Managed Kubernetes issuers.\nCustom external credentials providers are available only for early adopters.\nContact the support team to check whether this feature is available for your tenant.\nAlternatively, you can use them in conjunction with local JWK set storage without limitations.\n\nThis class provides client methods for the ``nebius.iam.v1.FederatedCredentialsService`` service."
+    "[PUBLIC PREVIEW] The federated credentials feature is currently fully available with Nebius Managed Kubernetes issuers. Custom external\ncredentials providers are available only for early adopters. Contact the support team to check whether this feature is available for your\ntenant. Alternatively, for custom identity providers, specify the JWKS directly in the federated credentials spec (see\nOidcCredentialsProvider.jwk\\_set\\_json)\n\nThis class provides client methods for the ``nebius.iam.v1.FederatedCredentialsService`` service."
 
     __service_name__ = "nebius.iam.v1.FederatedCredentialsService"
     """Fully qualified protobuf service name for RPC routes."""

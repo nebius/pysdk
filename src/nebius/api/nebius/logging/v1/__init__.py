@@ -350,8 +350,8 @@ StreamStatus = _message_class(
     },
     {},
     {
-        "error_since": "time the stream entered state = ERROR; unset in other states",
-        "last_error_message": "last error message when state = ERROR",
+        "error_since": "time the stream entered state = ERROR. A stream disabled in state = ERROR keeps it. Unset in other states.",
+        "last_error_message": "last error message when state = ERROR. A stream disabled in state = ERROR keeps it.",
         "object_storage_bucket_id": "ID of the destination Object Storage bucket. The service resolves it from ``spec.sink.object_storage`` on create.",
     },
     {},
