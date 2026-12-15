@@ -24,11 +24,487 @@ from .....base.protos.extensions import ExtensionRegistry as _ExtensionRegistry
 from .....base.protos.pb_enum import Enum as _Enum
 from .....base.protos.registry import Registry as _Registry
 from .....base.protos.unset import UnsetType as _UnsetType
+from ....google.protobuf import Value as _type_google_protobuf_Value
 from ...common.v1 import ResourceMetadata as _type_nebius_common_v1_ResourceMetadata
 
 REGISTRY: _Registry
 EXTENSIONS: _ExtensionRegistry
 EXTENSION_HANDLES: dict[str, _Extension[_Any]]
+
+class InfrastructureMaintenance(_Message):
+    """Details of an infrastructure maintenance event."""
+    @property
+    def metadata(self) -> _type_nebius_common_v1_ResourceMetadata:
+        """Identifier of the maintenance event."""
+        ...
+    @metadata.setter
+    def metadata(self, value: _type_nebius_common_v1_ResourceMetadata | None) -> None:
+        """Set or clear the generated ``metadata`` field."""
+        ...
+    @property
+    def spec(self) -> InfrastructureMaintenanceSpec:
+        """Current details of the maintenance event."""
+        ...
+    @spec.setter
+    def spec(self, value: InfrastructureMaintenanceSpec | None) -> None:
+        """Set or clear the generated ``spec`` field."""
+        ...
+    @property
+    def status(self) -> InfrastructureMaintenanceStatus:
+        """Announcement times and progress of the maintenance work."""
+        ...
+    @status.setter
+    def status(self, value: InfrastructureMaintenanceStatus | None) -> None:
+        """Set or clear the generated ``status`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        metadata: _type_nebius_common_v1_ResourceMetadata | None | _UnsetType = ...,
+        spec: InfrastructureMaintenanceSpec | None | _UnsetType = ...,
+        status: InfrastructureMaintenanceStatus | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class InfrastructureMaintenanceSpec(_Message):
+    """Scope, schedule, and description of a maintenance event."""
+    @property
+    def title(self) -> _builtins.str:
+        """Nonblank title of the maintenance event."""
+        ...
+    @title.setter
+    def title(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``title`` field."""
+        ...
+    @property
+    def description(self) -> _builtins.str:
+        """Nonblank description of the maintenance work."""
+        ...
+    @description.setter
+    def description(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``description`` field."""
+        ...
+    @property
+    def region(self) -> _builtins.str:
+        """Canonical region name, such as \"eu-north1\".\nThis name describes the affected scope."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    @property
+    def cluster(self) -> _builtins.str:
+        """Name of the affected cluster.\nEmpty when no name is available or the scope does not select a cluster."""
+        ...
+    @cluster.setter
+    def cluster(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``cluster`` field."""
+        ...
+    @property
+    def fabric_impact(self) -> FabricImpact:
+        """Expected extent of the maintenance impact."""
+        ...
+    @fabric_impact.setter
+    def fabric_impact(self, value: FabricImpact | None) -> None:
+        """Set or clear the generated ``fabric_impact`` field."""
+        ...
+    @property
+    def scheduled_start(self) -> _datetime | None:
+        """Start of the half-open maintenance interval."""
+        ...
+    @scheduled_start.setter
+    def scheduled_start(self, value: _datetime | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``scheduled_start`` field."""
+        ...
+    @property
+    def scheduled_end(self) -> _datetime | None:
+        """End of the half-open maintenance interval. It must be later than scheduled\\_start."""
+        ...
+    @scheduled_end.setter
+    def scheduled_end(self, value: _datetime | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``scheduled_end`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        title: _builtins.str | None | _UnsetType = ...,
+        description: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+        cluster: _builtins.str | None | _UnsetType = ...,
+        fabric_impact: FabricImpact | None | _UnsetType = ...,
+        scheduled_start: _datetime | _SerializableMessage | None | _UnsetType = ...,
+        scheduled_end: _datetime | _SerializableMessage | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class InfrastructureMaintenanceStatus(_Message):
+    """Announcement times and progress of a maintenance event."""
+    @property
+    def state(self) -> LifecycleState:
+        """Current lifecycle state. The unspecified state is never returned."""
+        ...
+    @state.setter
+    def state(self, value: LifecycleState | None) -> None:
+        """Set or clear the generated ``state`` field."""
+        ...
+    @property
+    def initially_announced_at(self) -> _datetime | None:
+        """Time when the event was first announced."""
+        ...
+    @initially_announced_at.setter
+    def initially_announced_at(self, value: _datetime | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``initially_announced_at`` field."""
+        ...
+    @property
+    def latest_published_at(self) -> _datetime | None:
+        """Time when the current event details became available."""
+        ...
+    @latest_published_at.setter
+    def latest_published_at(self, value: _datetime | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``latest_published_at`` field."""
+        ...
+    @property
+    def actual_start(self) -> _datetime | None:
+        """Time when the maintenance work actually started."""
+        ...
+    @actual_start.setter
+    def actual_start(self, value: _datetime | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``actual_start`` field."""
+        ...
+    @property
+    def actual_end(self) -> _datetime | None:
+        """Time when the maintenance work actually ended."""
+        ...
+    @actual_end.setter
+    def actual_end(self, value: _datetime | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``actual_end`` field."""
+        ...
+    @property
+    def comment(self) -> _builtins.str:
+        """Comment associated with the current event details.\nEmpty when the latest update has no comment."""
+        ...
+    @comment.setter
+    def comment(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``comment`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        state: LifecycleState | None | _UnsetType = ...,
+        initially_announced_at: _datetime | _SerializableMessage | None | _UnsetType = ...,
+        latest_published_at: _datetime | _SerializableMessage | None | _UnsetType = ...,
+        actual_start: _datetime | _SerializableMessage | None | _UnsetType = ...,
+        actual_end: _datetime | _SerializableMessage | None | _UnsetType = ...,
+        comment: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class InfrastructureMaintenanceHistoryEntry(_Message):
+    """Changes to a maintenance event at a specific time."""
+    @property
+    def changed_at(self) -> _datetime | None:
+        """Time when the changes occurred."""
+        ...
+    @changed_at.setter
+    def changed_at(self, value: _datetime | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``changed_at`` field."""
+        ...
+    @property
+    def comment(self) -> _builtins.str:
+        """Comment associated with this history item.\nEmpty when no comment is available."""
+        ...
+    @comment.setter
+    def comment(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``comment`` field."""
+        ...
+    @property
+    def changes(self) -> _MutableSequence[InfrastructureMaintenanceFieldChange]:
+        """Changed fields. Each path occurs once.\nAn item can contain a comment without field changes."""
+        ...
+    @changes.setter
+    def changes(self, value: _Iterable[InfrastructureMaintenanceFieldChange] | None) -> None:
+        """Set or clear the generated ``changes`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        changed_at: _datetime | _SerializableMessage | None | _UnsetType = ...,
+        comment: _builtins.str | None | _UnsetType = ...,
+        changes: _Iterable[InfrastructureMaintenanceFieldChange] | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class InfrastructureMaintenanceFieldChange(_Message):
+    """Previous and resulting values for one field of InfrastructureMaintenance."""
+    @property
+    def path(self) -> _builtins.str:
+        """Protobuf field path, such as spec.scheduled\\_start, in every transport."""
+        ...
+    @path.setter
+    def path(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``path`` field."""
+        ...
+    @property
+    def old_value(self) -> _type_google_protobuf_Value:
+        """Previous field value in the field's ProtoJSON representation. Explicit null means absence.\nThe schema is the field referenced by path in InfrastructureMaintenance.\nTimestamps and enum names are strings. Empty strings remain values."""
+        ...
+    @old_value.setter
+    def old_value(self, value: _type_google_protobuf_Value | None) -> None:
+        """Set or clear the generated ``old_value`` field."""
+        ...
+    @property
+    def new_value(self) -> _type_google_protobuf_Value:
+        """Resulting field value with the same representation as old\\_value.\nBoth values are always populated, including explicit null values."""
+        ...
+    @new_value.setter
+    def new_value(self, value: _type_google_protobuf_Value | None) -> None:
+        """Set or clear the generated ``new_value`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        path: _builtins.str | None | _UnsetType = ...,
+        old_value: _type_google_protobuf_Value | None | _UnsetType = ...,
+        new_value: _type_google_protobuf_Value | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class FabricImpact(_Enum):
+    """Expected effect of maintenance on the affected fabric."""
+
+    FABRIC_IMPACT_UNSPECIFIED = ...
+    """The maintenance impact is not specified."""
+    FABRIC_IMPACT_FULL = ...
+    """The maintenance affects the entire selected fabric."""
+    FABRIC_IMPACT_PARTIAL = ...
+    """The maintenance affects part of the selected fabric."""
+
+class LifecycleState(_Enum):
+    """Current lifecycle state of infrastructure maintenance."""
+
+    LIFECYCLE_STATE_UNSPECIFIED = ...
+    """The maintenance state is not specified."""
+    LIFECYCLE_STATE_SCHEDULED = ...
+    """The maintenance work is scheduled."""
+    LIFECYCLE_STATE_IN_PROGRESS = ...
+    """The maintenance work is in progress."""
+    LIFECYCLE_STATE_COMPLETED = ...
+    """The maintenance work is complete."""
+    LIFECYCLE_STATE_CANCELLED = ...
+    """The maintenance work is cancelled."""
+
+class GetInfrastructureMaintenanceRequest(_Message):
+    """Selects one maintenance event by its identifier."""
+    @property
+    def id(self) -> _builtins.str:
+        """Identifier of the maintenance event."""
+        ...
+    @id.setter
+    def id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``id`` field."""
+        ...
+    def __init__(
+        self, initial_message: _SerializableMessage | None = None, *, id: _builtins.str | None | _UnsetType = ...
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListInfrastructureMaintenancesRequest__Filters(_Message):
+    """Optional filters for the event collection.\nDifferent fields combine with AND. Values within each array combine with OR."""
+    @property
+    def states(self) -> _MutableSequence[LifecycleState]:
+        """Lifecycle states to include. An empty list includes all supported states."""
+        ...
+    @states.setter
+    def states(self, value: _Iterable[LifecycleState] | None) -> None:
+        """Set or clear the generated ``states`` field."""
+        ...
+    @property
+    def regions(self) -> _MutableSequence[_builtins.str]:
+        """Exact canonical region identifiers, such as \"eu-north1\".\nAn empty list includes all regions in the current API environment.\nThese names describe affected regions, not the API endpoint's serving region."""
+        ...
+    @regions.setter
+    def regions(self, value: _Iterable[_builtins.str] | None) -> None:
+        """Set or clear the generated ``regions`` field."""
+        ...
+    @property
+    def scheduled_from(self) -> _datetime | None:
+        """Lower bound of a half-open interval. Matches events with scheduled\\_end > scheduled\\_from.\nAn omitted value leaves the lower bound unrestricted."""
+        ...
+    @scheduled_from.setter
+    def scheduled_from(self, value: _datetime | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``scheduled_from`` field."""
+        ...
+    @property
+    def scheduled_to(self) -> _datetime | None:
+        """Upper bound of a half-open interval. Matches events with scheduled\\_start < scheduled\\_to.\nAn omitted value leaves the upper bound unrestricted.\nWhen both bounds exist, scheduled\\_from must be earlier than scheduled\\_to."""
+        ...
+    @scheduled_to.setter
+    def scheduled_to(self, value: _datetime | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``scheduled_to`` field."""
+        ...
+    @property
+    def search(self) -> _builtins.str:
+        """Case-insensitive substring of the event title or event ID.\nEmpty means no restriction. Other values require at least two Unicode characters and at most 256 UTF-8 bytes.\nWhitespace-only search is invalid.\nTreat percent signs and underscores as literal characters."""
+        ...
+    @search.setter
+    def search(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``search`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        states: _Iterable[LifecycleState] | None | _UnsetType = ...,
+        regions: _Iterable[_builtins.str] | None | _UnsetType = ...,
+        scheduled_from: _datetime | _SerializableMessage | None | _UnsetType = ...,
+        scheduled_to: _datetime | _SerializableMessage | None | _UnsetType = ...,
+        search: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListInfrastructureMaintenancesRequest(_Message):
+    """Selects maintenance events and controls pagination."""
+
+    Filters: _TypeAlias = ListInfrastructureMaintenancesRequest__Filters
+    @property
+    def page_size(self) -> _builtins.int:
+        """Maximum number of events to return. Zero selects the default of 50.\nAccepted values are 0 through 200."""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str:
+        """Opaque continuation token from a previous response. Empty selects the first page.\nPreserve filters between pages. Page size can change.\nInvalid or filter-mismatched tokens return INVALID\\_ARGUMENT.\nContinuation requests require authentication and authorization on every page."""
+        ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
+    def filters(self) -> ListInfrastructureMaintenancesRequest__Filters:
+        """Filters applied to the current event details.\nOmitted filters and empty arrays impose no restriction."""
+        ...
+    @filters.setter
+    def filters(self, value: ListInfrastructureMaintenancesRequest__Filters | None) -> None:
+        """Set or clear the generated ``filters`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        filters: ListInfrastructureMaintenancesRequest__Filters | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListInfrastructureMaintenancesResponse(_Message):
+    """One page of infrastructure maintenance events."""
+    @property
+    def items(self) -> _MutableSequence[InfrastructureMaintenance]:
+        """Events in descending scheduled-start and event-ID order."""
+        ...
+    @items.setter
+    def items(self, value: _Iterable[InfrastructureMaintenance] | None) -> None:
+        """Set or clear the generated ``items`` field."""
+        ...
+    @property
+    def next_page_token(self) -> _builtins.str:
+        """Continuation token for the next page. Empty means no further page exists."""
+        ...
+    @next_page_token.setter
+    def next_page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``next_page_token`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        items: _Iterable[InfrastructureMaintenance] | None | _UnsetType = ...,
+        next_page_token: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class HistoryInfrastructureMaintenanceRequest(_Message):
+    """Selects history of one event."""
+    @property
+    def id(self) -> _builtins.str:
+        """Identifier of the event."""
+        ...
+    @id.setter
+    def id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int:
+        """Maximum number of history items. Zero selects 50. Accepted values are 0 through 200."""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str:
+        """Opaque continuation token. Empty selects the first page.\nPreserve the event between pages. Page size can change.\nContinuation requests require authentication on every page."""
+        ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class HistoryInfrastructureMaintenanceResponse(_Message):
+    """One page of maintenance event history."""
+    @property
+    def items(self) -> _MutableSequence[InfrastructureMaintenanceHistoryEntry]:
+        """Newest changes first. Equal timestamps have a stable service-defined order.\nAn item is never split across pages."""
+        ...
+    @items.setter
+    def items(self, value: _Iterable[InfrastructureMaintenanceHistoryEntry] | None) -> None:
+        """Set or clear the generated ``items`` field."""
+        ...
+    @property
+    def next_page_token(self) -> _builtins.str:
+        """Empty means that no further page exists in this traversal."""
+        ...
+    @next_page_token.setter
+    def next_page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``next_page_token`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        items: _Iterable[InfrastructureMaintenanceHistoryEntry] | None | _UnsetType = ...,
+        next_page_token: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
 
 class State(_Enum):
     STATE_UNSPECIFIED = ...
@@ -269,6 +745,24 @@ class UpdateMaintenanceResponse(_Message):
         """Create a message from a source message and field values."""
         ...
 
+class InfrastructureMaintenanceServiceClient(_Client):
+    """Reads infrastructure maintenance events across all regions.\nAn authorized customer can read every event, including events affecting other tenants.\nRequires IAM authentication. Every authenticated user and service account can read this catalog.\nThis service does not determine whether the caller's resources are affected.\n\nThis class provides client methods for the ``nebius.maintenance.v1alpha1.InfrastructureMaintenanceService`` service."""
+    def get(
+        self, request: GetInfrastructureMaintenanceRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[GetInfrastructureMaintenanceRequest, InfrastructureMaintenance]:
+        """Returns the current details and lifecycle state of a maintenance event.\nIncludes completed and cancelled events.\nRequires IAM authentication. Every authenticated user and service account can read this catalog.\nReturns NOT\\_FOUND if the event is unavailable.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def history(
+        self, request: HistoryInfrastructureMaintenanceRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[HistoryInfrastructureMaintenanceRequest, HistoryInfrastructureMaintenanceResponse]:
+        """Returns the change history of a maintenance event.\nHistory begins with the initial announcement.\nThe initial announcement uses null for previous field values.\nEach pagination sequence uses a fixed snapshot of the history.\nLater changes appear in a new pagination sequence.\nRequires the same authentication and event access as Get.\nRegion names match the current names returned by Get and List.\nRegion name updates do not create history items.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def list(
+        self, request: ListInfrastructureMaintenancesRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListInfrastructureMaintenancesRequest, ListInfrastructureMaintenancesResponse]:
+        """Lists maintenance events from every region, including completed and cancelled events.\nSorts by scheduled\\_start descending, then by event ID descending.\nFilters apply before pagination.\nAn empty region filter includes all regions in the current API environment.\nRequires IAM authentication. Every authenticated user and service account can read this catalog.\nConcurrent event changes can cause repeated or skipped events between pages.\nPages do not represent an immutable snapshot.\nClients can restart pagination and deduplicate by event ID.\n\nThe request object is returned without starting the RPC."""
+        ...
+
 class MaintenanceServiceClient(_Client):
     """A set of methods for managing maintenance operations.\n\nThis class provides client methods for the ``nebius.maintenance.v1alpha1.MaintenanceService`` service."""
     def get(
@@ -288,7 +782,20 @@ class MaintenanceServiceClient(_Client):
         ...
 
 __all__ = [
+    "FabricImpact",
+    "GetInfrastructureMaintenanceRequest",
     "GetMaintenanceRequest",
+    "HistoryInfrastructureMaintenanceRequest",
+    "HistoryInfrastructureMaintenanceResponse",
+    "InfrastructureMaintenance",
+    "InfrastructureMaintenanceFieldChange",
+    "InfrastructureMaintenanceHistoryEntry",
+    "InfrastructureMaintenanceServiceClient",
+    "InfrastructureMaintenanceSpec",
+    "InfrastructureMaintenanceStatus",
+    "LifecycleState",
+    "ListInfrastructureMaintenancesRequest",
+    "ListInfrastructureMaintenancesResponse",
     "ListMaintenancesRequest",
     "ListMaintenancesResponse",
     "Maintenance",

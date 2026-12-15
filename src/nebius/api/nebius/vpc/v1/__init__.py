@@ -120,8 +120,12 @@ _register_file(
     b'\n!nebius/vpc/v1/security_rule.proto\x12\rnebius.vpc.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto"\xd5\x01\n\x0cSecurityRule\x12U\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x15\xe2J\x12\x12\x10vpcsecuritygroupR\x08metadata\x123\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.vpc.v1.SecurityRuleSpecR\x04spec\x129\n\x06status\x18\x03 \x01(\x0b2!.nebius.vpc.v1.SecurityRuleStatusR\x06status"\x8a\x03\n\x10SecurityRuleSpec\x12C\n\x06access\x18\x01 \x01(\x0e2\x1f.nebius.vpc.v1.RuleAccessActionB\n\xbaH\x03\xc8\x01\x01\xbaJ\x01\x02R\x06access\x12+\n\x08priority\x18\x02 \x01(\x05B\x0f\xbaH\x07\x1a\x05\x18\xe8\x07(\x00\xbaJ\x02\x02\x07R\x08priority\x12C\n\x08protocol\x18\x03 \x01(\x0e2\x1b.nebius.vpc.v1.RuleProtocolB\n\xbaH\x03\xc8\x01\x01\xbaJ\x01\x02R\x08protocol\x12<\n\x07ingress\x18\x04 \x01(\x0b2\x1a.nebius.vpc.v1.RuleIngressB\x04\xbaJ\x01\x02H\x00R\x07ingress\x129\n\x06egress\x18\x05 \x01(\x0b2\x19.nebius.vpc.v1.RuleEgressB\x04\xbaJ\x01\x02H\x00R\x06egress\x122\n\x04type\x18\x06 \x01(\x0e2\x17.nebius.vpc.v1.RuleTypeB\x05\xbaJ\x02\x02\x07R\x04typeB\x12\n\x05match\x12\t\xbaH\x02\x08\x01\xbaJ\x01\x02"\x96\x02\n\x0bRuleIngress\x12N\n\x18source_security_group_id\x18\x01 \x01(\tB\x15\xe2J\x12\n\x10vpcsecuritygroupR\x15sourceSecurityGroupId\x12v\n\x0csource_cidrs\x18\x02 \x03(\tBS\xbaHP\x92\x01M\x10\x08"I\xba\x01F\n\x11string.valid_cidr\x12\x1avalue must be a valid CIDR\x1a\x15this.isIpPrefix(true)R\x0bsourceCidrs\x12?\n\x11destination_ports\x18\x03 \x03(\x05B\x12\xbaH\x0f\x92\x01\x0c\x10\x08"\x08\x1a\x06\x18\xff\xff\x03(\x01R\x10destinationPorts"\xaa\x02\n\nRuleEgress\x12X\n\x1ddestination_security_group_id\x18\x01 \x01(\tB\x15\xe2J\x12\n\x10vpcsecuritygroupR\x1adestinationSecurityGroupId\x12\x80\x01\n\x11destination_cidrs\x18\x02 \x03(\tBS\xbaHP\x92\x01M\x10\x08"I\xba\x01F\n\x11string.valid_cidr\x12\x1avalue must be a valid CIDR\x1a\x15this.isIpPrefix(true)R\x10destinationCidrs\x12?\n\x11destination_ports\x18\x03 \x03(\x05B\x12\xbaH\x0f\x92\x01\x0c\x10\x08"\x08\x1a\x06\x18\xff\xff\x03(\x01R\x10destinationPorts"\xff\x02\n\x12SecurityRuleStatus\x12=\n\x05state\x18\x01 \x01(\x0e2\'.nebius.vpc.v1.SecurityRuleStatus.StateR\x05state\x12-\n\x12effective_priority\x18\x04 \x01(\x05R\x11effectivePriority\x12:\n\tdirection\x18\x06 \x01(\x0e2\x1c.nebius.vpc.v1.RuleDirectionR\tdirection\x126\n\x06source\x18\x07 \x01(\x0b2\x1e.nebius.vpc.v1.RuleMatchStatusR\x06source\x12@\n\x0bdestination\x18\x08 \x01(\x0b2\x1e.nebius.vpc.v1.RuleMatchStatusR\x0bdestination"E\n\x05State\x12\x15\n\x11STATE_UNSPECIFIED\x10\x00\x12\x0c\n\x08CREATING\x10\x01\x12\t\n\x05READY\x10\x02\x12\x0c\n\x08DELETING\x10\x03"\x80\x01\n\x0fRuleMatchStatus\x12A\n\x11security_group_id\x18\x01 \x01(\tB\x15\xe2J\x12\n\x10vpcsecuritygroupR\x0fsecurityGroupId\x12\x14\n\x05cidrs\x18\x02 \x03(\tR\x05cidrs\x12\x14\n\x05ports\x18\x03 \x03(\x05R\x05ports*C\n\rRuleDirection\x12\x19\n\x15DIRECTION_UNSPECIFIED\x10\x00\x12\x0b\n\x07INGRESS\x10\x01\x12\n\n\x06EGRESS\x10\x02*M\n\x0cRuleProtocol\x12\x18\n\x14PROTOCOL_UNSPECIFIED\x10\x00\x12\x07\n\x03ANY\x10\x01\x12\x07\n\x03TCP\x10\x02\x12\x07\n\x03UDP\x10\x03\x12\x08\n\x04ICMP\x10\x04*?\n\x10RuleAccessAction\x12\x16\n\x12ACCESS_UNSPECIFIED\x10\x00\x12\t\n\x05ALLOW\x10\x01\x12\x08\n\x04DENY\x10\x02*B\n\x08RuleType\x12\x19\n\x15RULE_TYPE_UNSPECIFIED\x10\x00\x12\x0c\n\x08STATEFUL\x10\x01\x12\r\n\tSTATELESS\x10\x02BX\n\x14ai.nebius.pub.vpc.v1B\x11SecurityRuleProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/vpc/v1b\x06proto3',
 )
 _register_file(
+    "nebius/vpc/v1/security_rule_evaluation_messages.proto",
+    b'\n5nebius/vpc/v1/security_rule_evaluation_messages.proto\x12\rnebius.vpc.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a!nebius/vpc/v1/security_rule.proto"\xbd\x03\n\x1cEvaluateSecurityRulesRequest\x12O\n\x04from\x18\x01 \x01(\x0b23.nebius.vpc.v1.SecurityRuleEvaluationSourceEndpointB\x06\xbaH\x03\xc8\x01\x01R\x04from\x12P\n\x02to\x18\x02 \x01(\x0b28.nebius.vpc.v1.SecurityRuleEvaluationDestinationEndpointB\x06\xbaH\x03\xc8\x01\x01R\x02to\x12?\n\x08protocol\x18\x03 \x01(\x0e2\x1b.nebius.vpc.v1.RuleProtocolB\x06\xbaH\x03\xc8\x01\x01R\x08protocol\x124\n\nnetwork_id\x18\x06 \x01(\tB\x15\xbaH\x03\xc8\x01\x01\xe2J\x0c\n\nvpcnetworkR\tnetworkId:\x82\x01\xbaH\x7f\x1a}\n$evaluate_security_rules.cidr_to_cidr\x12(CIDR-to-CIDR evaluation is not supported\x1a+!(has(this.from.cidr) && has(this.to.cidr))"\xb8\x01\n\x1dEvaluateSecurityRulesResponse\x12L\n\x07verdict\x18\x01 \x01(\x0e22.nebius.vpc.v1.SecurityRuleEvaluationVerdict.ValueR\x07verdict\x12I\n\x06routes\x18\x02 \x03(\x0b21.nebius.vpc.v1.SecurityRuleEvaluationRouteVerdictR\x06routes"\x88\x02\n$SecurityRuleEvaluationSourceEndpoint\x12i\n\x10compute_instance\x18\x01 \x01(\x0b2<.nebius.vpc.v1.SecurityRuleEvaluationComputeInstanceEndpointH\x00R\x0fcomputeInstance\x12b\n\x04cidr\x18\x02 \x01(\tBL\xbaHI\xba\x01F\n\x11string.valid_cidr\x12\x1avalue must be a valid CIDR\x1a\x15this.isIpPrefix(true)H\x00R\x04cidrB\x11\n\x08endpoint\x12\x05\xbaH\x02\x08\x01"\xae\x02\n)SecurityRuleEvaluationDestinationEndpoint\x12i\n\x10compute_instance\x18\x01 \x01(\x0b2<.nebius.vpc.v1.SecurityRuleEvaluationComputeInstanceEndpointH\x00R\x0fcomputeInstance\x12b\n\x04cidr\x18\x02 \x01(\tBL\xbaHI\xba\x01F\n\x11string.valid_cidr\x12\x1avalue must be a valid CIDR\x1a\x15this.isIpPrefix(true)H\x00R\x04cidr\x12\x1f\n\x04port\x18\x03 \x01(\x05B\x0b\xbaH\x08\x1a\x06\x18\xff\xff\x03(\x00R\x04portB\x11\n\x08endpoint\x12\x05\xbaH\x02\x08\x01"\x91\x01\n-SecurityRuleEvaluationComputeInstanceEndpoint\x12*\n\x02id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n\x0fcomputeinstanceR\x02id\x124\n\x16network_interface_name\x18\x02 \x01(\tR\x14networkInterfaceName"\xd3\x05\n"SecurityRuleEvaluationRouteVerdict\x12S\n\x06direct\x18\x01 \x01(\x0b29.nebius.vpc.v1.SecurityRuleEvaluationDirectEffectiveRouteH\x00R\x06direct\x12P\n\x05alias\x18\x02 \x01(\x0b28.nebius.vpc.v1.SecurityRuleEvaluationAliasEffectiveRouteH\x00R\x05alias\x12S\n\x06static\x18\x03 \x01(\x0b29.nebius.vpc.v1.SecurityRuleEvaluationStaticEffectiveRouteH\x00R\x06static\x12Y\n\x08external\x18\x04 \x01(\x0b2;.nebius.vpc.v1.SecurityRuleEvaluationExternalEffectiveRouteH\x00R\x08external\x12_\n\nunresolved\x18\x05 \x01(\x0b2=.nebius.vpc.v1.SecurityRuleEvaluationUnresolvedEffectiveRouteH\x00R\nunresolved\x12L\n\x07verdict\x18\x06 \x01(\x0e22.nebius.vpc.v1.SecurityRuleEvaluationVerdict.ValueR\x07verdict\x12M\n\x06egress\x18\x07 \x01(\x0b25.nebius.vpc.v1.SecurityRuleEvaluationDirectionVerdictR\x06egress\x12O\n\x07ingress\x18\x08 \x01(\x0b25.nebius.vpc.v1.SecurityRuleEvaluationDirectionVerdictR\x07ingressB\x07\n\x05route"i\n\x1dSecurityRuleEvaluationVerdict"H\n\x05Value\x12\x17\n\x13VERDICT_UNSPECIFIED\x10\x00\x12\t\n\x05ALLOW\x10\x01\x12\x08\n\x04DENY\x10\x02\x12\x11\n\rINDETERMINATE\x10\x03"\xce\x01\n*SecurityRuleEvaluationDirectEffectiveRoute\x12J\n\x06source\x18\x01 \x01(\x0b22.nebius.vpc.v1.SecurityRuleEvaluationRouteEndpointR\x06source\x12T\n\x0bdestination\x18\x02 \x01(\x0b22.nebius.vpc.v1.SecurityRuleEvaluationRouteEndpointR\x0bdestination"\xcd\x01\n)SecurityRuleEvaluationAliasEffectiveRoute\x12J\n\x06source\x18\x01 \x01(\x0b22.nebius.vpc.v1.SecurityRuleEvaluationRouteEndpointR\x06source\x12T\n\x0bdestination\x18\x02 \x01(\x0b22.nebius.vpc.v1.SecurityRuleEvaluationRouteEndpointR\x0bdestination"\x81\x03\n*SecurityRuleEvaluationStaticEffectiveRoute\x128\n\x0eroute_table_id\x18\x01 \x01(\tB\x12\xe2J\x0f\n\rvpcroutetableR\x0crouteTableId\x12(\n\x08route_id\x18\x02 \x01(\tB\r\xe2J\n\n\x08vpcrouteR\x07routeId\x12J\n\x06source\x18\x03 \x01(\x0b22.nebius.vpc.v1.SecurityRuleEvaluationRouteEndpointR\x06source\x12T\n\x0bdestination\x18\x04 \x01(\x0b22.nebius.vpc.v1.SecurityRuleEvaluationRouteEndpointR\x0bdestination\x12M\n\x08next_hop\x18\x05 \x01(\x0b22.nebius.vpc.v1.SecurityRuleEvaluationRouteEndpointR\x07nextHop"\xb4\x02\n,SecurityRuleEvaluationExternalEffectiveRoute\x128\n\x0eroute_table_id\x18\x01 \x01(\tB\x12\xe2J\x0f\n\rvpcroutetableR\x0crouteTableId\x12(\n\x08route_id\x18\x02 \x01(\tB\r\xe2J\n\n\x08vpcrouteR\x07routeId\x12J\n\x06source\x18\x03 \x01(\x0b22.nebius.vpc.v1.SecurityRuleEvaluationRouteEndpointR\x06source\x12T\n\x0bdestination\x18\x04 \x01(\x0b22.nebius.vpc.v1.SecurityRuleEvaluationRouteEndpointR\x0bdestination"\xce\x02\n.SecurityRuleEvaluationUnresolvedEffectiveRoute\x128\n\x0eroute_table_id\x18\x01 \x01(\tB\x12\xe2J\x0f\n\rvpcroutetableR\x0crouteTableId\x12J\n\x06source\x18\x02 \x01(\x0b22.nebius.vpc.v1.SecurityRuleEvaluationRouteEndpointR\x06source\x12T\n\x0bdestination\x18\x03 \x01(\x0b22.nebius.vpc.v1.SecurityRuleEvaluationRouteEndpointR\x0bdestination\x12\x16\n\x06reason\x18\x04 \x01(\tR\x06reason\x12(\n\x08route_id\x18\x05 \x01(\tB\r\xe2J\n\n\x08vpcrouteR\x07routeId"\xd6\x01\n#SecurityRuleEvaluationRouteEndpoint\x12\x12\n\x04cidr\x18\x01 \x01(\tR\x04cidr\x127\n\rallocation_id\x18\x02 \x01(\tB\x12\xe2J\x0f\n\rvpcallocationR\x0callocationId\x12b\n\x11network_interface\x18\x03 \x01(\x0b25.nebius.vpc.v1.SecurityRuleEvaluationNetworkInterfaceR\x10networkInterface"s\n&SecurityRuleEvaluationNetworkInterface\x125\n\x0binstance_id\x18\x01 \x01(\tB\x14\xe2J\x11\n\x0fcomputeinstanceR\ninstanceId\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name"\xe5\x01\n&SecurityRuleEvaluationDirectionVerdict\x12L\n\x07verdict\x18\x01 \x01(\x0e22.nebius.vpc.v1.SecurityRuleEvaluationVerdict.ValueR\x07verdict\x12\x16\n\x06reason\x18\x02 \x01(\tR\x06reason\x12U\n\rmatched_rules\x18\x03 \x03(\x0b20.nebius.vpc.v1.SecurityRuleEvaluationMatchedRuleR\x0cmatchedRules"\xdf\x01\n!SecurityRuleEvaluationMatchedRule\x12A\n\x11security_group_id\x18\x01 \x01(\tB\x15\xe2J\x12\n\x10vpcsecuritygroupR\x0fsecurityGroupId\x12>\n\x10security_rule_id\x18\x02 \x01(\tB\x14\xe2J\x11\n\x0fvpcsecurityruleR\x0esecurityRuleId\x127\n\x06action\x18\x03 \x01(\x0e2\x1f.nebius.vpc.v1.RuleAccessActionR\x06actionBj\n\x14ai.nebius.pub.vpc.v1B#SecurityRuleEvaluationMessagesProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/vpc/v1b\x06proto3',
+)
+_register_file(
     "nebius/vpc/v1/security_rule_service.proto",
-    b"\n)nebius/vpc/v1/security_rule_service.proto\x12\rnebius.vpc.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a!nebius/vpc/v1/security_rule.proto\"D\n\x16GetSecurityRuleRequest\x12*\n\x02id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n\x0fvpcsecurityruleR\x02id\"t\n\x1cGetSecurityRuleByNameRequest\x128\n\tparent_id\x18\x01 \x01(\tB\x1b\xbaH\x03\xc8\x01\x01\xe2J\x12\n\x10vpcsecuritygroupR\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\"\x90\x01\n\x18ListSecurityRulesRequest\x128\n\tparent_id\x18\x01 \x01(\tB\x1b\xbaH\x03\xc8\x01\x01\xe2J\x12\n\x10vpcsecuritygroupR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\"v\n\x19ListSecurityRulesResponse\x121\n\x05items\x18\x01 \x03(\x0b2\x1b.nebius.vpc.v1.SecurityRuleR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xfa\x02\n\x19CreateSecurityRuleRequest\x12\x9f\x02\n\x08metadata\x18\x01 \x01(\x0b2\".nebius.common.v1.ResourceMetadataB\xde\x01\xbaH\xc5\x01\xba\x01\xbe\x01\n\rmetadata_name\x12s'name' must start with a letter or digit, allow '-', '_', '.', '/', and have a length between 2 and 255 characters.\x1a8this.name.matches('^[a-zA-Z0-9][-_./a-zA-Z0-9]{1,254}$')\xc8\x01\x01\xe2J\x12\x12\x10vpcsecuritygroupR\x08metadata\x12;\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.vpc.v1.SecurityRuleSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\"\xef\x02\n\x19UpdateSecurityRuleRequest\x12\x9c\x02\n\x08metadata\x18\x01 \x01(\x0b2\".nebius.common.v1.ResourceMetadataB\xdb\x01\xbaH\xc2\x01\xba\x01\xbe\x01\n\rmetadata_name\x12s'name' must start with a letter or digit, allow '-', '_', '.', '/', and have a length between 2 and 255 characters.\x1a8this.name.matches('^[a-zA-Z0-9][-_./a-zA-Z0-9]{1,254}$')\xe2J\x12\x12\x10vpcsecuritygroupR\x08metadata\x123\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.vpc.v1.SecurityRuleSpecR\x04spec\"G\n\x19DeleteSecurityRuleRequest\x12*\n\x02id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n\x0fvpcsecurityruleR\x02id2\x8d\x04\n\x13SecurityRuleService\x12I\n\x03Get\x12%.nebius.vpc.v1.GetSecurityRuleRequest\x1a\x1b.nebius.vpc.v1.SecurityRule\x12U\n\tGetByName\x12+.nebius.vpc.v1.GetSecurityRuleByNameRequest\x1a\x1b.nebius.vpc.v1.SecurityRule\x12Y\n\x04List\x12'.nebius.vpc.v1.ListSecurityRulesRequest\x1a(.nebius.vpc.v1.ListSecurityRulesResponse\x12O\n\x06Create\x12(.nebius.vpc.v1.CreateSecurityRuleRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Update\x12(.nebius.vpc.v1.UpdateSecurityRuleRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Delete\x12(.nebius.vpc.v1.DeleteSecurityRuleRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x06\xbaJ\x03vpcB_\n\x14ai.nebius.pub.vpc.v1B\x18SecurityRuleServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/vpc/v1b\x06proto3",
+    b"\n)nebius/vpc/v1/security_rule_service.proto\x12\rnebius.vpc.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a!nebius/vpc/v1/security_rule.proto\x1a5nebius/vpc/v1/security_rule_evaluation_messages.proto\"D\n\x16GetSecurityRuleRequest\x12*\n\x02id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n\x0fvpcsecurityruleR\x02id\"t\n\x1cGetSecurityRuleByNameRequest\x128\n\tparent_id\x18\x01 \x01(\tB\x1b\xbaH\x03\xc8\x01\x01\xe2J\x12\n\x10vpcsecuritygroupR\x08parentId\x12\x1a\n\x04name\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04name\"\x90\x01\n\x18ListSecurityRulesRequest\x128\n\tparent_id\x18\x01 \x01(\tB\x1b\xbaH\x03\xc8\x01\x01\xe2J\x12\n\x10vpcsecuritygroupR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\"v\n\x19ListSecurityRulesResponse\x121\n\x05items\x18\x01 \x03(\x0b2\x1b.nebius.vpc.v1.SecurityRuleR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xfa\x02\n\x19CreateSecurityRuleRequest\x12\x9f\x02\n\x08metadata\x18\x01 \x01(\x0b2\".nebius.common.v1.ResourceMetadataB\xde\x01\xbaH\xc5\x01\xba\x01\xbe\x01\n\rmetadata_name\x12s'name' must start with a letter or digit, allow '-', '_', '.', '/', and have a length between 2 and 255 characters.\x1a8this.name.matches('^[a-zA-Z0-9][-_./a-zA-Z0-9]{1,254}$')\xc8\x01\x01\xe2J\x12\x12\x10vpcsecuritygroupR\x08metadata\x12;\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.vpc.v1.SecurityRuleSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\"\xef\x02\n\x19UpdateSecurityRuleRequest\x12\x9c\x02\n\x08metadata\x18\x01 \x01(\x0b2\".nebius.common.v1.ResourceMetadataB\xdb\x01\xbaH\xc2\x01\xba\x01\xbe\x01\n\rmetadata_name\x12s'name' must start with a letter or digit, allow '-', '_', '.', '/', and have a length between 2 and 255 characters.\x1a8this.name.matches('^[a-zA-Z0-9][-_./a-zA-Z0-9]{1,254}$')\xe2J\x12\x12\x10vpcsecuritygroupR\x08metadata\x123\n\x04spec\x18\x02 \x01(\x0b2\x1f.nebius.vpc.v1.SecurityRuleSpecR\x04spec\"G\n\x19DeleteSecurityRuleRequest\x12*\n\x02id\x18\x01 \x01(\tB\x1a\xbaH\x03\xc8\x01\x01\xe2J\x11\n\x0fvpcsecurityruleR\x02id2\xf4\x04\n\x13SecurityRuleService\x12I\n\x03Get\x12%.nebius.vpc.v1.GetSecurityRuleRequest\x1a\x1b.nebius.vpc.v1.SecurityRule\x12U\n\tGetByName\x12+.nebius.vpc.v1.GetSecurityRuleByNameRequest\x1a\x1b.nebius.vpc.v1.SecurityRule\x12Y\n\x04List\x12'.nebius.vpc.v1.ListSecurityRulesRequest\x1a(.nebius.vpc.v1.ListSecurityRulesResponse\x12O\n\x06Create\x12(.nebius.vpc.v1.CreateSecurityRuleRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Update\x12(.nebius.vpc.v1.UpdateSecurityRuleRequest\x1a\x1b.nebius.common.v1.Operation\x12O\n\x06Delete\x12(.nebius.vpc.v1.DeleteSecurityRuleRequest\x1a\x1b.nebius.common.v1.Operation\x12e\n\x08Evaluate\x12+.nebius.vpc.v1.EvaluateSecurityRulesRequest\x1a,.nebius.vpc.v1.EvaluateSecurityRulesResponse\x1a\x06\xbaJ\x03vpcB_\n\x14ai.nebius.pub.vpc.v1B\x18SecurityRuleServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/vpc/v1b\x06proto3",
 )
 _register_file(
     "nebius/vpc/v1/subnet_service.proto",
@@ -1767,6 +1771,308 @@ RuleMatchStatus = _message_class(
 )
 RuleMatchStatus.__module__ = __name__
 
+EvaluateSecurityRulesRequest = _message_class(
+    "nebius.vpc.v1.EvaluateSecurityRulesRequest",
+    "EvaluateSecurityRulesRequest",
+    {"from": "from_", "network_id": "network_id", "protocol": "protocol", "to": "to"},
+    {},
+    {
+        "from_": "Endpoint where the checked flow starts.",
+        "network_id": "Network in whose context the flow is evaluated.",
+        "protocol": "Protocol used to match security rules.",
+        "to": "Endpoint where the checked flow ends. For a CIDR, evaluation does not\nenumerate compute instances in the CIDR. It resolves one endpoint or\nreturns an indeterminate verdict.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+EvaluateSecurityRulesRequest.__module__ = __name__
+
+EvaluateSecurityRulesRequest.__doc__ = "EvaluateSecurityRulesRequest describes one L4 connectivity question."
+
+EvaluateSecurityRulesResponse = _message_class(
+    "nebius.vpc.v1.EvaluateSecurityRulesResponse",
+    "EvaluateSecurityRulesResponse",
+    {"routes": "routes", "verdict": "verdict"},
+    {},
+    {"routes": "Route verdicts for the evaluated request.", "verdict": "Verdict aggregated from all route verdicts."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+EvaluateSecurityRulesResponse.__module__ = __name__
+
+SecurityRuleEvaluationSourceEndpoint = _message_class(
+    "nebius.vpc.v1.SecurityRuleEvaluationSourceEndpoint",
+    "SecurityRuleEvaluationSourceEndpoint",
+    {"cidr": "cidr", "compute_instance": "compute_instance"},
+    {"endpoint": "endpoint"},
+    {"cidr": "Endpoint representing a CIDR block.", "compute_instance": "Endpoint representing a compute instance."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SecurityRuleEvaluationSourceEndpoint.__module__ = __name__
+
+SecurityRuleEvaluationSourceEndpoint.__doc__ = "Source endpoint can be a compute instance or a CIDR."
+
+SecurityRuleEvaluationDestinationEndpoint = _message_class(
+    "nebius.vpc.v1.SecurityRuleEvaluationDestinationEndpoint",
+    "SecurityRuleEvaluationDestinationEndpoint",
+    {"cidr": "cidr", "compute_instance": "compute_instance", "port": "port"},
+    {"endpoint": "endpoint"},
+    {
+        "cidr": "Endpoint representing a CIDR block.",
+        "compute_instance": "Endpoint representing a compute instance.",
+        "port": "Destination port. Zero means all destination ports. Ignored for protocols\nwithout ports.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SecurityRuleEvaluationDestinationEndpoint.__module__ = __name__
+
+SecurityRuleEvaluationDestinationEndpoint.__doc__ = "Destination endpoint can be a compute instance or a CIDR."
+
+SecurityRuleEvaluationComputeInstanceEndpoint = _message_class(
+    "nebius.vpc.v1.SecurityRuleEvaluationComputeInstanceEndpoint",
+    "SecurityRuleEvaluationComputeInstanceEndpoint",
+    {"id": "id", "network_interface_name": "network_interface_name"},
+    {},
+    {
+        "id": "Compute instance to resolve to a network interface.",
+        "network_interface_name": "Optional. If omitted, the first network interface in the requested network\nis used. When this message is used in the ``from`` field, the interface's\nprimary IP allocation is used as the source.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SecurityRuleEvaluationComputeInstanceEndpoint.__module__ = __name__
+
+SecurityRuleEvaluationRouteVerdict = _message_class(
+    "nebius.vpc.v1.SecurityRuleEvaluationRouteVerdict",
+    "SecurityRuleEvaluationRouteVerdict",
+    {
+        "alias": "alias",
+        "direct": "direct",
+        "egress": "egress",
+        "external": "external",
+        "ingress": "ingress",
+        "static": "static",
+        "unresolved": "unresolved",
+        "verdict": "verdict",
+    },
+    {"route": "route"},
+    {
+        "alias": "Route to an alias address assigned to a network interface.",
+        "direct": "Direct route between endpoints in the same network.",
+        "egress": "Present when source-side egress can be evaluated for this route.",
+        "external": "Route for traffic entering or leaving the VPC.",
+        "ingress": "Present when destination-side ingress can be evaluated for this route.",
+        "static": "Route selected from a route table.",
+        "unresolved": "Route that could not be fully resolved.",
+    },
+    {
+        "route": "Control-plane approximation of the route expected in the dataplane. It\nassumes the corresponding VPC agent and OVS state was applied successfully."
+    },
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SecurityRuleEvaluationRouteVerdict.__module__ = __name__
+
+SecurityRuleEvaluationVerdict = _message_class(
+    "nebius.vpc.v1.SecurityRuleEvaluationVerdict",
+    "SecurityRuleEvaluationVerdict",
+    {},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SecurityRuleEvaluationVerdict.__module__ = __name__
+
+SecurityRuleEvaluationVerdict.__doc__ = "Verdict of a security rule evaluation."
+
+SecurityRuleEvaluationVerdict__Value = _enum_class(
+    "nebius.vpc.v1.SecurityRuleEvaluationVerdict.Value",
+    "SecurityRuleEvaluationVerdict__Value",
+    {"VERDICT_UNSPECIFIED": 0, "ALLOW": 1, "DENY": 2, "INDETERMINATE": 3},
+)
+SecurityRuleEvaluationVerdict__Value.__module__ = __name__
+
+SecurityRuleEvaluationVerdict__Value.__doc__ = "Possible verdicts for the flow, a route or a direction of a route."
+
+setattr(SecurityRuleEvaluationVerdict, "Value", SecurityRuleEvaluationVerdict__Value)
+SecurityRuleEvaluationDirectEffectiveRoute = _message_class(
+    "nebius.vpc.v1.SecurityRuleEvaluationDirectEffectiveRoute",
+    "SecurityRuleEvaluationDirectEffectiveRoute",
+    {"destination": "destination", "source": "source"},
+    {},
+    {"destination": "Endpoint where the direct route ends.", "source": "Endpoint where the direct route starts."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SecurityRuleEvaluationDirectEffectiveRoute.__module__ = __name__
+
+SecurityRuleEvaluationDirectEffectiveRoute.__doc__ = "Direct route between endpoints in the same network."
+
+SecurityRuleEvaluationAliasEffectiveRoute = _message_class(
+    "nebius.vpc.v1.SecurityRuleEvaluationAliasEffectiveRoute",
+    "SecurityRuleEvaluationAliasEffectiveRoute",
+    {"destination": "destination", "source": "source"},
+    {},
+    {"destination": "Endpoint where the alias route ends.", "source": "Endpoint where the alias route starts."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SecurityRuleEvaluationAliasEffectiveRoute.__module__ = __name__
+
+SecurityRuleEvaluationAliasEffectiveRoute.__doc__ = "Route to an alias address assigned to a network interface."
+
+SecurityRuleEvaluationStaticEffectiveRoute = _message_class(
+    "nebius.vpc.v1.SecurityRuleEvaluationStaticEffectiveRoute",
+    "SecurityRuleEvaluationStaticEffectiveRoute",
+    {
+        "destination": "destination",
+        "next_hop": "next_hop",
+        "route_id": "route_id",
+        "route_table_id": "route_table_id",
+        "source": "source",
+    },
+    {},
+    {
+        "destination": "Endpoint where the static route ends.",
+        "next_hop": "Next-hop endpoint selected by the static route.",
+        "source": "Endpoint where the static route starts.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SecurityRuleEvaluationStaticEffectiveRoute.__module__ = __name__
+
+SecurityRuleEvaluationStaticEffectiveRoute.__doc__ = "Route selected from a route table."
+
+SecurityRuleEvaluationExternalEffectiveRoute = _message_class(
+    "nebius.vpc.v1.SecurityRuleEvaluationExternalEffectiveRoute",
+    "SecurityRuleEvaluationExternalEffectiveRoute",
+    {"destination": "destination", "route_id": "route_id", "route_table_id": "route_table_id", "source": "source"},
+    {},
+    {
+        "destination": "Endpoint where the external route ends.",
+        "route_id": "Present for outbound traffic when a route was selected.",
+        "route_table_id": "Present for outbound traffic when a source route table was resolved.",
+        "source": "Endpoint where the external route starts.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SecurityRuleEvaluationExternalEffectiveRoute.__module__ = __name__
+
+SecurityRuleEvaluationExternalEffectiveRoute.__doc__ = "Route for traffic entering or leaving the VPC. Only source-side egress is\nevaluated for outbound traffic. Only destination-side ingress is evaluated\nfor inbound traffic. Public-address attachment, NAT, gateway health,\ngateway routing, and reachability are not evaluated."
+
+SecurityRuleEvaluationUnresolvedEffectiveRoute = _message_class(
+    "nebius.vpc.v1.SecurityRuleEvaluationUnresolvedEffectiveRoute",
+    "SecurityRuleEvaluationUnresolvedEffectiveRoute",
+    {
+        "destination": "destination",
+        "reason": "reason",
+        "route_id": "route_id",
+        "route_table_id": "route_table_id",
+        "source": "source",
+    },
+    {},
+    {
+        "destination": "Endpoint that route resolution could not reach.",
+        "reason": "Human-readable explanation of the resolution failure.",
+        "route_id": "Present when resolution failed for a matched static route.",
+        "route_table_id": "Present when a source route table was resolved.",
+        "source": "Endpoint where route resolution started.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SecurityRuleEvaluationUnresolvedEffectiveRoute.__module__ = __name__
+
+SecurityRuleEvaluationUnresolvedEffectiveRoute.__doc__ = "Route that could not be fully resolved. Unlike an external route, this route\ncan be inside or partially inside the VPC."
+
+SecurityRuleEvaluationRouteEndpoint = _message_class(
+    "nebius.vpc.v1.SecurityRuleEvaluationRouteEndpoint",
+    "SecurityRuleEvaluationRouteEndpoint",
+    {"allocation_id": "allocation_id", "cidr": "cidr", "network_interface": "network_interface"},
+    {},
+    {
+        "allocation_id": "Allocation that owns the effective address, when known. For a source\ncompute instance, this is the selected interface's primary IP allocation.",
+        "cidr": 'CIDR block of the endpoint, for example, "10.0.0.0/24".',
+        "network_interface": "Network interface that owns the effective address, when known.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SecurityRuleEvaluationRouteEndpoint.__module__ = __name__
+
+SecurityRuleEvaluationNetworkInterface = _message_class(
+    "nebius.vpc.v1.SecurityRuleEvaluationNetworkInterface",
+    "SecurityRuleEvaluationNetworkInterface",
+    {"instance_id": "instance_id", "name": "name"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SecurityRuleEvaluationNetworkInterface.__module__ = __name__
+
+SecurityRuleEvaluationDirectionVerdict = _message_class(
+    "nebius.vpc.v1.SecurityRuleEvaluationDirectionVerdict",
+    "SecurityRuleEvaluationDirectionVerdict",
+    {"matched_rules": "matched_rules", "reason": "reason", "verdict": "verdict"},
+    {},
+    {
+        "matched_rules": "Rules that explain the verdict, in evaluation order.\nSeveral rules can jointly cover the evaluated flow.\nAll rules have the same action.\nEmpty for an implicit deny.",
+        "reason": 'Explains an indeterminate verdict or an implicit deny.\nUse "IMPLICIT\\_DENY" for an implicit deny.',
+        "verdict": "Verdict for this direction of the route.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SecurityRuleEvaluationDirectionVerdict.__module__ = __name__
+
+SecurityRuleEvaluationMatchedRule = _message_class(
+    "nebius.vpc.v1.SecurityRuleEvaluationMatchedRule",
+    "SecurityRuleEvaluationMatchedRule",
+    {"action": "action", "security_group_id": "security_group_id", "security_rule_id": "security_rule_id"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SecurityRuleEvaluationMatchedRule.__module__ = __name__
+
 GetSecurityRuleRequest = _message_class(
     "nebius.vpc.v1.GetSecurityRuleRequest",
     "GetSecurityRuleRequest",
@@ -3330,6 +3636,14 @@ class SecurityRuleServiceClient(_ClientWithOperations):
             **kwargs,
         )
 
+    def evaluate(
+        self, request: EvaluateSecurityRulesRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[EvaluateSecurityRulesRequest, EvaluateSecurityRulesResponse]:
+        "Evaluates configured routes and security rules for the requested flow.\nReturns INVALID\\_ARGUMENT when the protocol or an endpoint is invalid, or\nwhen both endpoints are CIDRs.\nReturns INVALID\\_ARGUMENT when the endpoints have no compatible address family.\nReturns FAILED\\_PRECONDITION when a selected interface has no usable address for its role in the flow.\nReturns FAILED\\_PRECONDITION when an address that a selected interface uses for its role is not reconciled yet.\nReturns FAILED\\_PRECONDITION when an address that covers or is in a requested CIDR is not reconciled yet.\nSuch an address is being attached, replaced or removed, or its instance is stopping or being deleted.\nAn automatic address that is not issued yet is not considered.\nReturns FAILED\\_PRECONDITION when the security groups of an interface that decides the verdict are not reconciled yet.\nReturns NOT\\_FOUND when a referenced network or compute instance does not\nexist, or when the compute instance has no interface with the requested\nname.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "Evaluate", request, _REGISTRY.message_class("nebius.vpc.v1.EvaluateSecurityRulesResponse"), **kwargs
+        )
+
 
 _register_client("nebius.vpc.v1.SecurityRuleService", SecurityRuleServiceClient)
 
@@ -3586,6 +3900,8 @@ __all__ = [
     "DeleteSecurityRuleRequest",
     "DeleteSubnetRequest",
     "DestinationMatch",
+    "EvaluateSecurityRulesRequest",
+    "EvaluateSecurityRulesResponse",
     "GetAllocationByNameRequest",
     "GetAllocationRequest",
     "GetDefaultNetworkRequest",
@@ -3677,6 +3993,20 @@ __all__ = [
     "SecurityGroupSpec",
     "SecurityGroupStatus",
     "SecurityRule",
+    "SecurityRuleEvaluationAliasEffectiveRoute",
+    "SecurityRuleEvaluationComputeInstanceEndpoint",
+    "SecurityRuleEvaluationDestinationEndpoint",
+    "SecurityRuleEvaluationDirectEffectiveRoute",
+    "SecurityRuleEvaluationDirectionVerdict",
+    "SecurityRuleEvaluationExternalEffectiveRoute",
+    "SecurityRuleEvaluationMatchedRule",
+    "SecurityRuleEvaluationNetworkInterface",
+    "SecurityRuleEvaluationRouteEndpoint",
+    "SecurityRuleEvaluationRouteVerdict",
+    "SecurityRuleEvaluationSourceEndpoint",
+    "SecurityRuleEvaluationStaticEffectiveRoute",
+    "SecurityRuleEvaluationUnresolvedEffectiveRoute",
+    "SecurityRuleEvaluationVerdict",
     "SecurityRuleServiceClient",
     "SecurityRuleSpec",
     "SecurityRuleStatus",

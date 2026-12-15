@@ -1234,7 +1234,7 @@ class ResourceAdviceStatus__Availability(_Message):
         ...
     @property
     def available(self) -> _builtins.int:
-        """Current units that can be allocated immediately (clipped by quota)."""
+        """Current units that can be allocated immediately, limited by the remaining quota."""
         ...
     @available.setter
     def available(self, value: _builtins.int | None) -> None:

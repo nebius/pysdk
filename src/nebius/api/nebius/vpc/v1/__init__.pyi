@@ -3174,6 +3174,712 @@ class RuleMatchStatus(_Message):
         """Create a message from a source message and field values."""
         ...
 
+class EvaluateSecurityRulesRequest(_Message):
+    """EvaluateSecurityRulesRequest describes one L4 connectivity question."""
+    @property
+    def from_(self) -> SecurityRuleEvaluationSourceEndpoint:
+        """Endpoint where the checked flow starts."""
+        ...
+    @from_.setter
+    def from_(self, value: SecurityRuleEvaluationSourceEndpoint | None) -> None:
+        """Set or clear the generated ``from_`` field."""
+        ...
+    @property
+    def to(self) -> SecurityRuleEvaluationDestinationEndpoint:
+        """Endpoint where the checked flow ends. For a CIDR, evaluation does not\nenumerate compute instances in the CIDR. It resolves one endpoint or\nreturns an indeterminate verdict."""
+        ...
+    @to.setter
+    def to(self, value: SecurityRuleEvaluationDestinationEndpoint | None) -> None:
+        """Set or clear the generated ``to`` field."""
+        ...
+    @property
+    def protocol(self) -> RuleProtocol:
+        """Protocol used to match security rules."""
+        ...
+    @protocol.setter
+    def protocol(self, value: RuleProtocol | None) -> None:
+        """Set or clear the generated ``protocol`` field."""
+        ...
+    @property
+    def network_id(self) -> _builtins.str:
+        """Network in whose context the flow is evaluated."""
+        ...
+    @network_id.setter
+    def network_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``network_id`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        from_: SecurityRuleEvaluationSourceEndpoint | None | _UnsetType = ...,
+        to: SecurityRuleEvaluationDestinationEndpoint | None | _UnsetType = ...,
+        protocol: RuleProtocol | None | _UnsetType = ...,
+        network_id: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class EvaluateSecurityRulesResponse(_Message):
+    @property
+    def verdict(self) -> SecurityRuleEvaluationVerdict__Value:
+        """Verdict aggregated from all route verdicts."""
+        ...
+    @verdict.setter
+    def verdict(self, value: SecurityRuleEvaluationVerdict__Value | None) -> None:
+        """Set or clear the generated ``verdict`` field."""
+        ...
+    @property
+    def routes(self) -> _MutableSequence[SecurityRuleEvaluationRouteVerdict]:
+        """Route verdicts for the evaluated request."""
+        ...
+    @routes.setter
+    def routes(self, value: _Iterable[SecurityRuleEvaluationRouteVerdict] | None) -> None:
+        """Set or clear the generated ``routes`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        verdict: SecurityRuleEvaluationVerdict__Value | None | _UnsetType = ...,
+        routes: _Iterable[SecurityRuleEvaluationRouteVerdict] | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SecurityRuleEvaluationSourceEndpoint(_Message):
+    """Source endpoint can be a compute instance or a CIDR."""
+    class __OneOfClass_endpoint__(_OneOf):
+        name: _Literal["endpoint"] = ...
+
+    class __OneOfClass_endpoint_compute_instance__(__OneOfClass_endpoint__):
+        """Endpoint representing a compute instance."""
+
+        field: _Literal["compute_instance"] = ...
+        @property
+        def value(self) -> SecurityRuleEvaluationComputeInstanceEndpoint:
+            """Endpoint representing a compute instance."""
+            ...
+
+    class __OneOfClass_endpoint_cidr__(__OneOfClass_endpoint__):
+        """Endpoint representing a CIDR block."""
+
+        field: _Literal["cidr"] = ...
+        @property
+        def value(self) -> _builtins.str:
+            """Endpoint representing a CIDR block."""
+            ...
+
+    @property
+    def endpoint(self) -> __OneOfClass_endpoint_compute_instance__ | __OneOfClass_endpoint_cidr__ | None: ...
+    @property
+    def compute_instance(self) -> SecurityRuleEvaluationComputeInstanceEndpoint | None:
+        """Endpoint representing a compute instance."""
+        ...
+    @compute_instance.setter
+    def compute_instance(self, value: SecurityRuleEvaluationComputeInstanceEndpoint | None) -> None:
+        """Set or clear the generated ``compute_instance`` field."""
+        ...
+    @property
+    def cidr(self) -> _builtins.str | None:
+        """Endpoint representing a CIDR block."""
+        ...
+    @cidr.setter
+    def cidr(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``cidr`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        compute_instance: SecurityRuleEvaluationComputeInstanceEndpoint | None | _UnsetType = ...,
+        cidr: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SecurityRuleEvaluationDestinationEndpoint(_Message):
+    """Destination endpoint can be a compute instance or a CIDR."""
+    class __OneOfClass_endpoint__(_OneOf):
+        name: _Literal["endpoint"] = ...
+
+    class __OneOfClass_endpoint_compute_instance__(__OneOfClass_endpoint__):
+        """Endpoint representing a compute instance."""
+
+        field: _Literal["compute_instance"] = ...
+        @property
+        def value(self) -> SecurityRuleEvaluationComputeInstanceEndpoint:
+            """Endpoint representing a compute instance."""
+            ...
+
+    class __OneOfClass_endpoint_cidr__(__OneOfClass_endpoint__):
+        """Endpoint representing a CIDR block."""
+
+        field: _Literal["cidr"] = ...
+        @property
+        def value(self) -> _builtins.str:
+            """Endpoint representing a CIDR block."""
+            ...
+
+    @property
+    def endpoint(self) -> __OneOfClass_endpoint_compute_instance__ | __OneOfClass_endpoint_cidr__ | None: ...
+    @property
+    def compute_instance(self) -> SecurityRuleEvaluationComputeInstanceEndpoint | None:
+        """Endpoint representing a compute instance."""
+        ...
+    @compute_instance.setter
+    def compute_instance(self, value: SecurityRuleEvaluationComputeInstanceEndpoint | None) -> None:
+        """Set or clear the generated ``compute_instance`` field."""
+        ...
+    @property
+    def cidr(self) -> _builtins.str | None:
+        """Endpoint representing a CIDR block."""
+        ...
+    @cidr.setter
+    def cidr(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``cidr`` field."""
+        ...
+    @property
+    def port(self) -> _builtins.int:
+        """Destination port. Zero means all destination ports. Ignored for protocols\nwithout ports."""
+        ...
+    @port.setter
+    def port(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``port`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        compute_instance: SecurityRuleEvaluationComputeInstanceEndpoint | None | _UnsetType = ...,
+        cidr: _builtins.str | None | _UnsetType = ...,
+        port: _builtins.int | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SecurityRuleEvaluationComputeInstanceEndpoint(_Message):
+    @property
+    def id(self) -> _builtins.str:
+        """Compute instance to resolve to a network interface."""
+        ...
+    @id.setter
+    def id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``id`` field."""
+        ...
+    @property
+    def network_interface_name(self) -> _builtins.str:
+        """Optional. If omitted, the first network interface in the requested network\nis used. When this message is used in the ``from`` field, the interface's\nprimary IP allocation is used as the source."""
+        ...
+    @network_interface_name.setter
+    def network_interface_name(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``network_interface_name`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        id: _builtins.str | None | _UnsetType = ...,
+        network_interface_name: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SecurityRuleEvaluationRouteVerdict(_Message):
+    class __OneOfClass_route__(_OneOf):
+        """Control-plane approximation of the route expected in the dataplane. It\nassumes the corresponding VPC agent and OVS state was applied successfully."""
+
+        name: _Literal["route"] = ...
+
+    class __OneOfClass_route_direct__(__OneOfClass_route__):
+        """Direct route between endpoints in the same network."""
+
+        field: _Literal["direct"] = ...
+        @property
+        def value(self) -> SecurityRuleEvaluationDirectEffectiveRoute:
+            """Direct route between endpoints in the same network."""
+            ...
+
+    class __OneOfClass_route_alias__(__OneOfClass_route__):
+        """Route to an alias address assigned to a network interface."""
+
+        field: _Literal["alias"] = ...
+        @property
+        def value(self) -> SecurityRuleEvaluationAliasEffectiveRoute:
+            """Route to an alias address assigned to a network interface."""
+            ...
+
+    class __OneOfClass_route_static__(__OneOfClass_route__):
+        """Route selected from a route table."""
+
+        field: _Literal["static"] = ...
+        @property
+        def value(self) -> SecurityRuleEvaluationStaticEffectiveRoute:
+            """Route selected from a route table."""
+            ...
+
+    class __OneOfClass_route_external__(__OneOfClass_route__):
+        """Route for traffic entering or leaving the VPC."""
+
+        field: _Literal["external"] = ...
+        @property
+        def value(self) -> SecurityRuleEvaluationExternalEffectiveRoute:
+            """Route for traffic entering or leaving the VPC."""
+            ...
+
+    class __OneOfClass_route_unresolved__(__OneOfClass_route__):
+        """Route that could not be fully resolved."""
+
+        field: _Literal["unresolved"] = ...
+        @property
+        def value(self) -> SecurityRuleEvaluationUnresolvedEffectiveRoute:
+            """Route that could not be fully resolved."""
+            ...
+
+    @property
+    def route(
+        self,
+    ) -> (
+        __OneOfClass_route_direct__
+        | __OneOfClass_route_alias__
+        | __OneOfClass_route_static__
+        | __OneOfClass_route_external__
+        | __OneOfClass_route_unresolved__
+        | None
+    ):
+        """Control-plane approximation of the route expected in the dataplane. It\nassumes the corresponding VPC agent and OVS state was applied successfully."""
+        ...
+    @property
+    def direct(self) -> SecurityRuleEvaluationDirectEffectiveRoute | None:
+        """Direct route between endpoints in the same network."""
+        ...
+    @direct.setter
+    def direct(self, value: SecurityRuleEvaluationDirectEffectiveRoute | None) -> None:
+        """Set or clear the generated ``direct`` field."""
+        ...
+    @property
+    def alias(self) -> SecurityRuleEvaluationAliasEffectiveRoute | None:
+        """Route to an alias address assigned to a network interface."""
+        ...
+    @alias.setter
+    def alias(self, value: SecurityRuleEvaluationAliasEffectiveRoute | None) -> None:
+        """Set or clear the generated ``alias`` field."""
+        ...
+    @property
+    def static(self) -> SecurityRuleEvaluationStaticEffectiveRoute | None:
+        """Route selected from a route table."""
+        ...
+    @static.setter
+    def static(self, value: SecurityRuleEvaluationStaticEffectiveRoute | None) -> None:
+        """Set or clear the generated ``static`` field."""
+        ...
+    @property
+    def external(self) -> SecurityRuleEvaluationExternalEffectiveRoute | None:
+        """Route for traffic entering or leaving the VPC."""
+        ...
+    @external.setter
+    def external(self, value: SecurityRuleEvaluationExternalEffectiveRoute | None) -> None:
+        """Set or clear the generated ``external`` field."""
+        ...
+    @property
+    def unresolved(self) -> SecurityRuleEvaluationUnresolvedEffectiveRoute | None:
+        """Route that could not be fully resolved."""
+        ...
+    @unresolved.setter
+    def unresolved(self, value: SecurityRuleEvaluationUnresolvedEffectiveRoute | None) -> None:
+        """Set or clear the generated ``unresolved`` field."""
+        ...
+    @property
+    def verdict(self) -> SecurityRuleEvaluationVerdict__Value: ...
+    @verdict.setter
+    def verdict(self, value: SecurityRuleEvaluationVerdict__Value | None) -> None:
+        """Set or clear the generated ``verdict`` field."""
+        ...
+    @property
+    def egress(self) -> SecurityRuleEvaluationDirectionVerdict:
+        """Present when source-side egress can be evaluated for this route."""
+        ...
+    @egress.setter
+    def egress(self, value: SecurityRuleEvaluationDirectionVerdict | None) -> None:
+        """Set or clear the generated ``egress`` field."""
+        ...
+    @property
+    def ingress(self) -> SecurityRuleEvaluationDirectionVerdict:
+        """Present when destination-side ingress can be evaluated for this route."""
+        ...
+    @ingress.setter
+    def ingress(self, value: SecurityRuleEvaluationDirectionVerdict | None) -> None:
+        """Set or clear the generated ``ingress`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        direct: SecurityRuleEvaluationDirectEffectiveRoute | None | _UnsetType = ...,
+        alias: SecurityRuleEvaluationAliasEffectiveRoute | None | _UnsetType = ...,
+        static: SecurityRuleEvaluationStaticEffectiveRoute | None | _UnsetType = ...,
+        external: SecurityRuleEvaluationExternalEffectiveRoute | None | _UnsetType = ...,
+        unresolved: SecurityRuleEvaluationUnresolvedEffectiveRoute | None | _UnsetType = ...,
+        verdict: SecurityRuleEvaluationVerdict__Value | None | _UnsetType = ...,
+        egress: SecurityRuleEvaluationDirectionVerdict | None | _UnsetType = ...,
+        ingress: SecurityRuleEvaluationDirectionVerdict | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SecurityRuleEvaluationVerdict__Value(_Enum):
+    """Possible verdicts for the flow, a route or a direction of a route."""
+
+    VERDICT_UNSPECIFIED = ...
+    """The verdict is not set."""
+    ALLOW = ...
+    """Security rules allow the flow."""
+    DENY = ...
+    """Security rules deny the flow."""
+    INDETERMINATE = ...
+    """The evaluation cannot decide whether security rules allow the flow.\nFor example, a route is unresolved, a rule matches only part of a CIDR,\nor routes have different verdicts."""
+
+class SecurityRuleEvaluationVerdict(_Message):
+    """Verdict of a security rule evaluation."""
+
+    Value: _TypeAlias = SecurityRuleEvaluationVerdict__Value
+    def __init__(self, initial_message: _SerializableMessage | None = None) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SecurityRuleEvaluationDirectEffectiveRoute(_Message):
+    """Direct route between endpoints in the same network."""
+    @property
+    def source(self) -> SecurityRuleEvaluationRouteEndpoint:
+        """Endpoint where the direct route starts."""
+        ...
+    @source.setter
+    def source(self, value: SecurityRuleEvaluationRouteEndpoint | None) -> None:
+        """Set or clear the generated ``source`` field."""
+        ...
+    @property
+    def destination(self) -> SecurityRuleEvaluationRouteEndpoint:
+        """Endpoint where the direct route ends."""
+        ...
+    @destination.setter
+    def destination(self, value: SecurityRuleEvaluationRouteEndpoint | None) -> None:
+        """Set or clear the generated ``destination`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        source: SecurityRuleEvaluationRouteEndpoint | None | _UnsetType = ...,
+        destination: SecurityRuleEvaluationRouteEndpoint | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SecurityRuleEvaluationAliasEffectiveRoute(_Message):
+    """Route to an alias address assigned to a network interface."""
+    @property
+    def source(self) -> SecurityRuleEvaluationRouteEndpoint:
+        """Endpoint where the alias route starts."""
+        ...
+    @source.setter
+    def source(self, value: SecurityRuleEvaluationRouteEndpoint | None) -> None:
+        """Set or clear the generated ``source`` field."""
+        ...
+    @property
+    def destination(self) -> SecurityRuleEvaluationRouteEndpoint:
+        """Endpoint where the alias route ends."""
+        ...
+    @destination.setter
+    def destination(self, value: SecurityRuleEvaluationRouteEndpoint | None) -> None:
+        """Set or clear the generated ``destination`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        source: SecurityRuleEvaluationRouteEndpoint | None | _UnsetType = ...,
+        destination: SecurityRuleEvaluationRouteEndpoint | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SecurityRuleEvaluationStaticEffectiveRoute(_Message):
+    """Route selected from a route table."""
+    @property
+    def route_table_id(self) -> _builtins.str: ...
+    @route_table_id.setter
+    def route_table_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``route_table_id`` field."""
+        ...
+    @property
+    def route_id(self) -> _builtins.str: ...
+    @route_id.setter
+    def route_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``route_id`` field."""
+        ...
+    @property
+    def source(self) -> SecurityRuleEvaluationRouteEndpoint:
+        """Endpoint where the static route starts."""
+        ...
+    @source.setter
+    def source(self, value: SecurityRuleEvaluationRouteEndpoint | None) -> None:
+        """Set or clear the generated ``source`` field."""
+        ...
+    @property
+    def destination(self) -> SecurityRuleEvaluationRouteEndpoint:
+        """Endpoint where the static route ends."""
+        ...
+    @destination.setter
+    def destination(self, value: SecurityRuleEvaluationRouteEndpoint | None) -> None:
+        """Set or clear the generated ``destination`` field."""
+        ...
+    @property
+    def next_hop(self) -> SecurityRuleEvaluationRouteEndpoint:
+        """Next-hop endpoint selected by the static route."""
+        ...
+    @next_hop.setter
+    def next_hop(self, value: SecurityRuleEvaluationRouteEndpoint | None) -> None:
+        """Set or clear the generated ``next_hop`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        route_table_id: _builtins.str | None | _UnsetType = ...,
+        route_id: _builtins.str | None | _UnsetType = ...,
+        source: SecurityRuleEvaluationRouteEndpoint | None | _UnsetType = ...,
+        destination: SecurityRuleEvaluationRouteEndpoint | None | _UnsetType = ...,
+        next_hop: SecurityRuleEvaluationRouteEndpoint | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SecurityRuleEvaluationExternalEffectiveRoute(_Message):
+    """Route for traffic entering or leaving the VPC. Only source-side egress is\nevaluated for outbound traffic. Only destination-side ingress is evaluated\nfor inbound traffic. Public-address attachment, NAT, gateway health,\ngateway routing, and reachability are not evaluated."""
+    @property
+    def route_table_id(self) -> _builtins.str:
+        """Present for outbound traffic when a source route table was resolved."""
+        ...
+    @route_table_id.setter
+    def route_table_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``route_table_id`` field."""
+        ...
+    @property
+    def route_id(self) -> _builtins.str:
+        """Present for outbound traffic when a route was selected."""
+        ...
+    @route_id.setter
+    def route_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``route_id`` field."""
+        ...
+    @property
+    def source(self) -> SecurityRuleEvaluationRouteEndpoint:
+        """Endpoint where the external route starts."""
+        ...
+    @source.setter
+    def source(self, value: SecurityRuleEvaluationRouteEndpoint | None) -> None:
+        """Set or clear the generated ``source`` field."""
+        ...
+    @property
+    def destination(self) -> SecurityRuleEvaluationRouteEndpoint:
+        """Endpoint where the external route ends."""
+        ...
+    @destination.setter
+    def destination(self, value: SecurityRuleEvaluationRouteEndpoint | None) -> None:
+        """Set or clear the generated ``destination`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        route_table_id: _builtins.str | None | _UnsetType = ...,
+        route_id: _builtins.str | None | _UnsetType = ...,
+        source: SecurityRuleEvaluationRouteEndpoint | None | _UnsetType = ...,
+        destination: SecurityRuleEvaluationRouteEndpoint | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SecurityRuleEvaluationUnresolvedEffectiveRoute(_Message):
+    """Route that could not be fully resolved. Unlike an external route, this route\ncan be inside or partially inside the VPC."""
+    @property
+    def route_table_id(self) -> _builtins.str:
+        """Present when a source route table was resolved."""
+        ...
+    @route_table_id.setter
+    def route_table_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``route_table_id`` field."""
+        ...
+    @property
+    def source(self) -> SecurityRuleEvaluationRouteEndpoint:
+        """Endpoint where route resolution started."""
+        ...
+    @source.setter
+    def source(self, value: SecurityRuleEvaluationRouteEndpoint | None) -> None:
+        """Set or clear the generated ``source`` field."""
+        ...
+    @property
+    def destination(self) -> SecurityRuleEvaluationRouteEndpoint:
+        """Endpoint that route resolution could not reach."""
+        ...
+    @destination.setter
+    def destination(self, value: SecurityRuleEvaluationRouteEndpoint | None) -> None:
+        """Set or clear the generated ``destination`` field."""
+        ...
+    @property
+    def reason(self) -> _builtins.str:
+        """Human-readable explanation of the resolution failure."""
+        ...
+    @reason.setter
+    def reason(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``reason`` field."""
+        ...
+    @property
+    def route_id(self) -> _builtins.str:
+        """Present when resolution failed for a matched static route."""
+        ...
+    @route_id.setter
+    def route_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``route_id`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        route_table_id: _builtins.str | None | _UnsetType = ...,
+        source: SecurityRuleEvaluationRouteEndpoint | None | _UnsetType = ...,
+        destination: SecurityRuleEvaluationRouteEndpoint | None | _UnsetType = ...,
+        reason: _builtins.str | None | _UnsetType = ...,
+        route_id: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SecurityRuleEvaluationRouteEndpoint(_Message):
+    @property
+    def cidr(self) -> _builtins.str:
+        """CIDR block of the endpoint, for example, \"10.0.0.0/24\"."""
+        ...
+    @cidr.setter
+    def cidr(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``cidr`` field."""
+        ...
+    @property
+    def allocation_id(self) -> _builtins.str:
+        """Allocation that owns the effective address, when known. For a source\ncompute instance, this is the selected interface's primary IP allocation."""
+        ...
+    @allocation_id.setter
+    def allocation_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``allocation_id`` field."""
+        ...
+    @property
+    def network_interface(self) -> SecurityRuleEvaluationNetworkInterface:
+        """Network interface that owns the effective address, when known."""
+        ...
+    @network_interface.setter
+    def network_interface(self, value: SecurityRuleEvaluationNetworkInterface | None) -> None:
+        """Set or clear the generated ``network_interface`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        cidr: _builtins.str | None | _UnsetType = ...,
+        allocation_id: _builtins.str | None | _UnsetType = ...,
+        network_interface: SecurityRuleEvaluationNetworkInterface | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SecurityRuleEvaluationNetworkInterface(_Message):
+    @property
+    def instance_id(self) -> _builtins.str: ...
+    @instance_id.setter
+    def instance_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``instance_id`` field."""
+        ...
+    @property
+    def name(self) -> _builtins.str: ...
+    @name.setter
+    def name(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``name`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        instance_id: _builtins.str | None | _UnsetType = ...,
+        name: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SecurityRuleEvaluationDirectionVerdict(_Message):
+    @property
+    def verdict(self) -> SecurityRuleEvaluationVerdict__Value:
+        """Verdict for this direction of the route."""
+        ...
+    @verdict.setter
+    def verdict(self, value: SecurityRuleEvaluationVerdict__Value | None) -> None:
+        """Set or clear the generated ``verdict`` field."""
+        ...
+    @property
+    def reason(self) -> _builtins.str:
+        """Explains an indeterminate verdict or an implicit deny.\nUse \"IMPLICIT\\_DENY\" for an implicit deny."""
+        ...
+    @reason.setter
+    def reason(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``reason`` field."""
+        ...
+    @property
+    def matched_rules(self) -> _MutableSequence[SecurityRuleEvaluationMatchedRule]:
+        """Rules that explain the verdict, in evaluation order.\nSeveral rules can jointly cover the evaluated flow.\nAll rules have the same action.\nEmpty for an implicit deny."""
+        ...
+    @matched_rules.setter
+    def matched_rules(self, value: _Iterable[SecurityRuleEvaluationMatchedRule] | None) -> None:
+        """Set or clear the generated ``matched_rules`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        verdict: SecurityRuleEvaluationVerdict__Value | None | _UnsetType = ...,
+        reason: _builtins.str | None | _UnsetType = ...,
+        matched_rules: _Iterable[SecurityRuleEvaluationMatchedRule] | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SecurityRuleEvaluationMatchedRule(_Message):
+    @property
+    def security_group_id(self) -> _builtins.str: ...
+    @security_group_id.setter
+    def security_group_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``security_group_id`` field."""
+        ...
+    @property
+    def security_rule_id(self) -> _builtins.str: ...
+    @security_rule_id.setter
+    def security_rule_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``security_rule_id`` field."""
+        ...
+    @property
+    def action(self) -> RuleAccessAction: ...
+    @action.setter
+    def action(self, value: RuleAccessAction | None) -> None:
+        """Set or clear the generated ``action`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        security_group_id: _builtins.str | None | _UnsetType = ...,
+        security_rule_id: _builtins.str | None | _UnsetType = ...,
+        action: RuleAccessAction | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
 class GetSecurityRuleRequest(_Message):
     @property
     def id(self) -> _builtins.str:
@@ -4429,6 +5135,11 @@ class SecurityRuleServiceClient(_ClientWithOperations[_type_nebius_common_v1_Ope
     ) -> _Request[DeleteSecurityRuleRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
         """Deletes a security rule by its ID.\n\nThe request object is returned without starting the RPC."""
         ...
+    def evaluate(
+        self, request: EvaluateSecurityRulesRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[EvaluateSecurityRulesRequest, EvaluateSecurityRulesResponse]:
+        """Evaluates configured routes and security rules for the requested flow.\nReturns INVALID\\_ARGUMENT when the protocol or an endpoint is invalid, or\nwhen both endpoints are CIDRs.\nReturns INVALID\\_ARGUMENT when the endpoints have no compatible address family.\nReturns FAILED\\_PRECONDITION when a selected interface has no usable address for its role in the flow.\nReturns FAILED\\_PRECONDITION when an address that a selected interface uses for its role is not reconciled yet.\nReturns FAILED\\_PRECONDITION when an address that covers or is in a requested CIDR is not reconciled yet.\nSuch an address is being attached, replaced or removed, or its instance is stopping or being deleted.\nAn automatic address that is not issued yet is not considered.\nReturns FAILED\\_PRECONDITION when the security groups of an interface that decides the verdict are not reconciled yet.\nReturns NOT\\_FOUND when a referenced network or compute instance does not\nexist, or when the compute instance has no interface with the requested\nname.\n\nThe request object is returned without starting the RPC."""
+        ...
 
 class SubnetServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation, _Any]):
     """SubnetService provides operations for managing subnets.\n\nThis class provides client methods for the ``nebius.vpc.v1.SubnetService`` service."""
@@ -4514,6 +5225,8 @@ __all__ = [
     "DeleteSecurityRuleRequest",
     "DeleteSubnetRequest",
     "DestinationMatch",
+    "EvaluateSecurityRulesRequest",
+    "EvaluateSecurityRulesResponse",
     "GetAllocationByNameRequest",
     "GetAllocationRequest",
     "GetDefaultNetworkRequest",
@@ -4605,6 +5318,20 @@ __all__ = [
     "SecurityGroupSpec",
     "SecurityGroupStatus",
     "SecurityRule",
+    "SecurityRuleEvaluationAliasEffectiveRoute",
+    "SecurityRuleEvaluationComputeInstanceEndpoint",
+    "SecurityRuleEvaluationDestinationEndpoint",
+    "SecurityRuleEvaluationDirectEffectiveRoute",
+    "SecurityRuleEvaluationDirectionVerdict",
+    "SecurityRuleEvaluationExternalEffectiveRoute",
+    "SecurityRuleEvaluationMatchedRule",
+    "SecurityRuleEvaluationNetworkInterface",
+    "SecurityRuleEvaluationRouteEndpoint",
+    "SecurityRuleEvaluationRouteVerdict",
+    "SecurityRuleEvaluationSourceEndpoint",
+    "SecurityRuleEvaluationStaticEffectiveRoute",
+    "SecurityRuleEvaluationUnresolvedEffectiveRoute",
+    "SecurityRuleEvaluationVerdict",
     "SecurityRuleServiceClient",
     "SecurityRuleSpec",
     "SecurityRuleStatus",

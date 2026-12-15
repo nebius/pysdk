@@ -772,7 +772,7 @@ ResourceAdviceStatus__Availability = _message_class(
     {},
     {
         "availability_level": "Categorical indicator for resources availability.",
-        "available": "Current units that can be allocated immediately (clipped by quota).",
+        "available": "Current units that can be allocated immediately, limited by the remaining quota.",
         "data_state": "Reflects relevance of the data.",
         "effective_at": "The timestamp of the actual infrastructure measurement.",
         "limit": "The user's maximum quota limit for this resource type.",
