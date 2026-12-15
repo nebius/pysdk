@@ -77,7 +77,7 @@ _register_file(
 )
 _register_file(
     "nebius/storage/v1/bucket.proto",
-    b'\n\x1enebius/storage/v1/bucket.proto\x12\x11nebius.storage.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a\x1cnebius/storage/v1/base.proto\x1a\'nebius/storage/v1/bucket_counters.proto\x1a%nebius/storage/v1/bucket_policy.proto\x1a\x1cnebius/storage/v1/cors.proto\x1a)nebius/storage/v1/insecure_endpoint.proto\x1a!nebius/storage/v1/lifecycle.proto\x1a&nebius/storage/v1/read_optimized.proto"\xdc\x01\n\x06Bucket\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x129\n\x04spec\x18\x02 \x01(\x0b2\x1d.nebius.storage.v1.BucketSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12=\n\x06status\x18\x03 \x01(\x0b2\x1f.nebius.storage.v1.BucketStatusB\x04\xbaJ\x01\x05R\x06status:\x04\xbaJ\x01\x03"\x95\x0b\n\nBucketSpec\x12V\n\x11versioning_policy\x18\x02 \x01(\x0e2#.nebius.storage.v1.VersioningPolicyB\x04\xbaJ\x01\x07R\x10versioningPolicy\x12$\n\x0emax_size_bytes\x18\x04 \x01(\x03R\x0cmaxSizeBytes\x12b\n\x17lifecycle_configuration\x18\x05 \x01(\x0b2).nebius.storage.v1.LifecycleConfigurationR\x16lifecycleConfiguration\x128\n\x04cors\x18\x08 \x01(\x0b2$.nebius.storage.v1.CORSConfigurationR\x04cors\x12S\n\x15default_storage_class\x18\t \x01(\x0e2\x1f.nebius.storage.v1.StorageClassR\x13defaultStorageClass\x12.\n\x13force_storage_class\x18\x0b \x01(\x08R\x11forceStorageClass\x12b\n\x14object_audit_logging\x18\x0c \x01(\x0e20.nebius.storage.v1.BucketSpec.ObjectAuditLoggingR\x12objectAuditLogging\x12D\n\rbucket_policy\x18\r \x01(\x0b2\x1f.nebius.storage.v1.BucketPolicyR\x0cbucketPolicy\x12a\n\x11filesystem_bucket\x18\x1e \x01(\x0b22.nebius.storage.v1.BucketSpec.FilesystemBucketTypeH\x00R\x10filesystemBucket\x12K\n\x0blast_access\x18\x0f \x01(\x0b2*.nebius.storage.v1.LastAccessConfigurationR\nlastAccess\x12G\n\x0eread_optimized\x18\x12 \x01(\x0b2 .nebius.storage.v1.ReadOptimizedR\rreadOptimized\x1a\xcd\x03\n\x14FilesystemBucketType\x12E\n\rfilesystem_id\x18\x01 \x01(\tB \xbaH\x03\xc8\x01\x01\xbaJ\x01\x02\xe2J\x13\n\x11computefilesystemR\x0cfilesystemId\x12"\n\tdirectory\x18\x02 \x01(\tB\x04\xbaJ\x01\x02R\tdirectory\x12\x1b\n\x03uid\x18\x03 \x01(\rB\t\xbaH\x06*\x04\x18\xff\xff\x03R\x03uid\x12\x1b\n\x03gid\x18\x04 \x01(\rB\t\xbaH\x06*\x04\x18\xff\xff\x03R\x03gid\x12\x81\x01\n\tfile_mode\x18\x05 \x01(\tBd\xbaHa\xba\x01^\n\x10file_permissions\x12\x1emust be valid file permissions\x1a*this == \'\' || this.matches(\'^[0-7]{1,4}$\')R\x08fileMode\x12\x8b\x01\n\x0edirectory_mode\x18\x06 \x01(\tBd\xbaHa\xba\x01^\n\x10file_permissions\x12\x1emust be valid file permissions\x1a*this == \'\' || this.matches(\'^[0-7]{1,4}$\')R\rdirectoryMode"^\n\x12ObjectAuditLogging\x12$\n OBJECT_AUDIT_LOGGING_UNSPECIFIED\x10\x00\x12\x08\n\x04NONE\x10\x01\x12\x0f\n\x0bMUTATE_ONLY\x10\x02\x12\x07\n\x03ALL\x10\x03B\x13\n\x0bbucket_type\x12\x04\xbaJ\x01\x02"\xed\x06\n\x0cBucketStatus\x12=\n\x08counters\x18\x01 \x03(\x0b2!.nebius.storage.v1.BucketCountersR\x08counters\x12;\n\x05state\x18\x02 \x01(\x0e2%.nebius.storage.v1.BucketStatus.StateR\x05state\x12Z\n\x10suspension_state\x18\x03 \x01(\x0e2/.nebius.storage.v1.BucketStatus.SuspensionStateR\x0fsuspensionState\x129\n\ndeleted_at\x18\x04 \x01(\x0b2\x1a.google.protobuf.TimestampR\tdeletedAt\x125\n\x08purge_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampR\x07purgeAt\x12\x1f\n\x0bdomain_name\x18\x06 \x01(\tR\ndomainName\x12\x16\n\x06region\x18\x08 \x01(\tR\x06region\x128\n\x18anonymous_access_enabled\x18\t \x01(\x08R\x16anonymousAccessEnabled\x12P\n\x11insecure_endpoint\x18\n \x01(\x0b2#.nebius.storage.v1.InsecureEndpointR\x10insecureEndpoint\x12K\n\x0bbucket_type\x18\x0b \x01(\x0e2*.nebius.storage.v1.BucketStatus.BucketTypeR\nbucketType"b\n\x05State\x12\x15\n\x11STATE_UNSPECIFIED\x10\x00\x12\x0c\n\x08CREATING\x10\x01\x12\n\n\x06ACTIVE\x10\x02\x12\x0c\n\x08UPDATING\x10\x03\x12\x1a\n\x16SCHEDULED_FOR_DELETION\x10\x04"U\n\x0fSuspensionState\x12 \n\x1cSUSPENSION_STATE_UNSPECIFIED\x10\x00\x12\x11\n\rNOT_SUSPENDED\x10\x01\x12\r\n\tSUSPENDED\x10\x02"F\n\nBucketType\x12\x1b\n\x17BUCKET_TYPE_UNSPECIFIED\x10\x00\x12\x0b\n\x07REGULAR\x10\x01\x12\x0e\n\nFILESYSTEM\x10\x02"\xac\x04\n\x17LastAccessConfiguration\x12^\n\nconditions\x18\x01 \x03(\x0b24.nebius.storage.v1.LastAccessConfiguration.ConditionB\x08\xbaH\x05\x92\x01\x02\x10\nR\nconditions\x1a\xb0\x03\n\tCondition\x12U\n\x04type\x18\x01 \x01(\x0e29.nebius.storage.v1.LastAccessConfiguration.Condition.TypeB\x06\xbaH\x03\xc8\x01\x01R\x04type\x12_\n\x07methods\x18\x02 \x03(\x0e2;.nebius.storage.v1.LastAccessConfiguration.Condition.MethodB\x08\xbaH\x05\x92\x01\x02\x10\nR\x07methods\x120\n\x0buser_agents\x18\x03 \x03(\tB\x0f\xbaH\x0c\x92\x01\t\x10\n"\x05r\x03\x18\xc8\x01R\nuserAgents"6\n\x04Type\x12\x14\n\x10TYPE_UNSPECIFIED\x10\x00\x12\x0b\n\x07INCLUDE\x10\x01\x12\x0b\n\x07EXCLUDE\x10\x02"\x80\x01\n\x06Method\x12\x16\n\x12METHOD_UNSPECIFIED\x10\x00\x12\x0e\n\nGET_OBJECT\x10\x01\x12\x0f\n\x0bHEAD_OBJECT\x10\x02\x12\x16\n\x12GET_OBJECT_TAGGING\x10\x03\x12\x0f\n\x0bCOPY_OBJECT\x10\x04\x12\x14\n\x10UPLOAD_PART_COPY\x10\x05BZ\n\x18ai.nebius.pub.storage.v1B\x0bBucketProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/storage/v1b\x06proto3',
+    b'\n\x1enebius/storage/v1/bucket.proto\x12\x11nebius.storage.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a\x1cnebius/storage/v1/base.proto\x1a\'nebius/storage/v1/bucket_counters.proto\x1a%nebius/storage/v1/bucket_policy.proto\x1a\x1cnebius/storage/v1/cors.proto\x1a)nebius/storage/v1/insecure_endpoint.proto\x1a!nebius/storage/v1/lifecycle.proto\x1a&nebius/storage/v1/read_optimized.proto"\xdc\x01\n\x06Bucket\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x129\n\x04spec\x18\x02 \x01(\x0b2\x1d.nebius.storage.v1.BucketSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12=\n\x06status\x18\x03 \x01(\x0b2\x1f.nebius.storage.v1.BucketStatusB\x04\xbaJ\x01\x05R\x06status:\x04\xbaJ\x01\x03"\xa7\r\n\nBucketSpec\x12V\n\x11versioning_policy\x18\x02 \x01(\x0e2#.nebius.storage.v1.VersioningPolicyB\x04\xbaJ\x01\x07R\x10versioningPolicy\x12$\n\x0emax_size_bytes\x18\x04 \x01(\x03R\x0cmaxSizeBytes\x12b\n\x17lifecycle_configuration\x18\x05 \x01(\x0b2).nebius.storage.v1.LifecycleConfigurationR\x16lifecycleConfiguration\x128\n\x04cors\x18\x08 \x01(\x0b2$.nebius.storage.v1.CORSConfigurationR\x04cors\x12S\n\x15default_storage_class\x18\t \x01(\x0e2\x1f.nebius.storage.v1.StorageClassR\x13defaultStorageClass\x12.\n\x13force_storage_class\x18\x0b \x01(\x08R\x11forceStorageClass\x12b\n\x14object_audit_logging\x18\x0c \x01(\x0e20.nebius.storage.v1.BucketSpec.ObjectAuditLoggingR\x12objectAuditLogging\x12D\n\rbucket_policy\x18\r \x01(\x0b2\x1f.nebius.storage.v1.BucketPolicyR\x0cbucketPolicy\x12a\n\x11filesystem_bucket\x18\x1e \x01(\x0b22.nebius.storage.v1.BucketSpec.FilesystemBucketTypeH\x00R\x10filesystemBucket\x12K\n\x0blast_access\x18\x0f \x01(\x0b2*.nebius.storage.v1.LastAccessConfigurationR\nlastAccess\x12I\n\x0bsmart_cache\x18\x10 \x01(\x0b2(.nebius.storage.v1.BucketSpec.SmartCacheR\nsmartCache\x12G\n\x0eread_optimized\x18\x12 \x01(\x0b2 .nebius.storage.v1.ReadOptimizedR\rreadOptimized\x1a\xcd\x03\n\x14FilesystemBucketType\x12E\n\rfilesystem_id\x18\x01 \x01(\tB \xbaH\x03\xc8\x01\x01\xbaJ\x01\x02\xe2J\x13\n\x11computefilesystemR\x0cfilesystemId\x12"\n\tdirectory\x18\x02 \x01(\tB\x04\xbaJ\x01\x02R\tdirectory\x12\x1b\n\x03uid\x18\x03 \x01(\rB\t\xbaH\x06*\x04\x18\xff\xff\x03R\x03uid\x12\x1b\n\x03gid\x18\x04 \x01(\rB\t\xbaH\x06*\x04\x18\xff\xff\x03R\x03gid\x12\x81\x01\n\tfile_mode\x18\x05 \x01(\tBd\xbaHa\xba\x01^\n\x10file_permissions\x12\x1emust be valid file permissions\x1a*this == \'\' || this.matches(\'^[0-7]{1,4}$\')R\x08fileMode\x12\x8b\x01\n\x0edirectory_mode\x18\x06 \x01(\tBd\xbaHa\xba\x01^\n\x10file_permissions\x12\x1emust be valid file permissions\x1a*this == \'\' || this.matches(\'^[0-7]{1,4}$\')R\rdirectoryMode\x1a\xc4\x01\n\nSmartCache\x12\'\n\x02id\x18\x01 \x01(\tB\x17\xbaH\x03\xc8\x01\x01\xe2J\x0e\n\x0cstoragecacheR\x02id\x12M\n\x05rules\x18\x02 \x03(\x0b2-.nebius.storage.v1.BucketSpec.SmartCache.RuleB\x08\xbaH\x05\x92\x01\x02\x10\nR\x05rules\x12\x18\n\x07enabled\x18\x03 \x01(\x08R\x07enabled\x1a$\n\x04Rule\x12\x1c\n\x04path\x18\x01 \x01(\tB\x08\xbaH\x05r\x03\x18\x80\x04R\x04path"^\n\x12ObjectAuditLogging\x12$\n OBJECT_AUDIT_LOGGING_UNSPECIFIED\x10\x00\x12\x08\n\x04NONE\x10\x01\x12\x0f\n\x0bMUTATE_ONLY\x10\x02\x12\x07\n\x03ALL\x10\x03B\x13\n\x0bbucket_type\x12\x04\xbaJ\x01\x02"\xed\x06\n\x0cBucketStatus\x12=\n\x08counters\x18\x01 \x03(\x0b2!.nebius.storage.v1.BucketCountersR\x08counters\x12;\n\x05state\x18\x02 \x01(\x0e2%.nebius.storage.v1.BucketStatus.StateR\x05state\x12Z\n\x10suspension_state\x18\x03 \x01(\x0e2/.nebius.storage.v1.BucketStatus.SuspensionStateR\x0fsuspensionState\x129\n\ndeleted_at\x18\x04 \x01(\x0b2\x1a.google.protobuf.TimestampR\tdeletedAt\x125\n\x08purge_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampR\x07purgeAt\x12\x1f\n\x0bdomain_name\x18\x06 \x01(\tR\ndomainName\x12\x16\n\x06region\x18\x08 \x01(\tR\x06region\x128\n\x18anonymous_access_enabled\x18\t \x01(\x08R\x16anonymousAccessEnabled\x12P\n\x11insecure_endpoint\x18\n \x01(\x0b2#.nebius.storage.v1.InsecureEndpointR\x10insecureEndpoint\x12K\n\x0bbucket_type\x18\x0b \x01(\x0e2*.nebius.storage.v1.BucketStatus.BucketTypeR\nbucketType"b\n\x05State\x12\x15\n\x11STATE_UNSPECIFIED\x10\x00\x12\x0c\n\x08CREATING\x10\x01\x12\n\n\x06ACTIVE\x10\x02\x12\x0c\n\x08UPDATING\x10\x03\x12\x1a\n\x16SCHEDULED_FOR_DELETION\x10\x04"U\n\x0fSuspensionState\x12 \n\x1cSUSPENSION_STATE_UNSPECIFIED\x10\x00\x12\x11\n\rNOT_SUSPENDED\x10\x01\x12\r\n\tSUSPENDED\x10\x02"F\n\nBucketType\x12\x1b\n\x17BUCKET_TYPE_UNSPECIFIED\x10\x00\x12\x0b\n\x07REGULAR\x10\x01\x12\x0e\n\nFILESYSTEM\x10\x02"\xac\x04\n\x17LastAccessConfiguration\x12^\n\nconditions\x18\x01 \x03(\x0b24.nebius.storage.v1.LastAccessConfiguration.ConditionB\x08\xbaH\x05\x92\x01\x02\x10\nR\nconditions\x1a\xb0\x03\n\tCondition\x12U\n\x04type\x18\x01 \x01(\x0e29.nebius.storage.v1.LastAccessConfiguration.Condition.TypeB\x06\xbaH\x03\xc8\x01\x01R\x04type\x12_\n\x07methods\x18\x02 \x03(\x0e2;.nebius.storage.v1.LastAccessConfiguration.Condition.MethodB\x08\xbaH\x05\x92\x01\x02\x10\nR\x07methods\x120\n\x0buser_agents\x18\x03 \x03(\tB\x0f\xbaH\x0c\x92\x01\t\x10\n"\x05r\x03\x18\xc8\x01R\nuserAgents"6\n\x04Type\x12\x14\n\x10TYPE_UNSPECIFIED\x10\x00\x12\x0b\n\x07INCLUDE\x10\x01\x12\x0b\n\x07EXCLUDE\x10\x02"\x80\x01\n\x06Method\x12\x16\n\x12METHOD_UNSPECIFIED\x10\x00\x12\x0e\n\nGET_OBJECT\x10\x01\x12\x0f\n\x0bHEAD_OBJECT\x10\x02\x12\x16\n\x12GET_OBJECT_TAGGING\x10\x03\x12\x0f\n\x0bCOPY_OBJECT\x10\x04\x12\x14\n\x10UPLOAD_PART_COPY\x10\x05BZ\n\x18ai.nebius.pub.storage.v1B\x0bBucketProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/storage/v1b\x06proto3',
 )
 _register_file(
     "google/protobuf/any.proto",
@@ -106,6 +106,14 @@ _register_file(
 _register_file(
     "nebius/storage/v1/inventory_service.proto",
     b'\n)nebius/storage/v1/inventory_service.proto\x12\x11nebius.storage.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a!nebius/storage/v1/inventory.proto"H\n\x13GetInventoryRequest\x121\n\x02id\x18\x01 \x01(\tB!\xbaH\x03\xc8\x01\x01\xe2J\x18\n\x16storagebucketinventoryR\x02id"\x8b\x01\n\x16ListInventoriesRequest\x125\n\tparent_id\x18\x01 \x01(\tB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\n\rstoragebucketR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"u\n\x17ListInventoriesResponse\x122\n\x05items\x18\x01 \x03(\x0b2\x1c.nebius.storage.v1.InventoryR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\xb0\x01\n\x16CreateInventoryRequest\x12X\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\x12\rstoragebucketR\x08metadata\x12<\n\x04spec\x18\x02 \x01(\x0b2 .nebius.storage.v1.InventorySpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"\xb0\x01\n\x16UpdateInventoryRequest\x12X\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x18\xbaH\x03\xc8\x01\x01\xe2J\x0f\x12\rstoragebucketR\x08metadata\x12<\n\x04spec\x18\x02 \x01(\x0b2 .nebius.storage.v1.InventorySpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"K\n\x16DeleteInventoryRequest\x121\n\x02id\x18\x01 \x01(\tB!\xbaH\x03\xc8\x01\x01\xe2J\x18\n\x16storagebucketinventoryR\x02id2\x93\x04\n\x10InventoryService\x12K\n\x03Get\x12&.nebius.storage.v1.GetInventoryRequest\x1a\x1c.nebius.storage.v1.Inventory\x12M\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x1c.nebius.storage.v1.Inventory\x12]\n\x04List\x12).nebius.storage.v1.ListInventoriesRequest\x1a*.nebius.storage.v1.ListInventoriesResponse\x12P\n\x06Create\x12).nebius.storage.v1.CreateInventoryRequest\x1a\x1b.nebius.common.v1.Operation\x12P\n\x06Update\x12).nebius.storage.v1.UpdateInventoryRequest\x1a\x1b.nebius.common.v1.Operation\x12P\n\x06Delete\x12).nebius.storage.v1.DeleteInventoryRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x0e\xbaJ\x0bcpl.storageBd\n\x18ai.nebius.pub.storage.v1B\x15InventoryServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/storage/v1b\x06proto3',
+)
+_register_file(
+    "nebius/storage/v1/smart_cache.proto",
+    b'\n#nebius/storage/v1/smart_cache.proto\x12\x11nebius.storage.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto"\xe2\x01\n\nSmartCache\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12=\n\x04spec\x18\x02 \x01(\x0b2!.nebius.storage.v1.SmartCacheSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12A\n\x06status\x18\x03 \x01(\x0b2#.nebius.storage.v1.SmartCacheStatusB\x04\xbaJ\x01\x05R\x06status"\xb6\x01\n\x0eSmartCacheSpec\x12/\n\x12capacity_gibibytes\x18\x01 \x01(\x03H\x00R\x11capacityGibibytes\x12/\n\x12capacity_tebibytes\x18\x02 \x01(\x03H\x00R\x11capacityTebibytes\x12/\n\x12capacity_pebibytes\x18\x03 \x01(\x03H\x00R\x11capacityPebibytesB\x11\n\x08capacity\x12\x05\xbaH\x02\x08\x01"\x12\n\x10SmartCacheStatusB^\n\x18ai.nebius.pub.storage.v1B\x0fSmartCacheProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/storage/v1b\x06proto3',
+)
+_register_file(
+    "nebius/storage/v1/smart_cache_service.proto",
+    b'\n+nebius/storage/v1/smart_cache_service.proto\x12\x11nebius.storage.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto\x1a#nebius/storage/v1/smart_cache.proto"?\n\x14GetSmartCacheRequest\x12\'\n\x02id\x18\x01 \x01(\tB\x17\xbaH\x03\xc8\x01\x01\xe2J\x0e\n\x0cstoragecacheR\x02id"\x85\x01\n\x16ListSmartCachesRequest\x12/\n\tparent_id\x18\x01 \x01(\tB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\n\x07projectR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken"v\n\x17ListSmartCachesResponse\x123\n\x05items\x18\x01 \x03(\x0b2\x1d.nebius.storage.v1.SmartCacheR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"\xac\x01\n\x17CreateSmartCacheRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12=\n\x04spec\x18\x02 \x01(\x0b2!.nebius.storage.v1.SmartCacheSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"\xa4\x01\n\x17UpdateSmartCacheRequest\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x125\n\x04spec\x18\x02 \x01(\x0b2!.nebius.storage.v1.SmartCacheSpecR\x04spec"B\n\x17DeleteSmartCacheRequest\x12\'\n\x02id\x18\x01 \x01(\tB\x17\xbaH\x03\xc8\x01\x01\xe2J\x0e\n\x0cstoragecacheR\x02id2\x9a\x04\n\x11SmartCacheService\x12M\n\x03Get\x12\'.nebius.storage.v1.GetSmartCacheRequest\x1a\x1d.nebius.storage.v1.SmartCache\x12N\n\tGetByName\x12".nebius.common.v1.GetByNameRequest\x1a\x1d.nebius.storage.v1.SmartCache\x12]\n\x04List\x12).nebius.storage.v1.ListSmartCachesRequest\x1a*.nebius.storage.v1.ListSmartCachesResponse\x12Q\n\x06Create\x12*.nebius.storage.v1.CreateSmartCacheRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n\x06Update\x12*.nebius.storage.v1.UpdateSmartCacheRequest\x1a\x1b.nebius.common.v1.Operation\x12Q\n\x06Delete\x12*.nebius.storage.v1.DeleteSmartCacheRequest\x1a\x1b.nebius.common.v1.Operation\x1a\x0e\xbaJ\x0bcpl.storageBe\n\x18ai.nebius.pub.storage.v1B\x16SmartCacheServiceProtoP\x01Z/github.com/nebius/gosdk/proto/nebius/storage/v1b\x06proto3',
 )
 _register_file(
     "nebius/storage/v1/transfer.proto",
@@ -157,6 +165,7 @@ BucketSpec = _message_class(
         "max_size_bytes": "max_size_bytes",
         "object_audit_logging": "object_audit_logging",
         "read_optimized": "read_optimized",
+        "smart_cache": "smart_cache",
         "versioning_policy": "versioning_policy",
     },
     {"bucket_type": "bucket_type"},
@@ -170,6 +179,7 @@ BucketSpec = _message_class(
         "max_size_bytes": "Maximum bucket size.\nZero means unlimited.\nActual limit can be lower if customer doesn't have enough quota.\nReal bucket size can go a little higher if customer writes too fast.",
         "object_audit_logging": "Object audit logging specifies which requests must be logged - none, all or mutational only.",
         "read_optimized": "Configuration to optimize buckets for high read load.",
+        "smart_cache": "Smart cache configuration for a bucket. Defines which cache to use and a rule to determine whether object\nmust be cached at all.",
         "versioning_policy": "Supports transitions:\n\n* disabled -> enabled\n* disabled -> suspended\n* enabled <-> suspended",
     },
     {"bucket_type": "Bucket type allows to create non-regular object storage buckets."},
@@ -217,6 +227,40 @@ BucketSpec__FilesystemBucketType = _message_class(
 BucketSpec__FilesystemBucketType.__module__ = __name__
 
 setattr(BucketSpec, "FilesystemBucketType", BucketSpec__FilesystemBucketType)
+BucketSpec__SmartCache = _message_class(
+    "nebius.storage.v1.BucketSpec.SmartCache",
+    "BucketSpec__SmartCache",
+    {"enabled": "enabled", "id": "id", "rules": "rules"},
+    {},
+    {
+        "enabled": "Enables caching.",
+        "id": "Smart cache id to be used for caching bucket's blobs.",
+        "rules": "List of rules defining caching behavior. When rules is empty, all blobs\nwill be cached.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+BucketSpec__SmartCache.__module__ = __name__
+
+setattr(BucketSpec, "SmartCache", BucketSpec__SmartCache)
+BucketSpec__SmartCache__Rule = _message_class(
+    "nebius.storage.v1.BucketSpec.SmartCache.Rule",
+    "BucketSpec__SmartCache__Rule",
+    {"path": "path"},
+    {},
+    {
+        "path": 'Path GLOB to enable the cache for.\nExample: "cached/directory/\\*.lancedb" matches all .lancedb files under the cached/directory directory.'
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+BucketSpec__SmartCache__Rule.__module__ = __name__
+
+setattr(BucketSpec__SmartCache, "Rule", BucketSpec__SmartCache__Rule)
 BucketStatus = _message_class(
     "nebius.storage.v1.BucketStatus",
     "BucketStatus",
@@ -1214,6 +1258,129 @@ MetadataCache__Rule = _message_class(
 MetadataCache__Rule.__module__ = __name__
 
 setattr(MetadataCache, "Rule", MetadataCache__Rule)
+SmartCache = _message_class(
+    "nebius.storage.v1.SmartCache",
+    "SmartCache",
+    {"metadata": "metadata", "spec": "spec", "status": "status"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SmartCache.__module__ = __name__
+
+SmartCache.__doc__ = "SmartCache provides cache capacity for objects in Object Storage buckets."
+
+SmartCacheSpec = _message_class(
+    "nebius.storage.v1.SmartCacheSpec",
+    "SmartCacheSpec",
+    {
+        "capacity_gibibytes": "capacity_gibibytes",
+        "capacity_pebibytes": "capacity_pebibytes",
+        "capacity_tebibytes": "capacity_tebibytes",
+    },
+    {"capacity": "capacity"},
+    {},
+    {"capacity": "Specify the cache capacity in GiB, TiB, or PiB. The minimum capacity is 1 TiB."},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SmartCacheSpec.__module__ = __name__
+
+SmartCacheStatus = _message_class(
+    "nebius.storage.v1.SmartCacheStatus",
+    "SmartCacheStatus",
+    {},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+SmartCacheStatus.__module__ = __name__
+
+GetSmartCacheRequest = _message_class(
+    "nebius.storage.v1.GetSmartCacheRequest",
+    "GetSmartCacheRequest",
+    {"id": "id"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+GetSmartCacheRequest.__module__ = __name__
+
+ListSmartCachesRequest = _message_class(
+    "nebius.storage.v1.ListSmartCachesRequest",
+    "ListSmartCachesRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListSmartCachesRequest.__module__ = __name__
+
+ListSmartCachesResponse = _message_class(
+    "nebius.storage.v1.ListSmartCachesResponse",
+    "ListSmartCachesResponse",
+    {"items": "items", "next_page_token": "next_page_token"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListSmartCachesResponse.__module__ = __name__
+
+CreateSmartCacheRequest = _message_class(
+    "nebius.storage.v1.CreateSmartCacheRequest",
+    "CreateSmartCacheRequest",
+    {"metadata": "metadata", "spec": "spec"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+CreateSmartCacheRequest.__module__ = __name__
+
+UpdateSmartCacheRequest = _message_class(
+    "nebius.storage.v1.UpdateSmartCacheRequest",
+    "UpdateSmartCacheRequest",
+    {"metadata": "metadata", "spec": "spec"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+UpdateSmartCacheRequest.__module__ = __name__
+
+DeleteSmartCacheRequest = _message_class(
+    "nebius.storage.v1.DeleteSmartCacheRequest",
+    "DeleteSmartCacheRequest",
+    {"id": "id"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+DeleteSmartCacheRequest.__module__ = __name__
+
 Transfer = _message_class(
     "nebius.storage.v1.Transfer",
     "Transfer",
@@ -2158,6 +2325,144 @@ from .....base.fieldmask_protobuf import ensure_reset_mask_in_metadata as _ensur
 from typing_extensions import Unpack as _Unpack
 
 
+class SmartCacheServiceClient(_ClientWithOperations):
+    "SmartCacheService manages caches.\n\nThis class provides client methods for the ``nebius.storage.v1.SmartCacheService`` service."
+
+    __service_name__ = "nebius.storage.v1.SmartCacheService"
+    """Fully qualified protobuf service name for RPC routes."""
+    __api_service_name__ = "cpl.storage"
+    """API gateway name for service routes."""
+    __registry__ = _REGISTRY
+    """Descriptor registry for request metadata."""
+    __PB2_DESCRIPTOR__ = _REGISTRY.service_descriptor("nebius.storage.v1.SmartCacheService")
+    """Alias for code that expects a protobuf service descriptor."""
+
+    @classmethod
+    def get_descriptor(cls):
+        """Return the protobuf service descriptor from the registry."""
+        return _REGISTRY.service_descriptor("nebius.storage.v1.SmartCacheService")
+
+    __operation_type__ = _REGISTRY.message_class("nebius.common.v1.Operation")
+    """Message type representing a long-running operation."""
+    __operation_source_method__ = "Create"
+    """RPC method that supplies the operation route."""
+
+    def operation_service(self):
+        """Return the client that manages long-running operations."""
+        if self.__operation_service__ is None:
+            service_type = _REGISTRY.client_class("nebius.common.v1.OperationService")
+            self.__operation_service__ = service_type(
+                _Constant(
+                    _Route(
+                        service="nebius.storage.v1.SmartCacheService",
+                        method="Create",
+                        api_service_name="cpl.storage",
+                        registry=_REGISTRY,
+                    ),
+                    self._channel,
+                )
+            )
+        return self.__operation_service__
+
+    def get(
+        self, request: GetSmartCacheRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[GetSmartCacheRequest, SmartCache]:
+        "The request object is returned without starting the RPC."
+        return super().request("Get", request, _REGISTRY.message_class("nebius.storage.v1.SmartCache"), **kwargs)
+
+    def get_by_name(
+        self, request: _REGISTRY.message_class("nebius.common.v1.GetByNameRequest"), **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[_REGISTRY.message_class("nebius.common.v1.GetByNameRequest"), SmartCache]:
+        "The request object is returned without starting the RPC."
+        return super().request("GetByName", request, _REGISTRY.message_class("nebius.storage.v1.SmartCache"), **kwargs)
+
+    def list(
+        self, request: ListSmartCachesRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListSmartCachesRequest, ListSmartCachesResponse]:
+        "The request object is returned without starting the RPC."
+        return super().request(
+            "List", request, _REGISTRY.message_class("nebius.storage.v1.ListSmartCachesResponse"), **kwargs
+        )
+
+    def create(
+        self, request: CreateSmartCacheRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[CreateSmartCacheRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
+        "The request object is returned without starting the RPC."
+        return super().request(
+            "Create",
+            request,
+            _REGISTRY.message_class("nebius.common.v1.Operation"),
+            result_wrapper=lambda _method, _channel, value: _Operation(
+                _Route(
+                    service="nebius.storage.v1.SmartCacheService",
+                    method="Create",
+                    api_service_name="cpl.storage",
+                    registry=_REGISTRY,
+                ),
+                _channel,
+                value,
+            ),
+            **kwargs,
+        )
+
+    def update(
+        self, request: UpdateSmartCacheRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[UpdateSmartCacheRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
+        "The request object is returned without starting the RPC."
+        kwargs["metadata"] = _ensure_reset_mask_in_metadata(request, kwargs.get("metadata"))
+        return super().request(
+            "Update",
+            request,
+            _REGISTRY.message_class("nebius.common.v1.Operation"),
+            result_wrapper=lambda _method, _channel, value: _Operation(
+                _Route(
+                    service="nebius.storage.v1.SmartCacheService",
+                    method="Update",
+                    api_service_name="cpl.storage",
+                    registry=_REGISTRY,
+                ),
+                _channel,
+                value,
+            ),
+            **kwargs,
+        )
+
+    def delete(
+        self, request: DeleteSmartCacheRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[DeleteSmartCacheRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
+        "The request object is returned without starting the RPC."
+        return super().request(
+            "Delete",
+            request,
+            _REGISTRY.message_class("nebius.common.v1.Operation"),
+            result_wrapper=lambda _method, _channel, value: _Operation(
+                _Route(
+                    service="nebius.storage.v1.SmartCacheService",
+                    method="Delete",
+                    api_service_name="cpl.storage",
+                    registry=_REGISTRY,
+                ),
+                _channel,
+                value,
+            ),
+            **kwargs,
+        )
+
+
+_register_client("nebius.storage.v1.SmartCacheService", SmartCacheServiceClient)
+
+from .....aio.client import Client as _Client, ClientWithOperations as _ClientWithOperations
+from .....aio.constant_channel import Constant as _Constant
+from .....aio.operation import Operation as _Operation
+from .....aio.request import Request as _Request
+from .....aio.request_kwargs import RequestKwargs as _RequestKwargs, StreamRequestKwargs as _StreamRequestKwargs
+from .....aio.route import Route as _Route
+from .....aio.stream import StreamRequest as _StreamRequest
+from .....base.fieldmask_protobuf import ensure_reset_mask_in_metadata as _ensure_reset_mask_in_metadata
+
+from typing_extensions import Unpack as _Unpack
+
+
 class TransferServiceClient(_ClientWithOperations):
     "TransferService provides functionality for creating and managing transfers\nthat migrate data from other providers or across different regions of Nebius Object Storage.\n\nThis class provides client methods for the ``nebius.storage.v1.TransferService`` service."
 
@@ -2356,16 +2661,19 @@ __all__ = [
     "CORSRule",
     "CreateBucketRequest",
     "CreateInventoryRequest",
+    "CreateSmartCacheRequest",
     "CreateTransferRequest",
     "CurrentBucketCounters",
     "DeleteBucketRequest",
     "DeleteInventoryRequest",
+    "DeleteSmartCacheRequest",
     "DeleteTransferRequest",
     "GetBucketByNameRequest",
     "GetBucketRequest",
     "GetInventoryRequest",
     "GetIterationHistoryRequest",
     "GetIterationHistoryResponse",
+    "GetSmartCacheRequest",
     "GetTransferRequest",
     "InsecureEndpoint",
     "Inventory",
@@ -2391,6 +2699,8 @@ __all__ = [
     "ListBucketsWithFilterResponse",
     "ListInventoriesRequest",
     "ListInventoriesResponse",
+    "ListSmartCachesRequest",
+    "ListSmartCachesResponse",
     "ListTransfersRequest",
     "ListTransfersResponse",
     "MetadataCache",
@@ -2398,6 +2708,10 @@ __all__ = [
     "PurgeBucketRequest",
     "ReadOptimized",
     "ResumeTransferRequest",
+    "SmartCache",
+    "SmartCacheServiceClient",
+    "SmartCacheSpec",
+    "SmartCacheStatus",
     "StopTransferRequest",
     "StorageClass",
     "Transfer",
@@ -2414,6 +2728,7 @@ __all__ = [
     "UndeleteBucketRequest",
     "UpdateBucketRequest",
     "UpdateInventoryRequest",
+    "UpdateSmartCacheRequest",
     "UpdateTransferRequest",
     "VersioningPolicy",
 ]

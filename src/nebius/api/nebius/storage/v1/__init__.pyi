@@ -148,9 +148,62 @@ class BucketSpec__FilesystemBucketType(_Message):
         """Create a message from a source message and field values."""
         ...
 
+class BucketSpec__SmartCache__Rule(_Message):
+    @property
+    def path(self) -> _builtins.str:
+        """Path GLOB to enable the cache for.\nExample: \"cached/directory/\\*.lancedb\" matches all .lancedb files under the cached/directory directory."""
+        ...
+    @path.setter
+    def path(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``path`` field."""
+        ...
+    def __init__(
+        self, initial_message: _SerializableMessage | None = None, *, path: _builtins.str | None | _UnsetType = ...
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class BucketSpec__SmartCache(_Message):
+    Rule: _TypeAlias = BucketSpec__SmartCache__Rule
+    @property
+    def id(self) -> _builtins.str:
+        """Smart cache id to be used for caching bucket's blobs."""
+        ...
+    @id.setter
+    def id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``id`` field."""
+        ...
+    @property
+    def rules(self) -> _MutableSequence[BucketSpec__SmartCache__Rule]:
+        """List of rules defining caching behavior. When rules is empty, all blobs\nwill be cached."""
+        ...
+    @rules.setter
+    def rules(self, value: _Iterable[BucketSpec__SmartCache__Rule] | None) -> None:
+        """Set or clear the generated ``rules`` field."""
+        ...
+    @property
+    def enabled(self) -> _builtins.bool:
+        """Enables caching."""
+        ...
+    @enabled.setter
+    def enabled(self, value: _builtins.bool | None) -> None:
+        """Set or clear the generated ``enabled`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        id: _builtins.str | None | _UnsetType = ...,
+        rules: _Iterable[BucketSpec__SmartCache__Rule] | None | _UnsetType = ...,
+        enabled: _builtins.bool | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
 class BucketSpec(_Message):
     ObjectAuditLogging: _TypeAlias = BucketSpec__ObjectAuditLogging
     FilesystemBucketType: _TypeAlias = BucketSpec__FilesystemBucketType
+    SmartCache: _TypeAlias = BucketSpec__SmartCache
     class __OneOfClass_bucket_type__(_OneOf):
         """Bucket type allows to create non-regular object storage buckets."""
 
@@ -248,6 +301,14 @@ class BucketSpec(_Message):
         """Set or clear the generated ``last_access`` field."""
         ...
     @property
+    def smart_cache(self) -> BucketSpec__SmartCache:
+        """Smart cache configuration for a bucket. Defines which cache to use and a rule to determine whether object\nmust be cached at all."""
+        ...
+    @smart_cache.setter
+    def smart_cache(self, value: BucketSpec__SmartCache | None) -> None:
+        """Set or clear the generated ``smart_cache`` field."""
+        ...
+    @property
     def read_optimized(self) -> ReadOptimized:
         """Configuration to optimize buckets for high read load."""
         ...
@@ -269,6 +330,7 @@ class BucketSpec(_Message):
         bucket_policy: BucketPolicy | None | _UnsetType = ...,
         filesystem_bucket: BucketSpec__FilesystemBucketType | None | _UnsetType = ...,
         last_access: LastAccessConfiguration | None | _UnsetType = ...,
+        smart_cache: BucketSpec__SmartCache | None | _UnsetType = ...,
         read_optimized: ReadOptimized | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
@@ -2125,6 +2187,228 @@ class MetadataCache(_Message):
         """Create a message from a source message and field values."""
         ...
 
+class SmartCache(_Message):
+    """SmartCache provides cache capacity for objects in Object Storage buckets."""
+    @property
+    def metadata(self) -> _type_nebius_common_v1_ResourceMetadata: ...
+    @metadata.setter
+    def metadata(self, value: _type_nebius_common_v1_ResourceMetadata | None) -> None:
+        """Set or clear the generated ``metadata`` field."""
+        ...
+    @property
+    def spec(self) -> SmartCacheSpec: ...
+    @spec.setter
+    def spec(self, value: SmartCacheSpec | None) -> None:
+        """Set or clear the generated ``spec`` field."""
+        ...
+    @property
+    def status(self) -> SmartCacheStatus: ...
+    @status.setter
+    def status(self, value: SmartCacheStatus | None) -> None:
+        """Set or clear the generated ``status`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        metadata: _type_nebius_common_v1_ResourceMetadata | None | _UnsetType = ...,
+        spec: SmartCacheSpec | None | _UnsetType = ...,
+        status: SmartCacheStatus | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SmartCacheSpec(_Message):
+    class __OneOfClass_capacity__(_OneOf):
+        """Specify the cache capacity in GiB, TiB, or PiB. The minimum capacity is 1 TiB."""
+
+        name: _Literal["capacity"] = ...
+
+    class __OneOfClass_capacity_capacity_gibibytes__(__OneOfClass_capacity__):
+        field: _Literal["capacity_gibibytes"] = ...
+        @property
+        def value(self) -> _builtins.int: ...
+
+    class __OneOfClass_capacity_capacity_tebibytes__(__OneOfClass_capacity__):
+        field: _Literal["capacity_tebibytes"] = ...
+        @property
+        def value(self) -> _builtins.int: ...
+
+    class __OneOfClass_capacity_capacity_pebibytes__(__OneOfClass_capacity__):
+        field: _Literal["capacity_pebibytes"] = ...
+        @property
+        def value(self) -> _builtins.int: ...
+
+    @property
+    def capacity(
+        self,
+    ) -> (
+        __OneOfClass_capacity_capacity_gibibytes__
+        | __OneOfClass_capacity_capacity_tebibytes__
+        | __OneOfClass_capacity_capacity_pebibytes__
+        | None
+    ):
+        """Specify the cache capacity in GiB, TiB, or PiB. The minimum capacity is 1 TiB."""
+        ...
+    @property
+    def capacity_gibibytes(self) -> _builtins.int | None: ...
+    @capacity_gibibytes.setter
+    def capacity_gibibytes(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``capacity_gibibytes`` field."""
+        ...
+    @property
+    def capacity_tebibytes(self) -> _builtins.int | None: ...
+    @capacity_tebibytes.setter
+    def capacity_tebibytes(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``capacity_tebibytes`` field."""
+        ...
+    @property
+    def capacity_pebibytes(self) -> _builtins.int | None: ...
+    @capacity_pebibytes.setter
+    def capacity_pebibytes(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``capacity_pebibytes`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        capacity_gibibytes: _builtins.int | None | _UnsetType = ...,
+        capacity_tebibytes: _builtins.int | None | _UnsetType = ...,
+        capacity_pebibytes: _builtins.int | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class SmartCacheStatus(_Message):
+    def __init__(self, initial_message: _SerializableMessage | None = None) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class GetSmartCacheRequest(_Message):
+    @property
+    def id(self) -> _builtins.str: ...
+    @id.setter
+    def id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``id`` field."""
+        ...
+    def __init__(
+        self, initial_message: _SerializableMessage | None = None, *, id: _builtins.str | None | _UnsetType = ...
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListSmartCachesRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str: ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int: ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str: ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListSmartCachesResponse(_Message):
+    @property
+    def items(self) -> _MutableSequence[SmartCache]: ...
+    @items.setter
+    def items(self, value: _Iterable[SmartCache] | None) -> None:
+        """Set or clear the generated ``items`` field."""
+        ...
+    @property
+    def next_page_token(self) -> _builtins.str: ...
+    @next_page_token.setter
+    def next_page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``next_page_token`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        items: _Iterable[SmartCache] | None | _UnsetType = ...,
+        next_page_token: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class CreateSmartCacheRequest(_Message):
+    @property
+    def metadata(self) -> _type_nebius_common_v1_ResourceMetadata: ...
+    @metadata.setter
+    def metadata(self, value: _type_nebius_common_v1_ResourceMetadata | None) -> None:
+        """Set or clear the generated ``metadata`` field."""
+        ...
+    @property
+    def spec(self) -> SmartCacheSpec: ...
+    @spec.setter
+    def spec(self, value: SmartCacheSpec | None) -> None:
+        """Set or clear the generated ``spec`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        metadata: _type_nebius_common_v1_ResourceMetadata | None | _UnsetType = ...,
+        spec: SmartCacheSpec | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class UpdateSmartCacheRequest(_Message):
+    @property
+    def metadata(self) -> _type_nebius_common_v1_ResourceMetadata: ...
+    @metadata.setter
+    def metadata(self, value: _type_nebius_common_v1_ResourceMetadata | None) -> None:
+        """Set or clear the generated ``metadata`` field."""
+        ...
+    @property
+    def spec(self) -> SmartCacheSpec: ...
+    @spec.setter
+    def spec(self, value: SmartCacheSpec | None) -> None:
+        """Set or clear the generated ``spec`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        metadata: _type_nebius_common_v1_ResourceMetadata | None | _UnsetType = ...,
+        spec: SmartCacheSpec | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class DeleteSmartCacheRequest(_Message):
+    @property
+    def id(self) -> _builtins.str: ...
+    @id.setter
+    def id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``id`` field."""
+        ...
+    def __init__(
+        self, initial_message: _SerializableMessage | None = None, *, id: _builtins.str | None | _UnsetType = ...
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
 class Transfer(_Message):
     """Transfer that migrates data from other providers or across different regions of Nebius Object Storage.\nTransfer consists of consecutive iterations where the service lists objects in the source bucket and\nmoves those that need to be transferred according to the specified overwrite strategy and touch unmanaged flag value.\nIf the enable deletes in destination flag is set, the service also lists destination bucket and deletes\nobjects which do not exist in the source bucket according to the touch unmanaged flag value.\nAfter an iteration completes, the transfer will stop if its stop condition is met. Otherwise,\nit will wait for the defined inter-iteration interval before starting the next iteration."""
     @property
@@ -3425,6 +3709,39 @@ class InventoryServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operat
         """The request object is returned without starting the RPC."""
         ...
 
+class SmartCacheServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation, _Any]):
+    """SmartCacheService manages caches.\n\nThis class provides client methods for the ``nebius.storage.v1.SmartCacheService`` service."""
+    def get(
+        self, request: GetSmartCacheRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[GetSmartCacheRequest, SmartCache]:
+        """The request object is returned without starting the RPC."""
+        ...
+    def get_by_name(
+        self, request: _type_nebius_common_v1_GetByNameRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[_type_nebius_common_v1_GetByNameRequest, SmartCache]:
+        """The request object is returned without starting the RPC."""
+        ...
+    def list(
+        self, request: ListSmartCachesRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListSmartCachesRequest, ListSmartCachesResponse]:
+        """The request object is returned without starting the RPC."""
+        ...
+    def create(
+        self, request: CreateSmartCacheRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[CreateSmartCacheRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
+        """The request object is returned without starting the RPC."""
+        ...
+    def update(
+        self, request: UpdateSmartCacheRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[UpdateSmartCacheRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
+        """The request object is returned without starting the RPC."""
+        ...
+    def delete(
+        self, request: DeleteSmartCacheRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[DeleteSmartCacheRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
+        """The request object is returned without starting the RPC."""
+        ...
+
 class TransferServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation, _Any]):
     """TransferService provides functionality for creating and managing transfers\nthat migrate data from other providers or across different regions of Nebius Object Storage.\n\nThis class provides client methods for the ``nebius.storage.v1.TransferService`` service."""
     def get(
@@ -3489,16 +3806,19 @@ __all__ = [
     "CORSRule",
     "CreateBucketRequest",
     "CreateInventoryRequest",
+    "CreateSmartCacheRequest",
     "CreateTransferRequest",
     "CurrentBucketCounters",
     "DeleteBucketRequest",
     "DeleteInventoryRequest",
+    "DeleteSmartCacheRequest",
     "DeleteTransferRequest",
     "GetBucketByNameRequest",
     "GetBucketRequest",
     "GetInventoryRequest",
     "GetIterationHistoryRequest",
     "GetIterationHistoryResponse",
+    "GetSmartCacheRequest",
     "GetTransferRequest",
     "InsecureEndpoint",
     "Inventory",
@@ -3524,6 +3844,8 @@ __all__ = [
     "ListBucketsWithFilterResponse",
     "ListInventoriesRequest",
     "ListInventoriesResponse",
+    "ListSmartCachesRequest",
+    "ListSmartCachesResponse",
     "ListTransfersRequest",
     "ListTransfersResponse",
     "MetadataCache",
@@ -3531,6 +3853,10 @@ __all__ = [
     "PurgeBucketRequest",
     "ReadOptimized",
     "ResumeTransferRequest",
+    "SmartCache",
+    "SmartCacheServiceClient",
+    "SmartCacheSpec",
+    "SmartCacheStatus",
     "StopTransferRequest",
     "StorageClass",
     "Transfer",
@@ -3547,6 +3873,7 @@ __all__ = [
     "UndeleteBucketRequest",
     "UpdateBucketRequest",
     "UpdateInventoryRequest",
+    "UpdateSmartCacheRequest",
     "UpdateTransferRequest",
     "VersioningPolicy",
 ]
