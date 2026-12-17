@@ -663,6 +663,375 @@ class ListAuditEventResponse(_Message):
         """Create a message from a source message and field values."""
         ...
 
+class AuditEventStream(_Message):
+    """A stream that delivers filtered audit events to a default storage or to an object storage destination."""
+    @property
+    def metadata(self) -> _type_nebius_common_v1_ResourceMetadata: ...
+    @metadata.setter
+    def metadata(self, value: _type_nebius_common_v1_ResourceMetadata | None) -> None:
+        """Set or clear the generated ``metadata`` field."""
+        ...
+    @property
+    def spec(self) -> AuditEventStreamSpec: ...
+    @spec.setter
+    def spec(self, value: AuditEventStreamSpec | None) -> None:
+        """Set or clear the generated ``spec`` field."""
+        ...
+    @property
+    def status(self) -> AuditEventStreamStatus: ...
+    @status.setter
+    def status(self, value: AuditEventStreamStatus | None) -> None:
+        """Set or clear the generated ``status`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        metadata: _type_nebius_common_v1_ResourceMetadata | None | _UnsetType = ...,
+        spec: AuditEventStreamSpec | None | _UnsetType = ...,
+        status: AuditEventStreamStatus | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class AuditEventStreamSpec(_Message):
+    @property
+    def params(self) -> AuditEventStreamParams:
+        """Params to selects the audit events for the stream."""
+        ...
+    @params.setter
+    def params(self, value: AuditEventStreamParams | None) -> None:
+        """Set or clear the generated ``params`` field."""
+        ...
+    @property
+    def destination(self) -> AuditEventStreamDestination:
+        """Destination where matching audit events are written."""
+        ...
+    @destination.setter
+    def destination(self, value: AuditEventStreamDestination | None) -> None:
+        """Set or clear the generated ``destination`` field."""
+        ...
+    @property
+    def disabled(self) -> _builtins.bool:
+        """Whether the audit event stream is disabled."""
+        ...
+    @disabled.setter
+    def disabled(self, value: _builtins.bool | None) -> None:
+        """Set or clear the generated ``disabled`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        params: AuditEventStreamParams | None | _UnsetType = ...,
+        destination: AuditEventStreamDestination | None | _UnsetType = ...,
+        disabled: _builtins.bool | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class AuditEventStreamParams(_Message):
+    @property
+    def event_type(self) -> EventType:
+        """Type of audit event to stream."""
+        ...
+    @event_type.setter
+    def event_type(self, value: EventType | None) -> None:
+        """Set or clear the generated ``event_type`` field."""
+        ...
+    @property
+    def filter(self) -> _builtins.str:
+        """Expression that selects audit events to stream."""
+        ...
+    @filter.setter
+    def filter(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``filter`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        event_type: EventType | None | _UnsetType = ...,
+        filter: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class AuditEventStreamDestination(_Message):
+    class __OneOfClass_target__(_OneOf):
+        """The storage type is fixed when you create the stream."""
+
+        name: _Literal["target"] = ...
+
+    class __OneOfClass_target_object_storage__(__OneOfClass_target__):
+        """Object storage destination."""
+
+        field: _Literal["object_storage"] = ...
+        @property
+        def value(self) -> NebiusObjectStorageDestination:
+            """Object storage destination."""
+            ...
+
+    class __OneOfClass_target_default_storage__(__OneOfClass_target__):
+        """or default storage"""
+
+        field: _Literal["default_storage"] = ...
+        @property
+        def value(self) -> DefaultStorageDestination:
+            """or default storage"""
+            ...
+
+    @property
+    def target(self) -> __OneOfClass_target_object_storage__ | __OneOfClass_target_default_storage__ | None:
+        """The storage type is fixed when you create the stream."""
+        ...
+    @property
+    def object_storage(self) -> NebiusObjectStorageDestination | None:
+        """Object storage destination."""
+        ...
+    @object_storage.setter
+    def object_storage(self, value: NebiusObjectStorageDestination | None) -> None:
+        """Set or clear the generated ``object_storage`` field."""
+        ...
+    @property
+    def default_storage(self) -> DefaultStorageDestination | None:
+        """or default storage"""
+        ...
+    @default_storage.setter
+    def default_storage(self, value: DefaultStorageDestination | None) -> None:
+        """Set or clear the generated ``default_storage`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        object_storage: NebiusObjectStorageDestination | None | _UnsetType = ...,
+        default_storage: DefaultStorageDestination | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class DefaultStorageDestination(_Message):
+    """Default storage for audit events"""
+    def __init__(self, initial_message: _SerializableMessage | None = None) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class AuditEventStreamStatus__State(_Enum):
+    """Operational state of an audit event stream."""
+
+    STATE_UNSPECIFIED = ...
+    ACTIVE = ...
+    DISABLED = ...
+    ERROR = ...
+
+class AuditEventStreamStatus(_Message):
+    State: _TypeAlias = AuditEventStreamStatus__State
+    @property
+    def state(self) -> AuditEventStreamStatus__State: ...
+    @state.setter
+    def state(self, value: AuditEventStreamStatus__State | None) -> None:
+        """Set or clear the generated ``state`` field."""
+        ...
+    @property
+    def last_error_message(self) -> _builtins.str:
+        """last error message when state = ERROR"""
+        ...
+    @last_error_message.setter
+    def last_error_message(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``last_error_message`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        state: AuditEventStreamStatus__State | None | _UnsetType = ...,
+        last_error_message: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class CreateAuditEventStreamRequest(_Message):
+    @property
+    def metadata(self) -> _type_nebius_common_v1_ResourceMetadata: ...
+    @metadata.setter
+    def metadata(self, value: _type_nebius_common_v1_ResourceMetadata | None) -> None:
+        """Set or clear the generated ``metadata`` field."""
+        ...
+    @property
+    def spec(self) -> AuditEventStreamSpec: ...
+    @spec.setter
+    def spec(self, value: AuditEventStreamSpec | None) -> None:
+        """Set or clear the generated ``spec`` field."""
+        ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to create the audit event stream, such as ``eu-north1`` or ``us-central1``."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        metadata: _type_nebius_common_v1_ResourceMetadata | None | _UnsetType = ...,
+        spec: AuditEventStreamSpec | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class UpdateAuditEventStreamRequest(_Message):
+    @property
+    def metadata(self) -> _type_nebius_common_v1_ResourceMetadata:
+        """The metadata of the stream. Set ``metadata.id`` to identify the stream."""
+        ...
+    @metadata.setter
+    def metadata(self, value: _type_nebius_common_v1_ResourceMetadata | None) -> None:
+        """Set or clear the generated ``metadata`` field."""
+        ...
+    @property
+    def spec(self) -> AuditEventStreamSpec:
+        """The stream fields to update."""
+        ...
+    @spec.setter
+    def spec(self, value: AuditEventStreamSpec | None) -> None:
+        """Set or clear the generated ``spec`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        metadata: _type_nebius_common_v1_ResourceMetadata | None | _UnsetType = ...,
+        spec: AuditEventStreamSpec | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class DeleteAuditEventStreamRequest(_Message):
+    @property
+    def id(self) -> _builtins.str: ...
+    @id.setter
+    def id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``id`` field."""
+        ...
+    def __init__(
+        self, initial_message: _SerializableMessage | None = None, *, id: _builtins.str | None | _UnsetType = ...
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class GetAuditEventStreamRequest(_Message):
+    @property
+    def id(self) -> _builtins.str: ...
+    @id.setter
+    def id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``id`` field."""
+        ...
+    def __init__(
+        self, initial_message: _SerializableMessage | None = None, *, id: _builtins.str | None | _UnsetType = ...
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class GetAuditEventStreamByNameRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str: ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def name(self) -> _builtins.str: ...
+    @name.setter
+    def name(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``name`` field."""
+        ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to search for the audit event stream, such as ``eu-north1`` or ``us-central1``."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        name: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAuditEventStreamsRequest(_Message):
+    @property
+    def parent_id(self) -> _builtins.str: ...
+    @parent_id.setter
+    def parent_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``parent_id`` field."""
+        ...
+    @property
+    def page_size(self) -> _builtins.int:
+        """Maximum streams per page. A zero or omitted value uses 100. The maximum is 1000."""
+        ...
+    @page_size.setter
+    def page_size(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``page_size`` field."""
+        ...
+    @property
+    def page_token(self) -> _builtins.str: ...
+    @page_token.setter
+    def page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``page_token`` field."""
+        ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region in which to list audit event streams, such as ``eu-north1`` or ``us-central1``."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        parent_id: _builtins.str | None | _UnsetType = ...,
+        page_size: _builtins.int | None | _UnsetType = ...,
+        page_token: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ListAuditEventStreamResponse(_Message):
+    @property
+    def items(self) -> _MutableSequence[AuditEventStream]: ...
+    @items.setter
+    def items(self, value: _Iterable[AuditEventStream] | None) -> None:
+        """Set or clear the generated ``items`` field."""
+        ...
+    @property
+    def next_page_token(self) -> _builtins.str: ...
+    @next_page_token.setter
+    def next_page_token(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``next_page_token`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        items: _Iterable[AuditEventStream] | None | _UnsetType = ...,
+        next_page_token: _builtins.str | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
 class Authentication(_Message):
     class __OneOfClass_credential__(_OneOf):
         name: _Literal["credential"] = ...
@@ -1133,6 +1502,39 @@ class AuditEventServiceClient(_Client):
         """The request object is returned without starting the RPC."""
         ...
 
+class AuditEventStreamServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operation, _Any]):
+    """Service for managing audit event streams.\n\nThis class provides client methods for the ``nebius.audit.v2.AuditEventStreamService`` service."""
+    def create(
+        self, request: CreateAuditEventStreamRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[CreateAuditEventStreamRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
+        """Creates an audit event stream. The default CPL stream name is reserved for internal use.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def update(
+        self, request: UpdateAuditEventStreamRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[UpdateAuditEventStreamRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
+        """Updates an audit event stream.\n\nYou can change these fields.\n\n* ``metadata.name``\n* ``metadata.labels``\n* ``spec.params.event_type``\n* ``spec.params.filter``\n* ``spec.disabled``\n* ``spec.destination.object_storage.object_prefix`` for Object Storage streams\n\nOmitted fields keep their current values. Use the ``x-resetmask`` header to reset mutable fields to their defaults.\nThe storage type and bucket are fixed when you create the stream.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def delete(
+        self, request: DeleteAuditEventStreamRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[DeleteAuditEventStreamRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
+        """Deletes an audit event stream. Default CPL streams cannot be deleted.\n\nThe request object is returned without starting the RPC."""
+        ...
+    def get(
+        self, request: GetAuditEventStreamRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[GetAuditEventStreamRequest, AuditEventStream]:
+        """The request object is returned without starting the RPC."""
+        ...
+    def get_by_name(
+        self, request: GetAuditEventStreamByNameRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[GetAuditEventStreamByNameRequest, AuditEventStream]:
+        """The request object is returned without starting the RPC."""
+        ...
+    def list(
+        self, request: ListAuditEventStreamsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAuditEventStreamsRequest, ListAuditEventStreamResponse]:
+        """The request object is returned without starting the RPC."""
+        ...
+
 __all__ = [
     "AccessToken",
     "AuditEvent",
@@ -1143,17 +1545,30 @@ __all__ = [
     "AuditEventExportState",
     "AuditEventExportStatus",
     "AuditEventServiceClient",
+    "AuditEventStream",
+    "AuditEventStreamDestination",
+    "AuditEventStreamParams",
+    "AuditEventStreamServiceClient",
+    "AuditEventStreamSpec",
+    "AuditEventStreamStatus",
     "Authentication",
     "AuthenticationType",
     "Authorization",
     "BucketById",
     "CancelRequest",
+    "CreateAuditEventStreamRequest",
+    "DefaultStorageDestination",
+    "DeleteAuditEventStreamRequest",
     "EventType",
     "Federation",
+    "GetAuditEventStreamByNameRequest",
+    "GetAuditEventStreamRequest",
     "GetRequest",
     "ListAuditEventExportResponse",
     "ListAuditEventRequest",
     "ListAuditEventResponse",
+    "ListAuditEventStreamResponse",
+    "ListAuditEventStreamsRequest",
     "ListRequest",
     "NebiusObjectStorageDestination",
     "Request",
@@ -1166,4 +1581,5 @@ __all__ = [
     "StaticKey",
     "Status",
     "Subject",
+    "UpdateAuditEventStreamRequest",
 ]

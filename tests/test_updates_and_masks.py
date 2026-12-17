@@ -41,7 +41,9 @@ async def test_update_instance_v2() -> None:
             md = Metadata(*[v for v in md])
             assert md.get("x-idempotency-key", "") != ""
             got_mask = md.get("x-resetmask", "")
-            assert got_mask == ("metadata.(created_at,labels,name,parent_id,resource_version,updated_at),spec")
+            assert got_mask == (
+                "metadata.(created_at,labels,name,parent_id,resource_version,service_labels,updated_at),spec"
+            )
             ua = md.get("user-agent", "")
             assert ua.startswith(f"a b c test nebius-python-sdk/{sdk_version} (python/3.")
             assert ua.endswith(" x y z")
@@ -141,7 +143,7 @@ async def test_update_list() -> None:
             assert md.get("x-idempotency-key", "") != ""
             mask = md.get("x-resetmask", "")
             assert mask == (
-                "metadata.(created_at,labels,name,parent_id,resource_version,updated_at),"
+                "metadata.(created_at,labels,name,parent_id,resource_version,service_labels,updated_at),"
                 "spec.(boot_disk,cloud_init_user_data,filesystems,follows_spot_price,hostname,"
                 "local_disks,network_interfaces,nvl_instance_group_id,on_demand,preemptible,"
                 "reservation_policy,resources,secondary_disks,spot_pricing_policy,stopped)"

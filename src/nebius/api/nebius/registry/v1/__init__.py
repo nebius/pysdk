@@ -69,11 +69,11 @@ _register_file(
 )
 _register_file(
     "nebius/common/v1/metadata.proto",
-    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xc3\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\x07R\x06region\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"p\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06regionBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
+    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xe2\x06\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\x07R\x06region\x12\xda\x02\n\x0eservice_labels\x18\n \x03(\x0b25.nebius.common.v1.ResourceMetadata.ServiceLabelsEntryB\xfb\x01\xbaH\xf3\x01\x9a\x01\xef\x01"\xe5\x01\xba\x01\xe1\x01\n\x18service_labels.key.valid\x12Nservice_labels key must be of the form `<valid.domain.name>/<valid-dns_label>`\x1authis.size() <= 317 && this.matches(\'^[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?/[a-z0-9](?:[a-z0-9._-]{0,61}[a-z0-9])?$\')*\x05r\x03(\x80\x08\xbaJ\x01\x08R\rserviceLabels\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a@\n\x12ServiceLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"p\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06regionBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
 )
 _register_file(
     "nebius/registry/v1/registry.proto",
-    b'\n!nebius/registry/v1/registry.proto\x12\x12nebius.registry.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto"\xde\x01\n\x08Registry\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12<\n\x04spec\x18\x02 \x01(\x0b2 .nebius.registry.v1.RegistrySpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12@\n\x06status\x18\x03 \x01(\x0b2".nebius.registry.v1.RegistryStatusB\x04\xbaJ\x01\x05R\x06status"Y\n\x0cRegistrySpec\x12 \n\x0bdescription\x18\x01 \x01(\tR\x0bdescription\x12\'\n\x0cimages_count\x18\x02 \x01(\x05B\x04\xbaJ\x01\x05R\x0bimagesCount"\xd8\x01\n\x0eRegistryStatus\x12>\n\x05state\x18\n \x01(\x0e2(.nebius.registry.v1.RegistryStatus.StateR\x05state\x12!\n\x0cimages_count\x18\x0b \x01(\x05R\x0bimagesCount\x12#\n\rregistry_fqdn\x18\x0f \x01(\tR\x0cregistryFqdn">\n\x05State\x12\x0c\n\x08CREATING\x10\x00\x12\n\n\x06ACTIVE\x10\x01\x12\x0c\n\x08DELETING\x10\x02\x12\r\n\tSUSPENDED\x10\x03B^\n\x19ai.nebius.pub.registry.v1B\rRegistryProtoP\x01Z0github.com/nebius/gosdk/proto/nebius/registry/v1b\x06proto3',
+    b'\n!nebius/registry/v1/registry.proto\x12\x12nebius.registry.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x18nebius/annotations.proto\x1a\x1fnebius/common/v1/metadata.proto"\xde\x01\n\x08Registry\x12R\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x12\xbaH\x03\xc8\x01\x01\xe2J\t\x12\x07projectR\x08metadata\x12<\n\x04spec\x18\x02 \x01(\x0b2 .nebius.registry.v1.RegistrySpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12@\n\x06status\x18\x03 \x01(\x0b2".nebius.registry.v1.RegistryStatusB\x04\xbaJ\x01\x05R\x06status"\xa3\x01\n\x0cRegistrySpec\x12 \n\x0bdescription\x18\x01 \x01(\tR\x0bdescription\x12\'\n\x0cimages_count\x18\x02 \x01(\x05B\x04\xbaJ\x01\x05R\x0bimagesCount\x12H\n\x0ecleanup_policy\x18\x03 \x01(\x0b2!.nebius.registry.v1.CleanupPolicyR\rcleanupPolicy"P\n\rCleanupPolicy\x12?\n\x05rules\x18\x01 \x03(\x0b2\x1f.nebius.registry.v1.CleanupRuleB\x08\xbaH\x05\x92\x01\x02\x08\x01R\x05rules"\xe5\x01\n\x0bCleanupRule\x12]\n\x15expire_after_creation\x18\x01 \x01(\x0b2\'.nebius.registry.v1.ExpireAfterCreationH\x00R\x13expireAfterCreation\x12d\n\x18expire_after_last_access\x18\x02 \x01(\x0b2).nebius.registry.v1.ExpireAfterLastAccessH\x00R\x15expireAfterLastAccessB\x11\n\x08strategy\x12\x05\xbaH\x02\x08\x01"V\n\x13ExpireAfterCreation\x12?\n\x08duration\x18\x01 \x01(\x0b2\x19.google.protobuf.DurationB\x08\xbaH\x05\xaa\x01\x02*\x00R\x08duration"X\n\x15ExpireAfterLastAccess\x12?\n\x08duration\x18\x01 \x01(\x0b2\x19.google.protobuf.DurationB\x08\xbaH\x05\xaa\x01\x02*\x00R\x08duration"\xd8\x01\n\x0eRegistryStatus\x12>\n\x05state\x18\n \x01(\x0e2(.nebius.registry.v1.RegistryStatus.StateR\x05state\x12!\n\x0cimages_count\x18\x0b \x01(\x05R\x0bimagesCount\x12#\n\rregistry_fqdn\x18\x0f \x01(\tR\x0cregistryFqdn">\n\x05State\x12\x0c\n\x08CREATING\x10\x00\x12\n\n\x06ACTIVE\x10\x01\x12\x0c\n\x08DELETING\x10\x02\x12\r\n\tSUSPENDED\x10\x03B^\n\x19ai.nebius.pub.registry.v1B\rRegistryProtoP\x01Z0github.com/nebius/gosdk/proto/nebius/registry/v1b\x06proto3',
 )
 _register_file(
     "nebius/registry/v1/registry_service.proto",
@@ -198,7 +198,20 @@ Registry.__module__ = __name__
 RegistrySpec = _message_class(
     "nebius.registry.v1.RegistrySpec",
     "RegistrySpec",
-    {"description": "description", "images_count": "images_count"},
+    {"cleanup_policy": "cleanup_policy", "description": "description", "images_count": "images_count"},
+    {},
+    {"cleanup_policy": "Controls automatic image cleanup. The service keeps all images if this field is not set."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+RegistrySpec.__module__ = __name__
+
+CleanupPolicy = _message_class(
+    "nebius.registry.v1.CleanupPolicy",
+    "CleanupPolicy",
+    {"rules": "rules"},
     {},
     {},
     {},
@@ -206,7 +219,54 @@ RegistrySpec = _message_class(
     field_deprecation_details={},
     enum_value_deprecations={},
 )
-RegistrySpec.__module__ = __name__
+CleanupPolicy.__module__ = __name__
+
+CleanupPolicy.__doc__ = "Defines automatic cleanup for images in the registry."
+
+CleanupRule = _message_class(
+    "nebius.registry.v1.CleanupRule",
+    "CleanupRule",
+    {"expire_after_creation": "expire_after_creation", "expire_after_last_access": "expire_after_last_access"},
+    {"strategy": "strategy"},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+CleanupRule.__module__ = __name__
+
+CleanupRule.__doc__ = "Defines one cleanup strategy."
+
+ExpireAfterCreation = _message_class(
+    "nebius.registry.v1.ExpireAfterCreation",
+    "ExpireAfterCreation",
+    {"duration": "duration"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ExpireAfterCreation.__module__ = __name__
+
+ExpireAfterCreation.__doc__ = "Deletes an image after a period from its creation time."
+
+ExpireAfterLastAccess = _message_class(
+    "nebius.registry.v1.ExpireAfterLastAccess",
+    "ExpireAfterLastAccess",
+    {"duration": "duration"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ExpireAfterLastAccess.__module__ = __name__
+
+ExpireAfterLastAccess.__doc__ = "Deletes an image after a period from its last access time."
 
 RegistryStatus = _message_class(
     "nebius.registry.v1.RegistryStatus",
@@ -566,9 +626,13 @@ _register_client("nebius.registry.v1.RegistryService", RegistryServiceClient)
 __all__ = [
     "Artifact",
     "ArtifactServiceClient",
+    "CleanupPolicy",
+    "CleanupRule",
     "CreateRegistryRequest",
     "DeleteArtifactRequest",
     "DeleteRegistryRequest",
+    "ExpireAfterCreation",
+    "ExpireAfterLastAccess",
     "GetArtifactRequest",
     "GetRegistryRequest",
     "ListAggregatedRegistriesRequest",

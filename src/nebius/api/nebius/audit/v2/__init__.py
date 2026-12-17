@@ -117,7 +117,7 @@ _register_file(
 )
 _register_file(
     "nebius/common/v1/metadata.proto",
-    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xc3\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\x07R\x06region\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"p\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06regionBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
+    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xe2\x06\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\x07R\x06region\x12\xda\x02\n\x0eservice_labels\x18\n \x03(\x0b25.nebius.common.v1.ResourceMetadata.ServiceLabelsEntryB\xfb\x01\xbaH\xf3\x01\x9a\x01\xef\x01"\xe5\x01\xba\x01\xe1\x01\n\x18service_labels.key.valid\x12Nservice_labels key must be of the form `<valid.domain.name>/<valid-dns_label>`\x1authis.size() <= 317 && this.matches(\'^[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?/[a-z0-9](?:[a-z0-9._-]{0,61}[a-z0-9])?$\')*\x05r\x03(\x80\x08\xbaJ\x01\x08R\rserviceLabels\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a@\n\x12ServiceLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"p\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06regionBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
 )
 _register_file(
     "nebius/audit/v2/audit_event_export.proto",
@@ -142,6 +142,14 @@ _register_file(
 _register_file(
     "nebius/audit/v2/audit_event_export_service.proto",
     b'\n0nebius/audit/v2/audit_event_export_service.proto\x12\x0fnebius.audit.v2\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a(nebius/audit/v2/audit_event_export.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto"\xa9\x01\n\x0cStartRequest\x12>\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataR\x08metadata\x129\n\x04spec\x18\x02 \x01(\x0b2%.nebius.audit.v2.AuditEventExportSpecR\x04spec\x12\x1e\n\x06region\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06region"\'\n\rCancelRequest\x12\x16\n\x02id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x02id"$\n\nGetRequest\x12\x16\n\x02id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x02id"\x8e\x01\n\x0bListRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x1e\n\x06region\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06region"\x7f\n\x1cListAuditEventExportResponse\x127\n\x05items\x18\x01 \x03(\x0b2!.nebius.audit.v2.AuditEventExportR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xcb\x02\n\x17AuditEventExportService\x12C\n\x05Start\x12\x1d.nebius.audit.v2.StartRequest\x1a\x1b.nebius.common.v1.Operation\x12E\n\x06Cancel\x12\x1e.nebius.audit.v2.CancelRequest\x1a\x1b.nebius.common.v1.Operation\x12E\n\x03Get\x12\x1b.nebius.audit.v2.GetRequest\x1a!.nebius.audit.v2.AuditEventExport\x12S\n\x04List\x12\x1c.nebius.audit.v2.ListRequest\x1a-.nebius.audit.v2.ListAuditEventExportResponse\x1a\x08\xbaJ\x05auditBg\n\x16ai.nebius.pub.audit.v2B\x1cAuditEventExportServiceProtoP\x01Z-github.com/nebius/gosdk/proto/nebius/audit/v2b\x06proto3',
+)
+_register_file(
+    "nebius/audit/v2/audit_event_stream.proto",
+    b'\n(nebius/audit/v2/audit_event_stream.proto\x12\x0fnebius.audit.v2\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a(nebius/audit/v2/audit_event_export.proto\x1a)nebius/audit/v2/audit_event_service.proto\x1a\x1fnebius/common/v1/metadata.proto"\xde\x01\n\x10AuditEventStream\x12F\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x06\xbaH\x03\xc8\x01\x01R\x08metadata\x12A\n\x04spec\x18\x02 \x01(\x0b2%.nebius.audit.v2.AuditEventStreamSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12?\n\x06status\x18\x03 \x01(\x0b2\'.nebius.audit.v2.AuditEventStreamStatusR\x06status"\xd3\x01\n\x14AuditEventStreamSpec\x12G\n\x06params\x18\x01 \x01(\x0b2\'.nebius.audit.v2.AuditEventStreamParamsB\x06\xbaH\x03\xc8\x01\x01R\x06params\x12V\n\x0bdestination\x18\x02 \x01(\x0b2,.nebius.audit.v2.AuditEventStreamDestinationB\x06\xbaH\x03\xc8\x01\x01R\x0bdestination\x12\x1a\n\x08disabled\x18\x04 \x01(\x08R\x08disabled"x\n\x16AuditEventStreamParams\x12A\n\nevent_type\x18\x01 \x01(\x0e2\x1a.nebius.audit.v2.EventTypeB\x06\xbaH\x03\xc8\x01\x01R\teventType\x12\x1b\n\x06filter\x18\x02 \x01(\tB\x03\xc0J\x01R\x06filter"\xe9\x01\n\x1bAuditEventStreamDestination\x12X\n\x0eobject_storage\x18\x01 \x01(\x0b2/.nebius.audit.v2.NebiusObjectStorageDestinationH\x00R\robjectStorage\x12[\n\x0fdefault_storage\x18\x02 \x01(\x0b2*.nebius.audit.v2.DefaultStorageDestinationB\x04\xbaJ\x01\x06H\x00R\x0edefaultStorageB\x13\n\x06target\x12\t\xbaH\x02\x08\x01\xbaJ\x01\x02"\x1b\n\x19DefaultStorageDestination"\xd8\x01\n\x16AuditEventStreamStatus\x12K\n\x05state\x18\x01 \x01(\x0e2-.nebius.audit.v2.AuditEventStreamStatus.StateB\x06\xbaH\x03\xc8\x01\x01R\x05state\x12,\n\x12last_error_message\x18\x02 \x01(\tR\x10lastErrorMessage"C\n\x05State\x12\x15\n\x11STATE_UNSPECIFIED\x10\x00\x12\n\n\x06ACTIVE\x10\x01\x12\x0c\n\x08DISABLED\x10\x02\x12\t\n\x05ERROR\x10\x03B`\n\x16ai.nebius.pub.audit.v2B\x15AuditEventStreamProtoP\x01Z-github.com/nebius/gosdk/proto/nebius/audit/v2b\x06proto3',
+)
+_register_file(
+    "nebius/audit/v2/audit_event_stream_service.proto",
+    b'\n0nebius/audit/v2/audit_event_stream_service.proto\x12\x0fnebius.audit.v2\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a(nebius/audit/v2/audit_event_stream.proto\x1a\x1fnebius/common/v1/metadata.proto\x1a nebius/common/v1/operation.proto"\xca\x01\n\x1dCreateAuditEventStreamRequest\x12F\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x06\xbaH\x03\xc8\x01\x01R\x08metadata\x12A\n\x04spec\x18\x02 \x01(\x0b2%.nebius.audit.v2.AuditEventStreamSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec\x12\x1e\n\x06region\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06region"\xaa\x01\n\x1dUpdateAuditEventStreamRequest\x12F\n\x08metadata\x18\x01 \x01(\x0b2".nebius.common.v1.ResourceMetadataB\x06\xbaH\x03\xc8\x01\x01R\x08metadata\x12A\n\x04spec\x18\x02 \x01(\x0b2%.nebius.audit.v2.AuditEventStreamSpecB\x06\xbaH\x03\xc8\x01\x01R\x04spec"L\n\x1dDeleteAuditEventStreamRequest\x12+\n\x02id\x18\x01 \x01(\tB\x1b\xbaH\x03\xc8\x01\x01\xe2J\x12\n\x10auditeventstreamR\x02id"I\n\x1aGetAuditEventStreamRequest\x12+\n\x02id\x18\x01 \x01(\tB\x1b\xbaH\x03\xc8\x01\x01\xe2J\x12\n\x10auditeventstreamR\x02id"\x93\x01\n GetAuditEventStreamByNameRequest\x12.\n\tparent_id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06tenantR\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x1e\n\x06region\x18\x03 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06region"\xb6\x01\n\x1cListAuditEventStreamsRequest\x12.\n\tparent_id\x18\x01 \x01(\tB\x11\xbaH\x03\xc8\x01\x01\xe2J\x08\n\x06tenantR\x08parentId\x12\'\n\tpage_size\x18\x02 \x01(\x03B\n\xbaH\x07"\x05\x18\xe8\x07(\x00R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x1e\n\x06region\x18\x04 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x06region"\x7f\n\x1cListAuditEventStreamResponse\x127\n\x05items\x18\x01 \x03(\x0b2!.nebius.audit.v2.AuditEventStreamR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken2\xc8\x04\n\x17AuditEventStreamService\x12U\n\x06Create\x12..nebius.audit.v2.CreateAuditEventStreamRequest\x1a\x1b.nebius.common.v1.Operation\x12U\n\x06Update\x12..nebius.audit.v2.UpdateAuditEventStreamRequest\x1a\x1b.nebius.common.v1.Operation\x12U\n\x06Delete\x12..nebius.audit.v2.DeleteAuditEventStreamRequest\x1a\x1b.nebius.common.v1.Operation\x12U\n\x03Get\x12+.nebius.audit.v2.GetAuditEventStreamRequest\x1a!.nebius.audit.v2.AuditEventStream\x12a\n\tGetByName\x121.nebius.audit.v2.GetAuditEventStreamByNameRequest\x1a!.nebius.audit.v2.AuditEventStream\x12d\n\x04List\x12-.nebius.audit.v2.ListAuditEventStreamsRequest\x1a-.nebius.audit.v2.ListAuditEventStreamResponse\x1a\x08\xbaJ\x05auditBg\n\x16ai.nebius.pub.audit.v2B\x1cAuditEventStreamServiceProtoP\x01Z-github.com/nebius/gosdk/proto/nebius/audit/v2b\x06proto3',
 )
 
 AccessToken = _message_class(
@@ -437,6 +445,203 @@ ListAuditEventResponse = _message_class(
     enum_value_deprecations={},
 )
 ListAuditEventResponse.__module__ = __name__
+
+AuditEventStream = _message_class(
+    "nebius.audit.v2.AuditEventStream",
+    "AuditEventStream",
+    {"metadata": "metadata", "spec": "spec", "status": "status"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+AuditEventStream.__module__ = __name__
+
+AuditEventStream.__doc__ = (
+    "A stream that delivers filtered audit events to a default storage or to an object storage destination."
+)
+
+AuditEventStreamSpec = _message_class(
+    "nebius.audit.v2.AuditEventStreamSpec",
+    "AuditEventStreamSpec",
+    {"destination": "destination", "disabled": "disabled", "params": "params"},
+    {},
+    {
+        "destination": "Destination where matching audit events are written.",
+        "disabled": "Whether the audit event stream is disabled.",
+        "params": "Params to selects the audit events for the stream.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+AuditEventStreamSpec.__module__ = __name__
+
+AuditEventStreamParams = _message_class(
+    "nebius.audit.v2.AuditEventStreamParams",
+    "AuditEventStreamParams",
+    {"event_type": "event_type", "filter": "filter"},
+    {},
+    {"event_type": "Type of audit event to stream.", "filter": "Expression that selects audit events to stream."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+    sensitive_fields=["filter"],
+)
+AuditEventStreamParams.__module__ = __name__
+
+AuditEventStreamDestination = _message_class(
+    "nebius.audit.v2.AuditEventStreamDestination",
+    "AuditEventStreamDestination",
+    {"default_storage": "default_storage", "object_storage": "object_storage"},
+    {"target": "target"},
+    {"default_storage": "or default storage", "object_storage": "Object storage destination."},
+    {"target": "The storage type is fixed when you create the stream."},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+    immutable_oneof_fields=["default_storage", "object_storage"],
+)
+AuditEventStreamDestination.__module__ = __name__
+
+DefaultStorageDestination = _message_class(
+    "nebius.audit.v2.DefaultStorageDestination",
+    "DefaultStorageDestination",
+    {},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+DefaultStorageDestination.__module__ = __name__
+
+DefaultStorageDestination.__doc__ = "Default storage for audit events"
+
+AuditEventStreamStatus = _message_class(
+    "nebius.audit.v2.AuditEventStreamStatus",
+    "AuditEventStreamStatus",
+    {"last_error_message": "last_error_message", "state": "state"},
+    {},
+    {"last_error_message": "last error message when state = ERROR"},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+AuditEventStreamStatus.__module__ = __name__
+
+AuditEventStreamStatus__State = _enum_class(
+    "nebius.audit.v2.AuditEventStreamStatus.State",
+    "AuditEventStreamStatus__State",
+    {"STATE_UNSPECIFIED": 0, "ACTIVE": 1, "DISABLED": 2, "ERROR": 3},
+)
+AuditEventStreamStatus__State.__module__ = __name__
+
+AuditEventStreamStatus__State.__doc__ = "Operational state of an audit event stream."
+
+setattr(AuditEventStreamStatus, "State", AuditEventStreamStatus__State)
+CreateAuditEventStreamRequest = _message_class(
+    "nebius.audit.v2.CreateAuditEventStreamRequest",
+    "CreateAuditEventStreamRequest",
+    {"metadata": "metadata", "region": "region", "spec": "spec"},
+    {},
+    {"region": "Region in which to create the audit event stream, such as ``eu-north1`` or ``us-central1``."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+CreateAuditEventStreamRequest.__module__ = __name__
+
+UpdateAuditEventStreamRequest = _message_class(
+    "nebius.audit.v2.UpdateAuditEventStreamRequest",
+    "UpdateAuditEventStreamRequest",
+    {"metadata": "metadata", "spec": "spec"},
+    {},
+    {
+        "metadata": "The metadata of the stream. Set ``metadata.id`` to identify the stream.",
+        "spec": "The stream fields to update.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+UpdateAuditEventStreamRequest.__module__ = __name__
+
+DeleteAuditEventStreamRequest = _message_class(
+    "nebius.audit.v2.DeleteAuditEventStreamRequest",
+    "DeleteAuditEventStreamRequest",
+    {"id": "id"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+DeleteAuditEventStreamRequest.__module__ = __name__
+
+GetAuditEventStreamRequest = _message_class(
+    "nebius.audit.v2.GetAuditEventStreamRequest",
+    "GetAuditEventStreamRequest",
+    {"id": "id"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+GetAuditEventStreamRequest.__module__ = __name__
+
+GetAuditEventStreamByNameRequest = _message_class(
+    "nebius.audit.v2.GetAuditEventStreamByNameRequest",
+    "GetAuditEventStreamByNameRequest",
+    {"name": "name", "parent_id": "parent_id", "region": "region"},
+    {},
+    {"region": "Region in which to search for the audit event stream, such as ``eu-north1`` or ``us-central1``."},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+GetAuditEventStreamByNameRequest.__module__ = __name__
+
+ListAuditEventStreamsRequest = _message_class(
+    "nebius.audit.v2.ListAuditEventStreamsRequest",
+    "ListAuditEventStreamsRequest",
+    {"page_size": "page_size", "page_token": "page_token", "parent_id": "parent_id", "region": "region"},
+    {},
+    {
+        "page_size": "Maximum streams per page. A zero or omitted value uses 100. The maximum is 1000.",
+        "region": "Region in which to list audit event streams, such as ``eu-north1`` or ``us-central1``.",
+    },
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListAuditEventStreamsRequest.__module__ = __name__
+
+ListAuditEventStreamResponse = _message_class(
+    "nebius.audit.v2.ListAuditEventStreamResponse",
+    "ListAuditEventStreamResponse",
+    {"items": "items", "next_page_token": "next_page_token"},
+    {},
+    {},
+    {},
+    message_deprecation_details="",
+    field_deprecation_details={},
+    enum_value_deprecations={},
+)
+ListAuditEventStreamResponse.__module__ = __name__
 
 Authentication = _message_class(
     "nebius.audit.v2.Authentication",
@@ -788,6 +993,146 @@ class AuditEventServiceClient(_Client):
 
 _register_client("nebius.audit.v2.AuditEventService", AuditEventServiceClient)
 
+from .....aio.client import Client as _Client, ClientWithOperations as _ClientWithOperations
+from .....aio.constant_channel import Constant as _Constant
+from .....aio.operation import Operation as _Operation
+from .....aio.request import Request as _Request
+from .....aio.request_kwargs import RequestKwargs as _RequestKwargs, StreamRequestKwargs as _StreamRequestKwargs
+from .....aio.route import Route as _Route
+from .....aio.stream import StreamRequest as _StreamRequest
+from .....base.fieldmask_protobuf import ensure_reset_mask_in_metadata as _ensure_reset_mask_in_metadata
+
+from typing_extensions import Unpack as _Unpack
+
+
+class AuditEventStreamServiceClient(_ClientWithOperations):
+    "Service for managing audit event streams.\n\nThis class provides client methods for the ``nebius.audit.v2.AuditEventStreamService`` service."
+
+    __service_name__ = "nebius.audit.v2.AuditEventStreamService"
+    """Fully qualified protobuf service name for RPC routes."""
+    __api_service_name__ = "audit"
+    """API gateway name for service routes."""
+    __registry__ = _REGISTRY
+    """Descriptor registry for request metadata."""
+    __PB2_DESCRIPTOR__ = _REGISTRY.service_descriptor("nebius.audit.v2.AuditEventStreamService")
+    """Alias for code that expects a protobuf service descriptor."""
+
+    @classmethod
+    def get_descriptor(cls):
+        """Return the protobuf service descriptor from the registry."""
+        return _REGISTRY.service_descriptor("nebius.audit.v2.AuditEventStreamService")
+
+    __operation_type__ = _REGISTRY.message_class("nebius.common.v1.Operation")
+    """Message type representing a long-running operation."""
+    __operation_source_method__ = "Create"
+    """RPC method that supplies the operation route."""
+
+    def operation_service(self):
+        """Return the client that manages long-running operations."""
+        if self.__operation_service__ is None:
+            service_type = _REGISTRY.client_class("nebius.common.v1.OperationService")
+            self.__operation_service__ = service_type(
+                _Constant(
+                    _Route(
+                        service="nebius.audit.v2.AuditEventStreamService",
+                        method="Create",
+                        api_service_name="audit",
+                        registry=_REGISTRY,
+                    ),
+                    self._channel,
+                )
+            )
+        return self.__operation_service__
+
+    def create(
+        self, request: CreateAuditEventStreamRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[CreateAuditEventStreamRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
+        "Creates an audit event stream. The default CPL stream name is reserved for internal use.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "Create",
+            request,
+            _REGISTRY.message_class("nebius.common.v1.Operation"),
+            result_wrapper=lambda _method, _channel, value: _Operation(
+                _Route(
+                    service="nebius.audit.v2.AuditEventStreamService",
+                    method="Create",
+                    api_service_name="audit",
+                    registry=_REGISTRY,
+                ),
+                _channel,
+                value,
+            ),
+            **kwargs,
+        )
+
+    def update(
+        self, request: UpdateAuditEventStreamRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[UpdateAuditEventStreamRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
+        "Updates an audit event stream.\n\nYou can change these fields.\n\n* ``metadata.name``\n* ``metadata.labels``\n* ``spec.params.event_type``\n* ``spec.params.filter``\n* ``spec.disabled``\n* ``spec.destination.object_storage.object_prefix`` for Object Storage streams\n\nOmitted fields keep their current values. Use the ``x-resetmask`` header to reset mutable fields to their defaults.\nThe storage type and bucket are fixed when you create the stream.\n\nThe request object is returned without starting the RPC."
+        kwargs["metadata"] = _ensure_reset_mask_in_metadata(request, kwargs.get("metadata"))
+        return super().request(
+            "Update",
+            request,
+            _REGISTRY.message_class("nebius.common.v1.Operation"),
+            result_wrapper=lambda _method, _channel, value: _Operation(
+                _Route(
+                    service="nebius.audit.v2.AuditEventStreamService",
+                    method="Update",
+                    api_service_name="audit",
+                    registry=_REGISTRY,
+                ),
+                _channel,
+                value,
+            ),
+            **kwargs,
+        )
+
+    def delete(
+        self, request: DeleteAuditEventStreamRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[DeleteAuditEventStreamRequest, _Operation[_REGISTRY.message_class("nebius.common.v1.Operation")]]:
+        "Deletes an audit event stream. Default CPL streams cannot be deleted.\n\nThe request object is returned without starting the RPC."
+        return super().request(
+            "Delete",
+            request,
+            _REGISTRY.message_class("nebius.common.v1.Operation"),
+            result_wrapper=lambda _method, _channel, value: _Operation(
+                _Route(
+                    service="nebius.audit.v2.AuditEventStreamService",
+                    method="Delete",
+                    api_service_name="audit",
+                    registry=_REGISTRY,
+                ),
+                _channel,
+                value,
+            ),
+            **kwargs,
+        )
+
+    def get(
+        self, request: GetAuditEventStreamRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[GetAuditEventStreamRequest, AuditEventStream]:
+        "The request object is returned without starting the RPC."
+        return super().request("Get", request, _REGISTRY.message_class("nebius.audit.v2.AuditEventStream"), **kwargs)
+
+    def get_by_name(
+        self, request: GetAuditEventStreamByNameRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[GetAuditEventStreamByNameRequest, AuditEventStream]:
+        "The request object is returned without starting the RPC."
+        return super().request(
+            "GetByName", request, _REGISTRY.message_class("nebius.audit.v2.AuditEventStream"), **kwargs
+        )
+
+    def list(
+        self, request: ListAuditEventStreamsRequest, **kwargs: _Unpack[_RequestKwargs]
+    ) -> _Request[ListAuditEventStreamsRequest, ListAuditEventStreamResponse]:
+        "The request object is returned without starting the RPC."
+        return super().request(
+            "List", request, _REGISTRY.message_class("nebius.audit.v2.ListAuditEventStreamResponse"), **kwargs
+        )
+
+
+_register_client("nebius.audit.v2.AuditEventStreamService", AuditEventStreamServiceClient)
+
 __all__ = [
     "AccessToken",
     "AuditEvent",
@@ -798,17 +1143,30 @@ __all__ = [
     "AuditEventExportState",
     "AuditEventExportStatus",
     "AuditEventServiceClient",
+    "AuditEventStream",
+    "AuditEventStreamDestination",
+    "AuditEventStreamParams",
+    "AuditEventStreamServiceClient",
+    "AuditEventStreamSpec",
+    "AuditEventStreamStatus",
     "Authentication",
     "AuthenticationType",
     "Authorization",
     "BucketById",
     "CancelRequest",
+    "CreateAuditEventStreamRequest",
+    "DefaultStorageDestination",
+    "DeleteAuditEventStreamRequest",
     "EventType",
     "Federation",
+    "GetAuditEventStreamByNameRequest",
+    "GetAuditEventStreamRequest",
     "GetRequest",
     "ListAuditEventExportResponse",
     "ListAuditEventRequest",
     "ListAuditEventResponse",
+    "ListAuditEventStreamResponse",
+    "ListAuditEventStreamsRequest",
     "ListRequest",
     "NebiusObjectStorageDestination",
     "Request",
@@ -821,4 +1179,5 @@ __all__ = [
     "StaticKey",
     "Status",
     "Subject",
+    "UpdateAuditEventStreamRequest",
 ]

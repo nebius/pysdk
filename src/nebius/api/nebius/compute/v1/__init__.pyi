@@ -3701,6 +3701,14 @@ class NetworkInterfaceStatus(_Message):
     def security_groups(self, value: _Iterable[SecurityGroupStatus] | None) -> None:
         """Set or clear the generated ``security_groups`` field."""
         ...
+    @property
+    def subnet_id(self) -> _builtins.str:
+        """Subnet ID used by the interface, including when spec.subnet\\_id is omitted."""
+        ...
+    @subnet_id.setter
+    def subnet_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``subnet_id`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -3713,6 +3721,7 @@ class NetworkInterfaceStatus(_Message):
         mac_address: _builtins.str | None | _UnsetType = ...,
         fqdn: _builtins.str | None | _UnsetType = ...,
         security_groups: _Iterable[SecurityGroupStatus] | None | _UnsetType = ...,
+        subnet_id: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
