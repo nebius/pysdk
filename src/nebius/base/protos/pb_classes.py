@@ -710,7 +710,7 @@ class Map(MutableMapping[MapKey, CollectibleOuter]):
             self._source[key].Clear()  # type: ignore[unused-ignore]
             self._source[key].MergeFrom(value)  # type: ignore[unused-ignore]
         else:
-            self._source[key] = value  # type: ignore
+            self._source[key] = value  # type: ignore[assignment,unused-ignore]
 
     def __delitem__(self, key: MapKey) -> None:
         """Delete a map entry."""

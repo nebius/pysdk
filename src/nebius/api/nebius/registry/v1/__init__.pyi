@@ -264,12 +264,113 @@ class RegistrySpec(_Message):
     def images_count(self, value: _builtins.int | None) -> None:
         """Set or clear the generated ``images_count`` field."""
         ...
+    @property
+    def cleanup_policy(self) -> CleanupPolicy:
+        """Controls automatic image cleanup. The service keeps all images if this field is not set."""
+        ...
+    @cleanup_policy.setter
+    def cleanup_policy(self, value: CleanupPolicy | None) -> None:
+        """Set or clear the generated ``cleanup_policy`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
         *,
         description: _builtins.str | None | _UnsetType = ...,
         images_count: _builtins.int | None | _UnsetType = ...,
+        cleanup_policy: CleanupPolicy | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class CleanupPolicy(_Message):
+    """Defines automatic cleanup for images in the registry."""
+    @property
+    def rules(self) -> _MutableSequence[CleanupRule]: ...
+    @rules.setter
+    def rules(self, value: _Iterable[CleanupRule] | None) -> None:
+        """Set or clear the generated ``rules`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        rules: _Iterable[CleanupRule] | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class CleanupRule(_Message):
+    """Defines one cleanup strategy."""
+    class __OneOfClass_strategy__(_OneOf):
+        name: _Literal["strategy"] = ...
+
+    class __OneOfClass_strategy_expire_after_creation__(__OneOfClass_strategy__):
+        field: _Literal["expire_after_creation"] = ...
+        @property
+        def value(self) -> ExpireAfterCreation: ...
+
+    class __OneOfClass_strategy_expire_after_last_access__(__OneOfClass_strategy__):
+        field: _Literal["expire_after_last_access"] = ...
+        @property
+        def value(self) -> ExpireAfterLastAccess: ...
+
+    @property
+    def strategy(
+        self,
+    ) -> __OneOfClass_strategy_expire_after_creation__ | __OneOfClass_strategy_expire_after_last_access__ | None: ...
+    @property
+    def expire_after_creation(self) -> ExpireAfterCreation | None: ...
+    @expire_after_creation.setter
+    def expire_after_creation(self, value: ExpireAfterCreation | None) -> None:
+        """Set or clear the generated ``expire_after_creation`` field."""
+        ...
+    @property
+    def expire_after_last_access(self) -> ExpireAfterLastAccess | None: ...
+    @expire_after_last_access.setter
+    def expire_after_last_access(self, value: ExpireAfterLastAccess | None) -> None:
+        """Set or clear the generated ``expire_after_last_access`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        expire_after_creation: ExpireAfterCreation | None | _UnsetType = ...,
+        expire_after_last_access: ExpireAfterLastAccess | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ExpireAfterCreation(_Message):
+    """Deletes an image after a period from its creation time."""
+    @property
+    def duration(self) -> _timedelta | None: ...
+    @duration.setter
+    def duration(self, value: _timedelta | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``duration`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        duration: _timedelta | _SerializableMessage | None | _UnsetType = ...,
+    ) -> None:
+        """Create a message from a source message and field values."""
+        ...
+
+class ExpireAfterLastAccess(_Message):
+    """Deletes an image after a period from its last access time."""
+    @property
+    def duration(self) -> _timedelta | None: ...
+    @duration.setter
+    def duration(self, value: _timedelta | _SerializableMessage | None) -> None:
+        """Set or clear the generated ``duration`` field."""
+        ...
+    def __init__(
+        self,
+        initial_message: _SerializableMessage | None = None,
+        *,
+        duration: _timedelta | _SerializableMessage | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -560,9 +661,13 @@ class RegistryServiceClient(_ClientWithOperations[_type_nebius_common_v1_Operati
 __all__ = [
     "Artifact",
     "ArtifactServiceClient",
+    "CleanupPolicy",
+    "CleanupRule",
     "CreateRegistryRequest",
     "DeleteArtifactRequest",
     "DeleteRegistryRequest",
+    "ExpireAfterCreation",
+    "ExpireAfterLastAccess",
     "GetArtifactRequest",
     "GetRegistryRequest",
     "ListAggregatedRegistriesRequest",

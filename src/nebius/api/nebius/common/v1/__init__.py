@@ -49,7 +49,7 @@ _register_file(
 )
 _register_file(
     "nebius/common/v1/metadata.proto",
-    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xc3\x03\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\x07R\x06region\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"p\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06regionBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
+    b'\n\x1fnebius/common/v1/metadata.proto\x12\x10nebius.common.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18nebius/annotations.proto"\xe2\x06\n\x10ResourceMetadata\x12\x14\n\x02id\x18\x01 \x01(\tB\x04\xbaJ\x01\x03R\x02id\x12#\n\tparent_id\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1c\n\x04name\x18\x03 \x01(\tB\x08\xbaH\x05r\x03(\x80\x08R\x04name\x122\n\x10resource_version\x18\x04 \x01(\x03B\x07\xbaH\x04"\x02(\x00R\x0fresourceVersion\x12?\n\ncreated_at\x18\x05 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tcreatedAt\x12?\n\nupdated_at\x18\x06 \x01(\x0b2\x1a.google.protobuf.TimestampB\x04\xbaJ\x01\x05R\tupdatedAt\x12F\n\x06labels\x18\x07 \x03(\x0b2..nebius.common.v1.ResourceMetadata.LabelsEntryR\x06labels\x12\x1d\n\x06region\x18\t \x01(\tB\x05\xbaJ\x02\x02\x07R\x06region\x12\xda\x02\n\x0eservice_labels\x18\n \x03(\x0b25.nebius.common.v1.ResourceMetadata.ServiceLabelsEntryB\xfb\x01\xbaH\xf3\x01\x9a\x01\xef\x01"\xe5\x01\xba\x01\xe1\x01\n\x18service_labels.key.valid\x12Nservice_labels key must be of the form `<valid.domain.name>/<valid-dns_label>`\x1authis.size() <= 317 && this.matches(\'^[a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?/[a-z0-9](?:[a-z0-9._-]{0,61}[a-z0-9])?$\')*\x05r\x03(\x80\x08\xbaJ\x01\x08R\rserviceLabels\x1a9\n\x0bLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a@\n\x12ServiceLabelsEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x028\x01"p\n\x10GetByNameRequest\x12#\n\tparent_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x08parentId\x12\x1f\n\x04name\x18\x02 \x01(\tB\x0b\xbaH\x08\xc8\x01\x01r\x03(\x80\x08R\x04name\x12\x16\n\x06region\x18\x03 \x01(\tR\x06regionBZ\n\x17ai.nebius.pub.common.v1B\rMetadataProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
 )
 _register_file(
     "google/protobuf/any.proto",
@@ -81,7 +81,7 @@ _register_file(
 )
 _register_file(
     "nebius/common/v1/warning.proto",
-    b'\n\x1enebius/common/v1/warning.proto\x12\x10nebius.common.v1"A\n\x08Warnings\x125\n\x08warnings\x18\x01 \x03(\x0b2\x19.nebius.common.v1.WarningR\x08warnings"\xbc\x06\n\x07Warning\x128\n\x06target\x18\x01 \x01(\x0e2 .nebius.common.v1.Warning.TargetR\x06target\x122\n\x04code\x18\x02 \x01(\x0e2\x1e.nebius.common.v1.Warning.CodeR\x04code\x12\x18\n\x07summary\x18\x03 \x01(\tR\x07summary\x12)\n\x10summary_fallback\x18\x04 \x01(\tR\x0fsummaryFallback\x12\x18\n\x07details\x18\x05 \x01(\tR\x07details\x12)\n\x10details_fallback\x18\x06 \x01(\tR\x0fdetailsFallback\x12\x12\n\x04path\x18\x07 \x01(\tR\x04path"S\n\x06Target\x12\x16\n\x12TARGET_UNSPECIFIED\x10\x00\x12\x0e\n\nTARGET_CLI\x10\x01\x12\r\n\tTARGET_TF\x10\x02\x12\x12\n\x0eTARGET_CONSOLE\x10\x03"\xcf\x03\n\x04Code\x12\x14\n\x10CODE_UNSPECIFIED\x10\x00\x12 \n\x1cCODE_REGION_ROUTING_FAILOVER\x10\x01\x12 \n\x1cCODE_DEPRECATED_TOOL_VERSION\x10\x02\x12\x1c\n\x18CODE_DEPRECATED_ENDPOINT\x10\x03\x12\x19\n\x15CODE_DEPRECATED_PROTO\x10\x04\x12&\n"CODE_DEPRECATED_SPEC_VALUE_REQUEST\x10\x05\x12\'\n#CODE_DEPRECATED_SPEC_VALUE_RESPONSE\x10\x06\x12+\n\'CODE_NOT_RECOMMENDED_SPEC_VALUE_REQUEST\x10\x07\x12"\n\x1eCODE_INVALID_NEBIUS_ID_REQUEST\x10\x08\x12)\n%CODE_INVALID_NEBIUS_ID_FORMAT_REQUEST\x10\t\x12 \n\x1cCODE_LIST_AGGREGATED_PARTIAL\x10\n\x12%\n!CODE_IGNORED_FILTER_VALUE_REQUEST\x10\x0b\x12\x1e\n\x1aCODE_OUTDATED_TOOL_VERSION\x10\x0cBY\n\x17ai.nebius.pub.common.v1B\x0cWarningProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
+    b'\n\x1enebius/common/v1/warning.proto\x12\x10nebius.common.v1"A\n\x08Warnings\x125\n\x08warnings\x18\x01 \x03(\x0b2\x19.nebius.common.v1.WarningR\x08warnings"\xd9\x06\n\x07Warning\x128\n\x06target\x18\x01 \x01(\x0e2 .nebius.common.v1.Warning.TargetR\x06target\x122\n\x04code\x18\x02 \x01(\x0e2\x1e.nebius.common.v1.Warning.CodeR\x04code\x12\x18\n\x07summary\x18\x03 \x01(\tR\x07summary\x12)\n\x10summary_fallback\x18\x04 \x01(\tR\x0fsummaryFallback\x12\x18\n\x07details\x18\x05 \x01(\tR\x07details\x12)\n\x10details_fallback\x18\x06 \x01(\tR\x0fdetailsFallback\x12\x12\n\x04path\x18\x07 \x01(\tR\x04path"S\n\x06Target\x12\x16\n\x12TARGET_UNSPECIFIED\x10\x00\x12\x0e\n\nTARGET_CLI\x10\x01\x12\r\n\tTARGET_TF\x10\x02\x12\x12\n\x0eTARGET_CONSOLE\x10\x03"\xec\x03\n\x04Code\x12\x14\n\x10CODE_UNSPECIFIED\x10\x00\x12 \n\x1cCODE_REGION_ROUTING_FAILOVER\x10\x01\x12 \n\x1cCODE_DEPRECATED_TOOL_VERSION\x10\x02\x12\x1c\n\x18CODE_DEPRECATED_ENDPOINT\x10\x03\x12\x19\n\x15CODE_DEPRECATED_PROTO\x10\x04\x12&\n"CODE_DEPRECATED_SPEC_VALUE_REQUEST\x10\x05\x12\'\n#CODE_DEPRECATED_SPEC_VALUE_RESPONSE\x10\x06\x12+\n\'CODE_NOT_RECOMMENDED_SPEC_VALUE_REQUEST\x10\x07\x12"\n\x1eCODE_INVALID_NEBIUS_ID_REQUEST\x10\x08\x12)\n%CODE_INVALID_NEBIUS_ID_FORMAT_REQUEST\x10\t\x12 \n\x1cCODE_LIST_AGGREGATED_PARTIAL\x10\n\x12%\n!CODE_IGNORED_FILTER_VALUE_REQUEST\x10\x0b\x12\x1e\n\x1aCODE_OUTDATED_TOOL_VERSION\x10\x0c\x12\x1b\n\x17CODE_EMPTY_NETWORK_LIST\x10\rBY\n\x17ai.nebius.pub.common.v1B\x0cWarningProtoP\x01Z.github.com/nebius/gosdk/proto/nebius/common/v1b\x06proto3',
 )
 
 ServiceError = _message_class(
@@ -406,6 +406,7 @@ ResourceMetadata = _message_class(
         "parent_id": "parent_id",
         "region": "region",
         "resource_version": "resource_version",
+        "service_labels": "service_labels",
         "updated_at": "updated_at",
     },
     {},
@@ -416,7 +417,8 @@ ResourceMetadata = _message_class(
         "name": "Human-readable name for the resource.",
         "parent_id": "Identifier of the parent resource to which the resource belongs.",
         "region": "Resource region, such as ``eu-north1`` or ``us-central1``.\nApplicable when ``parent_id`` is a project ID.\nIf omitted, the project's default region is used.",
-        "resource_version": "Version of the resource for safe concurrent modifications and consistent reads.\nPositive and monotonically increases on each resource spec change (but *not* on each change of the\nresource's container(s) or status).\nService allows zero value or current.",
+        "resource_version": "Version of the resource for safe concurrent modifications and consistent reads.\nPositive and monotonically increases on each resource spec change (but *not* on each change of the\nresource's container(s) or status).",
+        "service_labels": 'Labels assigned to this resource by API service(s).\nOutput-only: Read-only for API clients. API services MAY modify the labels between API calls.\n\nService labels MUST NOT be used as security attributes.\nOrchestration SHOULD NOT rely on service labels *alone*.\n\nThe following service labels MAY be present:\n\n* ``nebius.com/managed-by-api-service-name`` names the API service that manages this resource, e.g., "dns".\n  You SHOULD NOT update or delete this resource directly.\n* ``nebius.com/managed-by-resource-id`` gives the ID of the API resource that directly manages this resource, e.g., "computeinstance-..."\n  To update or delete this resource, you SHOULD use the directly managing resource.\n* ``<service>.nebius.com/<label>`` are service-specific labels, defined and documented by a particular API service.\n  E.g., ``dns.nebius.com/vpc-network-id`` contains VPC network ID for an automatically created DNS record.',
         "updated_at": "Timestamp indicating when the resource was last updated.",
     },
     {},
@@ -435,7 +437,7 @@ GetByNameRequest = _message_class(
     {"name": "name", "parent_id": "parent_id", "region": "region"},
     {},
     {
-        "region": "Region in which to search for the resource, such as ``eu-north1`` or ``us-central1``.\nApplicable when ``parent_id`` is a project ID.\nIf omitted, the project's region is used."
+        "region": "Region in which to search for the resource, such as ``eu-north1`` or ``us-central1``.\nApplicable when ``parent_id`` is a project ID.\nIf omitted, the project's default region is used."
     },
     {},
     message_deprecation_details="",
@@ -820,6 +822,7 @@ Warning__Code = _enum_class(
         "CODE_LIST_AGGREGATED_PARTIAL": 10,
         "CODE_IGNORED_FILTER_VALUE_REQUEST": 11,
         "CODE_OUTDATED_TOOL_VERSION": 12,
+        "CODE_EMPTY_NETWORK_LIST": 13,
     },
 )
 Warning__Code.__module__ = __name__

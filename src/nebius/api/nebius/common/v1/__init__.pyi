@@ -725,7 +725,7 @@ class ResourceMetadata(_Message):
         ...
     @property
     def resource_version(self) -> _builtins.int:
-        """Version of the resource for safe concurrent modifications and consistent reads.\nPositive and monotonically increases on each resource spec change (but *not* on each change of the\nresource's container(s) or status).\nService allows zero value or current."""
+        """Version of the resource for safe concurrent modifications and consistent reads.\nPositive and monotonically increases on each resource spec change (but *not* on each change of the\nresource's container(s) or status)."""
         ...
     @resource_version.setter
     def resource_version(self, value: _builtins.int | None) -> None:
@@ -763,6 +763,14 @@ class ResourceMetadata(_Message):
     def region(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``region`` field."""
         ...
+    @property
+    def service_labels(self) -> _MutableMapping[_builtins.str, _builtins.str]:
+        """Labels assigned to this resource by API service(s).\nOutput-only: Read-only for API clients. API services MAY modify the labels between API calls.\n\nService labels MUST NOT be used as security attributes.\nOrchestration SHOULD NOT rely on service labels *alone*.\n\nThe following service labels MAY be present:\n\n* ``nebius.com/managed-by-api-service-name`` names the API service that manages this resource, e.g., \"dns\".\n  You SHOULD NOT update or delete this resource directly.\n* ``nebius.com/managed-by-resource-id`` gives the ID of the API resource that directly manages this resource, e.g., \"computeinstance-...\"\n  To update or delete this resource, you SHOULD use the directly managing resource.\n* ``<service>.nebius.com/<label>`` are service-specific labels, defined and documented by a particular API service.\n  E.g., ``dns.nebius.com/vpc-network-id`` contains VPC network ID for an automatically created DNS record."""
+        ...
+    @service_labels.setter
+    def service_labels(self, value: _Mapping[_builtins.str, _builtins.str] | None) -> None:
+        """Set or clear the generated ``service_labels`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -775,6 +783,7 @@ class ResourceMetadata(_Message):
         updated_at: _datetime | _SerializableMessage | None | _UnsetType = ...,
         labels: _Mapping[_builtins.str, _builtins.str] | None | _UnsetType = ...,
         region: _builtins.str | None | _UnsetType = ...,
+        service_labels: _Mapping[_builtins.str, _builtins.str] | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -795,7 +804,7 @@ class GetByNameRequest(_Message):
         ...
     @property
     def region(self) -> _builtins.str:
-        """Region in which to search for the resource, such as ``eu-north1`` or ``us-central1``.\nApplicable when ``parent_id`` is a project ID.\nIf omitted, the project's region is used."""
+        """Region in which to search for the resource, such as ``eu-north1`` or ``us-central1``.\nApplicable when ``parent_id`` is a project ID.\nIf omitted, the project's default region is used."""
         ...
     @region.setter
     def region(self, value: _builtins.str | None) -> None:
@@ -1471,6 +1480,8 @@ class Warning__Code(_Enum):
     """The service ignored a filter value in the request."""
     CODE_OUTDATED_TOOL_VERSION = ...
     """The client tool version is outdated. The client can continue to use it."""
+    CODE_EMPTY_NETWORK_LIST = ...
+    """The project's network list is empty within the scope of the request."""
 
 class Warning(_Message):
     Target: _TypeAlias = Warning__Target

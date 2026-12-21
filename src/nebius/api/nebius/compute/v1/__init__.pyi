@@ -2373,7 +2373,7 @@ class InstanceSpec(_Message):
         ...
     @property
     def nvl_instance_group_id(self) -> _builtins.str:
-        """NVLink Instance Group ID associated with the VM"""
+        """ID of the NVLink instance group for this VM.\nYou can set this ID only when you create the VM."""
         ...
     @nvl_instance_group_id.setter
     def nvl_instance_group_id(self, value: _builtins.str | None) -> None:
@@ -3701,6 +3701,14 @@ class NetworkInterfaceStatus(_Message):
     def security_groups(self, value: _Iterable[SecurityGroupStatus] | None) -> None:
         """Set or clear the generated ``security_groups`` field."""
         ...
+    @property
+    def subnet_id(self) -> _builtins.str:
+        """Subnet ID used by the interface, including when spec.subnet\\_id is omitted."""
+        ...
+    @subnet_id.setter
+    def subnet_id(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``subnet_id`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -3713,6 +3721,7 @@ class NetworkInterfaceStatus(_Message):
         mac_address: _builtins.str | None | _UnsetType = ...,
         fqdn: _builtins.str | None | _UnsetType = ...,
         security_groups: _Iterable[SecurityGroupStatus] | None | _UnsetType = ...,
+        subnet_id: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...
@@ -4003,6 +4012,22 @@ class NVLInstanceGroupStatus(_Message):
         """Set or clear the generated ``reconciling`` field."""
         ...
     @property
+    def total_nodes_schedulable(self) -> _builtins.int:
+        """Number of nodes in the rack that are healthy and can host a VM of this\ngroup. Includes nodes that already run a VM of the group. Excludes nodes\nunder maintenance or otherwise unable to start a VM."""
+        ...
+    @total_nodes_schedulable.setter
+    def total_nodes_schedulable(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``total_nodes_schedulable`` field."""
+        ...
+    @property
+    def available_schedulable_nodes(self) -> _builtins.int:
+        """Number of schedulable nodes that currently have no running VM and can host\na new one."""
+        ...
+    @available_schedulable_nodes.setter
+    def available_schedulable_nodes(self, value: _builtins.int | None) -> None:
+        """Set or clear the generated ``available_schedulable_nodes`` field."""
+        ...
+    @property
     def maintenance_event_id(self) -> _builtins.str:
         """ID of the active nebius.compute.v2 maintenance event with the earliest deadline for this NVLink instance group.\nEmpty if the group has no active maintenance events."""
         ...
@@ -4016,6 +4041,8 @@ class NVLInstanceGroupStatus(_Message):
         *,
         instances: _Mapping[_builtins.str, NVLInstanceGroupStatus__InstanceInfo] | None | _UnsetType = ...,
         reconciling: _builtins.bool | None | _UnsetType = ...,
+        total_nodes_schedulable: _builtins.int | None | _UnsetType = ...,
+        available_schedulable_nodes: _builtins.int | None | _UnsetType = ...,
         maintenance_event_id: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
