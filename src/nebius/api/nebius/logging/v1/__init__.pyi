@@ -795,6 +795,14 @@ class ListStreamsRequest(_Message):
     def page_token(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``page_token`` field."""
         ...
+    @property
+    def region(self) -> _builtins.str:
+        """Region to list log streams from, for example ``eu-north1``. The default is the region of the parent container."""
+        ...
+    @region.setter
+    def region(self, value: _builtins.str | None) -> None:
+        """Set or clear the generated ``region`` field."""
+        ...
     def __init__(
         self,
         initial_message: _SerializableMessage | None = None,
@@ -802,6 +810,7 @@ class ListStreamsRequest(_Message):
         parent_id: _builtins.str | None | _UnsetType = ...,
         page_size: _builtins.int | None | _UnsetType = ...,
         page_token: _builtins.str | None | _UnsetType = ...,
+        region: _builtins.str | None | _UnsetType = ...,
     ) -> None:
         """Create a message from a source message and field values."""
         ...

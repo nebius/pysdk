@@ -886,7 +886,7 @@ class CreateAuditEventStreamRequest(_Message):
 class UpdateAuditEventStreamRequest(_Message):
     @property
     def metadata(self) -> _type_nebius_common_v1_ResourceMetadata:
-        """The metadata of the stream. Set ``metadata.id`` to identify the stream."""
+        """Set ``metadata.id`` to identify the stream. Other metadata fields are optional."""
         ...
     @metadata.setter
     def metadata(self, value: _type_nebius_common_v1_ResourceMetadata | None) -> None:
@@ -1512,7 +1512,7 @@ class AuditEventStreamServiceClient(_ClientWithOperations[_type_nebius_common_v1
     def update(
         self, request: UpdateAuditEventStreamRequest, **kwargs: _Unpack[_RequestKwargs]
     ) -> _Request[UpdateAuditEventStreamRequest, _AsyncOperation[_type_nebius_common_v1_Operation]]:
-        """Updates an audit event stream.\n\nYou can change these fields.\n\n* ``metadata.name``\n* ``metadata.labels``\n* ``spec.params.event_type``\n* ``spec.params.filter``\n* ``spec.disabled``\n* ``spec.destination.object_storage.object_prefix`` for Object Storage streams\n\nOmitted fields keep their current values. Use the ``x-resetmask`` header to reset mutable fields to their defaults.\nThe storage type and bucket are fixed when you create the stream.\n\nThe request object is returned without starting the RPC."""
+        """Updates an audit event stream.\n\nYou can change these fields.\n\n* ``metadata.name``\n* ``metadata.labels``\n* ``spec.params.event_type``\n* ``spec.params.filter``\n* ``spec.disabled``\n* ``spec.destination.object_storage.object_prefix`` for Object Storage streams\n\nOmitted fields keep their current values. Use the ``x-resetmask`` header to reset mutable fields to their defaults.\nInclude the enclosing messages when you reset a nested field through the API gateway.\nThe storage type and bucket are fixed when you create the stream.\n\nThe request object is returned without starting the RPC."""
         ...
     def delete(
         self, request: DeleteAuditEventStreamRequest, **kwargs: _Unpack[_RequestKwargs]
