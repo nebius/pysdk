@@ -201,7 +201,7 @@ _register_file(
 )
 _register_file(
     "nebius/iam/v1/tenant_user_account_service.proto",
-    b'\n/nebius/iam/v1/tenant_user_account_service.proto\x12\rnebius.iam.v1\x1a\x18nebius/annotations.proto\x1a nebius/common/v1/operation.proto\x1a\'nebius/iam/v1/tenant_user_account.proto"-\n\x1bGetTenantUserAccountRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id"\x95\x01\n\x1dListTenantUserAccountsRequest\x12\x1b\n\tparent_id\x18\x01 \x01(\tR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x1b\n\x06filter\x18\x04 \x01(\tB\x03\xc0J\x01R\x06filter"\x80\x01\n\x1eListTenantUserAccountsResponse\x126\n\x05items\x18\x01 \x03(\x0b2 .nebius.iam.v1.TenantUserAccountR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"/\n\x1dBlockTenantUserAccountRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id"1\n\x1fUnblockTenantUserAccountRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id2\x8c\x03\n\x18TenantUserAccountService\x12S\n\x03Get\x12*.nebius.iam.v1.GetTenantUserAccountRequest\x1a .nebius.iam.v1.TenantUserAccount\x12c\n\x04List\x12,.nebius.iam.v1.ListTenantUserAccountsRequest\x1a-.nebius.iam.v1.ListTenantUserAccountsResponse\x12R\n\x05Block\x12,.nebius.iam.v1.BlockTenantUserAccountRequest\x1a\x1b.nebius.common.v1.Operation\x12V\n\x07Unblock\x12..nebius.iam.v1.UnblockTenantUserAccountRequest\x1a\x1b.nebius.common.v1.Operation\x1a\n\xbaJ\x07cpl.iamBd\n\x14ai.nebius.pub.iam.v1B\x1dTenantUserAccountServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/iam/v1b\x06proto3',
+    b'\n/nebius/iam/v1/tenant_user_account_service.proto\x12\rnebius.iam.v1\x1a\x1bbuf/validate/validate.proto\x1a\x18nebius/annotations.proto\x1a nebius/common/v1/operation.proto\x1a\'nebius/iam/v1/tenant_user_account.proto"K\n\x1bGetTenantUserAccountRequest\x12,\n\x02id\x18\x01 \x01(\tB\x1c\xbaH\x03\xc8\x01\x01\xe2J\x13\n\x11tenantuseraccountR\x02id"\x95\x01\n\x1dListTenantUserAccountsRequest\x12\x1b\n\tparent_id\x18\x01 \x01(\tR\x08parentId\x12\x1b\n\tpage_size\x18\x02 \x01(\x03R\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x1b\n\x06filter\x18\x04 \x01(\tB\x03\xc0J\x01R\x06filter"\x80\x01\n\x1eListTenantUserAccountsResponse\x126\n\x05items\x18\x01 \x03(\x0b2 .nebius.iam.v1.TenantUserAccountR\x05items\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken"M\n\x1dBlockTenantUserAccountRequest\x12,\n\x02id\x18\x01 \x01(\tB\x1c\xbaH\x03\xc8\x01\x01\xe2J\x13\n\x11tenantuseraccountR\x02id"O\n\x1fUnblockTenantUserAccountRequest\x12,\n\x02id\x18\x01 \x01(\tB\x1c\xbaH\x03\xc8\x01\x01\xe2J\x13\n\x11tenantuseraccountR\x02id2\x8c\x03\n\x18TenantUserAccountService\x12S\n\x03Get\x12*.nebius.iam.v1.GetTenantUserAccountRequest\x1a .nebius.iam.v1.TenantUserAccount\x12c\n\x04List\x12,.nebius.iam.v1.ListTenantUserAccountsRequest\x1a-.nebius.iam.v1.ListTenantUserAccountsResponse\x12R\n\x05Block\x12,.nebius.iam.v1.BlockTenantUserAccountRequest\x1a\x1b.nebius.common.v1.Operation\x12V\n\x07Unblock\x12..nebius.iam.v1.UnblockTenantUserAccountRequest\x1a\x1b.nebius.common.v1.Operation\x1a\n\xbaJ\x07cpl.iamBd\n\x14ai.nebius.pub.iam.v1B\x1dTenantUserAccountServiceProtoP\x01Z+github.com/nebius/gosdk/proto/nebius/iam/v1b\x06proto3',
 )
 _register_file(
     "nebius/iam/v1/tenant_user_account_with_attributes_service.proto",
@@ -2793,7 +2793,7 @@ BlockTenantUserAccountRequest = _message_class(
     "BlockTenantUserAccountRequest",
     {"id": "id"},
     {},
-    {},
+    {"id": "Tenant user account ID, such as ``tenantuseraccount-{region}someuniquesuffix``."},
     {},
     message_deprecation_details="",
     field_deprecation_details={},
@@ -2806,7 +2806,7 @@ UnblockTenantUserAccountRequest = _message_class(
     "UnblockTenantUserAccountRequest",
     {"id": "id"},
     {},
-    {},
+    {"id": "Tenant user account ID, such as ``tenantuseraccount-{region}someuniquesuffix``."},
     {},
     message_deprecation_details="",
     field_deprecation_details={},

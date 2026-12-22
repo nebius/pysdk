@@ -4645,7 +4645,9 @@ class ListTenantUserAccountsResponse(_Message):
 
 class BlockTenantUserAccountRequest(_Message):
     @property
-    def id(self) -> _builtins.str: ...
+    def id(self) -> _builtins.str:
+        """Tenant user account ID, such as ``tenantuseraccount-{region}someuniquesuffix``."""
+        ...
     @id.setter
     def id(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``id`` field."""
@@ -4658,7 +4660,9 @@ class BlockTenantUserAccountRequest(_Message):
 
 class UnblockTenantUserAccountRequest(_Message):
     @property
-    def id(self) -> _builtins.str: ...
+    def id(self) -> _builtins.str:
+        """Tenant user account ID, such as ``tenantuseraccount-{region}someuniquesuffix``."""
+        ...
     @id.setter
     def id(self, value: _builtins.str | None) -> None:
         """Set or clear the generated ``id`` field."""
