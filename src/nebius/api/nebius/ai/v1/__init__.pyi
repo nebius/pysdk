@@ -600,6 +600,22 @@ class DevlabSpec(_Message):
         """Set or clear the generated ``ssh_authorized_keys`` field."""
         ...
     @property
+    def preemptible(self) -> _builtins.bool:
+        """If true, the Devlab uses a preemptible VM. The platform can stop this VM at any time.\nThe workspace disk survives preemption. Restart the Devlab to resume work with a new session."""
+        ...
+    @preemptible.setter
+    def preemptible(self, value: _builtins.bool | None) -> None:
+        """Set or clear the generated ``preemptible`` field."""
+        ...
+    @property
+    def pricing_model(self) -> PricingModelSpec:
+        """For a preemptible VM, select follows\\_spot\\_price or spot\\_pricing\\_policy.\nFor a regular VM, select on\\_demand or omit this field."""
+        ...
+    @pricing_model.setter
+    def pricing_model(self, value: PricingModelSpec | None) -> None:
+        """Set or clear the generated ``pricing_model`` field."""
+        ...
+    @property
     def workspace(self) -> DevlabSpec__Workspace:
         """Primary workspace storage for user state."""
         ...
@@ -682,6 +698,8 @@ class DevlabSpec(_Message):
         subnet_id: _builtins.str | None | _UnsetType = ...,
         public_ip: _builtins.bool | None | _UnsetType = ...,
         ssh_authorized_keys: _Iterable[_builtins.str] | None | _UnsetType = ...,
+        preemptible: _builtins.bool | None | _UnsetType = ...,
+        pricing_model: PricingModelSpec | None | _UnsetType = ...,
         workspace: DevlabSpec__Workspace | None | _UnsetType = ...,
         primary_route: DevlabSpec__PrimaryRoute | None | _UnsetType = ...,
         template: DevlabSpec__Template | None | _UnsetType = ...,
